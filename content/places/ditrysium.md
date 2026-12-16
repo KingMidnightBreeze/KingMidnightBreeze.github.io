@@ -1,6 +1,6 @@
 ---
 title: Ditrysium
-summary: A changeling hive whose own queen and family scenes form part of the wider Junta world.
+summary: A changeling hive under Queen Helvia, woven into the family ties of the wider Junta.
 nation: changeling-junta
 facts:
   Known queen: Helvia
@@ -13,8 +13,8 @@ related:
 
 ## Leadership
 
-Queen Helvia appears as the queen of Ditrysium. She identifies herself as Recina’s mother in a scene there.
+[[queen-helvia|Queen Helvia]] rules Ditrysium, where she is known as [[recina|Recina]]’s mother.
 
 ## Family
 
-The hive is particularly relevant to Coca’s early adoption-related scenes and the relationships between changeling queens.
+Within the wider [[changeling-junta|Changeling Junta]], the hive serves as a key backdrop for [[coca|Coca]]’s early adoption story and the tangled kinship linking the changeling queens.

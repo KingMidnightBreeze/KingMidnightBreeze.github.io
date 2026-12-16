@@ -31,14 +31,14 @@ last:
 
 ## A chance meeting in Fredonia
 
-Lilith DeFeo Jr. is a twenty-something Umbreon stockbroker with a warm country accent and a thriving finance career in [[fredonia|Fredonia]]. In November 2021, while reviewing equity charts over tea in a Fredonia café, she was approached by a newly grown, bewildered Leafeon fresh out of rural Equestria who had no idea what the stock market—or even his own species—was.
+Lilith DeFeo Jr. is a sharp, twenty-something Umbreon stockbroker with a warm country accent and a thriving finance career in [[fredonia|Fredonia]]. In November 2021, while reviewing equity charts over tea at a local café, she was approached by a newly grown, bewildered Leafeon fresh out of rural Equestria who had no idea what the stock market—or even his own species—was.
 
-Amused and kind, Lilith explained to [[aloe-florent|Aloe Florent]] that he was a Leafeon, pointed him toward local apartment listings, and soon found him living in her building. Over dinner a few days later, her casual remark that she had once considered politics before choosing finance planted the idea that led Aloe to file for the Senate the very next morning.
+Amused and generous with her time, Lilith explained to [[aloe-florent|Aloe Florent]] that he was a Leafeon, pointed him toward local apartment listings, and soon found him renting in her own building. Over dinner a few days later, her offhand remark that she had once thought about politics before choosing finance sparked the idea that sent Aloe filing for the Senate the very next morning.
 
 ## Backing a president
 
-When Aloe launched a long-shot presidential run to stop a push toward war with the [[changeling-junta|Changeling Junta]], Lilith endorsed him wholeheartedly over lunch in his vine-filled apartment. She remained his grounded anchor after his victory, even as presidential schedules, security details, and invasive press crowds complicated their private life.
+When Aloe launched a long-shot presidential run to head off war with the [[changeling-junta|Changeling Junta]], Lilith threw her full support behind him over lunch in his vine-filled apartment. After his victory, she remained his steady anchor even as presidential schedules, security details, and relentless press crowds squeezed their private life.
 
 ## Ponyville and family ties
 
-When Aloe’s adoptive mother [[rose-petal|Rose Petal]] fell seriously ill in December 2021, Lilith dropped her work in Fredonia to fly to Equestria with him. She quickly won over Rose Petal at [[rosey-residence|Rosey Residence]], defended [[rosa-maledicta|Rosa Maledicta]] against Aloe’s early suspicions as someone worth judging by her kindness rather than rumors, and grew close enough to Aloe that he quietly asked Rose how to propose.
+When Aloe’s adoptive mother [[rose-petal|Rose Petal]] fell seriously ill in December 2021, Lilith dropped her work in Fredonia to fly to Equestria at his side. She quickly won Rose over at [[rosey-residence|Rosey Residence]], stood up for [[rosa-maledicta|Rosa Maledicta]] against Aloe’s early suspicions—insisting she be judged by her kindness rather than rumors—and grew close enough to Aloe that he quietly asked Rose for advice on how to propose.

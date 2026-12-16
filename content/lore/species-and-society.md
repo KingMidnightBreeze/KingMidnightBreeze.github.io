@@ -29,32 +29,32 @@ sources:
 
 ## Ponies
 
-The original options include earth ponies, pegasi, unicorns and bat ponies. Their physical and magical capabilities are tied to the setting’s Arcanite system rather than treated as interchangeable. Alicorn original characters require specific approval in the preserved rules.
+Earth ponies, pegasi, unicorns, and bat ponies form the core pony lineup, each with physical and magical traits rooted in the setting’s [[arcanite|Arcanite]] system rather than interchangeable abilities. Alicorn original characters require specific approval under the original rules.
 
-The setting’s pony societies are not all identical. Equestria and the River Federation have different political histories, and nationality does not by itself determine a character’s personality or loyalties.
+Pony societies vary widely across the map—Equestria and the River Federation have distinct political histories, and where a pony comes from never dictates their loyalties or outlook on its own.
 
 ## Changelings
 
-Both traditional and reformed changelings are established options. The rules describe an insect-like species with equine features and powerful shapeshifting, including the ability to imitate physical traces closely. Knowing someone’s memories and behavior is therefore important to recognizing an impostor; copying appearance does not supply a complete personal history.
+Both traditional and reformed changelings appear in the setting. Insectoid with equine features, changelings are formidable shapeshifters capable of mimicking physical traits down to fine details. Because a disguise can look convincing up close without carrying the real person’s memories, spotting an impostor usually comes down to knowing someone’s habits and personal history.
 
-Traditionalist and reformist are also political and cultural categories in the story. The civil war, Recina’s government and the displaced reformists make those differences consequential. They should not be used to erase individual relationships, family bonds or variation between hives.
+Traditionalist and reformist labels also mark deep political and cultural fault lines—shaped by the civil war, Recina’s government, and displaced reformists—even as personal friendships, family bonds, and differences between hives cut across those divisions.
 
 ## Griffins and hippogriffs
 
-Griffins combine leonine and avian features and are described as physically stronger than an average pony or changeling, with talons useful for handling tools and weapons. The rules do not grant them natural spellcasting. Hippogriffs are distinguished by equine hindquarters and hooves rather than a lion’s hind legs.
+Blending lion and bird traits, griffins are physically stronger than the average pony or changeling, with talons well-suited to handling tools and weapons, though they lack natural spellcasting. Hippogriffs share the avian front half but have equine hindquarters and hooves instead of a lion’s hind legs.
 
-The introductory species text refers to a complicated griffin history of conflict, but that does not establish a complete history for every griffin nation mentioned elsewhere in the archive.
+The original species guide notes a turbulent griffin history marked by conflict, while individual griffin nations across the archive carry their own distinct stories.
 
 ## Vees (Eevee and Eeveelutions)
 
-Vees—non-anthro Eevee and their evolutions—are a major established people in the setting, especially prominent in [[providence|Providence]] and active across international life. Trace [[arcanite|Arcanite]] in their bones supports species-specific abilities, and individual Eevees can evolve into specialized forms such as Leafeon, Umbreon, Espeon, Sylveon, Flareon, or Glaceon.
+Vees—non-anthro Eevee and their evolutions—are a major established people, especially prominent in [[providence|Providence]] and active across international life. Trace [[arcanite|Arcanite]] in their bones supports species-specific abilities, and individual Eevees can evolve into specialized forms such as Leafeon, Umbreon, Espeon, Sylveon, Flareon, or Glaceon.
 
-Notable Vees in the story include Leafeons [[aloe-florent|Aloe Florent]] and [[joanne-cartner|Joanne Cartner]], Umbreon [[lilith-defeo-jr|Lilith DeFeo Jr.]], Espeon [[michael-rush|Michael Rush]], Sylveon [[sierra-cartner|Sierra Cartner]], and [[coca|Coca]] (who arrived in Vesalipolis as an Eevee before evolving into a Glaceon).
+Notable Vees in the story include Leafeons [[aloe-florent|Aloe Florent]] and [[joanne-cartner|Joanne Cartner]], Umbreon [[lilith-defeo-jr|Lilith DeFeo Jr.]], Espeon [[michael-rush|Michael Rush]], Sylveon [[sierra-cartner|Sierra Cartner]], and [[coca|Coca]], who arrived in Vesalipolis as an Eevee before evolving into a Glaceon.
 
 ## Zebras and other established peoples
 
-Zebras are represented by characters and countries such as [[alyssa-abram|Alyssa Abram]] and [[columbia|Columbia]]. Dragons (such as [[noel-kaida|Noel Kaida]]), draconequus, hybrids and species outside the ordinary list require approval under the archived participation rules. These are historical rules; changes for resumed play need an explicit group decision.
+Zebras appear through figures and nations such as [[alyssa-abram|Alyssa Abram]] and [[columbia|Columbia]]. Dragons (such as [[noel-kaida|Noel Kaida]]), draconequus, hybrids, and unlisted species required approval under the original participation rules; any changes for future play would be up to the group.
 
 ## Species is not personality
 
-The broad descriptions in the original rules introduce capabilities and setting conventions. A biography must still establish the individual: Icarus’s Wonderbolt career, Crystalline’s relationship with Midnight, and Coca’s life in Vesalipolis cannot be explained simply by species labels. The same applies to every other species.
+The species guide outlines broad abilities and worldbuilding norms, not character destinies. Icarus’s rise in the Wonderbolts, Crystalline’s bond with Midnight, and Coca’s life in Vesalipolis all come down to individual choices and circumstances—not just the species label on their sheet.

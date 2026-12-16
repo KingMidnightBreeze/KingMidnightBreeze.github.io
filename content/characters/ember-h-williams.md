@@ -34,12 +34,12 @@ last:
 
 ## Rise to the presidency
 
-Ember H. Williams, a blunt, quick-witted farmgirl from the Illinois Territory who rose to chair the House Armed Services Committee, swept into the Providencian presidency in August 2022 in the largest landslide in the republic’s history, with [[aloe-florent|Aloe Florent]] serving as her Vice President.
+A blunt, quick-witted farmgirl from the Illinois Territory who rose to chair the House Armed Services Committee, Ember H. Williams won the Providencian presidency in August 2022 in the largest landslide in the republic’s history, with [[aloe-florent|Aloe Florent]] as her Vice President.
 
 ## Administration and alliances
 
-In office, Ember sparred fearlessly with [[recina|Queen Recina]], granted full statehood to [[thorax|King Thorax]]’s Reformed Changeling refuge of New Olenia, and kept close diplomatic contact with [[midnight-breeze|King Midnight Breeze]]—helping pave the way for Equestria, Providence, and the [[river-federation|River Federation]] to cooperate on [[arcanite|Arcanite]] research with [[david-ambers|David Ambers]]. She also maintained pragmatic, hands-off relations with [[scarlet-blackgold|Scarlet Blackgold]] to keep domestic energy prices stable.
+In office, Ember traded barbs fearlessly with [[recina|Queen Recina]] and granted full statehood to [[thorax|King Thorax]]’s Reformed Changeling refuge of New Olenia. She stayed close to [[midnight-breeze|King Midnight Breeze]], helping broker trilateral [[arcanite|Arcanite]] research between Equestria, Providence, and the [[river-federation|River Federation]] alongside [[david-ambers|David Ambers]], while keeping a pragmatic, hands-off truce with [[scarlet-blackgold|Scarlet Blackgold]] to hold domestic energy prices steady.
 
 ## Assassination
 
-On November 16, 2022, Ember accompanied King Midnight Breeze into a secure Fredonia interrogation room where Midnight’s estranged adopted daughter [[crystalline|Crystalline]] was being questioned over reports of a hidden changeling hive. During the chaotic confrontation, Crystalline’s weapons expert teleported into the cell and fatally shot Ember. Despite Midnight’s frantic effort to rush her to [[michael-rush|Senator Michael Rush]] at Fredonia Medical, she died of her wounds, warning Midnight about the reformists with her final breath. Her death elevated Aloe Florent back to the presidency.
+On November 16, 2022, Ember accompanied King Midnight Breeze into a secure Fredonia interrogation room where Midnight’s estranged adopted daughter, [[crystalline|Crystalline]], was being questioned over reports of a hidden changeling hive. Chaos broke out when Crystalline’s weapons expert teleported into the cell and fatally shot Ember. Midnight rushed her to [[michael-rush|Senator Michael Rush]] at Fredonia Medical, but she died of her wounds—using her final breath to warn Midnight about the reformists. Her death returned Aloe Florent to the presidency.

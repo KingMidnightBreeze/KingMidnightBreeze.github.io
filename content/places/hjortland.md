@@ -1,6 +1,6 @@
 ---
 title: Hjortland
-summary: A city whose meaning changes from reformist haven to contested occupied territory during the Changeling Civil War.
+summary: An Olenian city reshaped by the Changeling Civil War—first a reformist capital and refuge, then a battleground and occupied prize.
 nation: olenia
 tags:
   - Olenia
@@ -31,12 +31,12 @@ sources:
 
 ## The reformist center
 
-Hjortland functioned as the reformists’ stronghold as Thorax opposed Chrysalis and then Recina.
+During the [[changeling-civil-war|Changeling Civil War]], Hjortland stood as the reformist stronghold, serving as [[thorax|Thorax]]’s capital as he resisted Chrysalis and later Recina.
 
 ## Battle and escape
 
-Pharynx’s attack coincided with the evacuation of remaining reformists, assisted by outside forces.
+That era ended when [[pharynx|Pharynx]]’s assault struck the city, triggering an evacuation of the remaining reformists with help from outside forces.
 
 ## Olenian aftermath
 
-Hjortland continued to be affected by occupation and the reorganization of Olenia under the Junta.
+After the fall, Hjortland endured occupation and the sweeping reorganization of [[olenia|Olenia]] under Junta rule.

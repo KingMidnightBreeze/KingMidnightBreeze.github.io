@@ -1,6 +1,6 @@
 ---
 title: Whinnyapolis
-summary: A major Equestrian city where Midnight Breeze and Solar Eclipse worked together during the Pathogen crisis and where Midnight later practiced surgery.
+summary: A major Equestrian city marked by Pathogen-crisis relief work and the surgical career that propelled Midnight Breeze to Canterlot.
 nation: equestria
 tags:
   - Equestria
@@ -18,8 +18,8 @@ related:
 
 ## Wartime relief and medicine
 
-Whinnyapolis is one of [[equestria|Equestria]]’s major communities outside Canterlot. During the [[pathogen-crisis|Pathogen crisis]], the city was a focal point of medical and relief work—where [[midnight-breeze|Midnight Breeze]] fought, was wounded, and later met [[legacy-solar-eclipse|Solar Eclipse]] while working at a virology research center.
+One of [[equestria|Equestria]]’s major cities outside Canterlot, Whinnyapolis became a frontline hub of medical and relief work during the [[pathogen-crisis|Pathogen crisis]]. It was here that [[midnight-breeze|Midnight Breeze]] fought, was wounded, and later met [[legacy-solar-eclipse|Solar Eclipse]] while working at a virology research center.
 
 ## Postwar practice
 
-After completing his medical qualification in Canterlot, Midnight returned to Whinnyapolis to practice as a surgeon before his record of difficult operations brought him to Canterlot as Rainbow Dash’s personal physician.
+After completing his medical qualification in Canterlot, Midnight returned to Whinnyapolis to practice as a surgeon—building a reputation on difficult operations that eventually brought him back to Canterlot as Rainbow Dash’s personal physician.

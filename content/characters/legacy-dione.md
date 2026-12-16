@@ -1,6 +1,6 @@
 ---
 title: Dione
-summary: An inventive earth pony and chemist who enjoys spending time in her workshop.
+summary: An inventive earth pony and chemist most at home in her workshop.
 status: submission
 coverage: background
 tags:
@@ -15,4 +15,4 @@ sources:
 
 ## Character background
 
-An inventive earth pony and chemist who enjoys spending time in her workshop.
+Dione is an earth pony inventor and chemist who spends much of her time tinkering and experimenting in her workshop.

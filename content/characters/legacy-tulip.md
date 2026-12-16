@@ -14,6 +14,6 @@ sources:
     date: Tuesday, April 12, 2022 12:49 PM
 ---
 
-## Original character background
+## Background
 
-Tulip is a traditional changeling who is very nice once you get to know her. She doesn’t feed on love—she feeds on anything that’s chocolate, and she loves to look at flowers and other plants.
+Tulip is a traditional changeling with a surprisingly sweet streak once you get to know her. Rather than feeding on love, she sustains herself on anything chocolate, and she loves spending her time admiring flowers and plants.

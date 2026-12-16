@@ -29,12 +29,12 @@ sources:
 
 ## Flight from Hjortland
 
-Pharynx’s forces moved against the reformist capital as Thorax led an evacuation, aided by outside intervention.
+As Pharynx’s forces closed in on the reformist capital of Hjortland in late 2021, Thorax led a desperate evacuation aided by outside intervention.
 
 ## The island
 
-Survivors relocated to Sodor, where relief, police, currency, and farms were built with international support.
+The survivors relocated to **Sodor**, where international support helped them establish relief services, local police, a currency, and farms from scratch.
 
-## Why it matters
+## Lasting impact
 
-The reformists did not simply vanish after losing the war. Their continued existence and relationship with Recina shape later crises.
+Defeated in the field, the reformists refused to vanish—and their survival in exile, alongside their ongoing friction with Queen Recina, continued to shape international crises long after the war.

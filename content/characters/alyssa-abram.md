@@ -1,6 +1,6 @@
 ---
 title: Alyssa Abram
-summary: A zebra monarch whose archived character profile and diplomatic overtures mark a new outward-facing era for Columbia.
+summary: Queen of Columbia—a zebra monarch educated in Equestria whose diplomatic overtures opened a new outward-facing era for her realm.
 tags:
   - Zebra
   - Queen
@@ -27,8 +27,8 @@ sources:
 
 ## Early life
 
-Alyssa’s initial profile identifies her as a zebra from Evergrande, Columbia. She studied political science at a prestigious Equestrian college and spent time in Equestria and Providence.
+Born in Evergrande, Columbia, Alyssa left home to study political science at a prestigious Equestrian college, spending time in both Equestria and Providence before returning to her homeland.
 
 ## Queen of Columbia
 
-Alyssa assumed the throne after the deaths of her parents. She began opening diplomatic contacts, including a visit connected to King Midnight and Canterlot.
+After her parents’ deaths, Alyssa inherited the Columbian throne and began opening new diplomatic ties abroad, including a visit connected to King Midnight and Canterlot.

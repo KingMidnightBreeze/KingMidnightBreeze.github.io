@@ -1,6 +1,6 @@
 ---
 title: Westport
-summary: A coastal Providencian city that serves as the headquarters of Amber Weapons Industries and the place where Coca originally came from.
+summary: A coastal Providencian city dominated by Ambers Corporation’s waterfront headquarters—and the distant hometown Coca remembered.
 nation: providence
 tags:
   - Providence
@@ -8,9 +8,12 @@ tags:
   - Industry
 facts:
   Nation: Providence
-  Key site: Amber Weapons Industries HQ
+  State: Calastra
+  Key site: Ambers Corporation HQ
 related:
   - providence
+  - calastra
+  - elizabeth-ambers
   - david-ambers
   - amber-weapons
   - scarlet-blackgold
@@ -21,8 +24,8 @@ channels:
 
 ## Defense hub of Providence
 
-Westport is a major coastal city in [[providence|Providence]], home to the waterfront skyscraper headquarters of [[amber-weapons|Amber Weapons Industries]] led by [[david-ambers|David Ambers]]. It was the site of the January 2022 confrontation in which [[scarlet-blackgold|Scarlet Blackgold]] flew in to cut Ambers out of Fredonia’s government oil contracts, igniting their ongoing corporate rivalry.
+On [[providence|Providence]]’s coast rises the waterfront skyscraper headquarters of [[amber-weapons|Ambers Corporation]] (formerly Amber Weapons Industries), founded by [[david-ambers|David Ambers]] and now led by his daughter [[elizabeth-ambers|Elizabeth Ambers]]. In January 2022, [[scarlet-blackgold|Scarlet Blackgold]] flew straight into Westport to cut David out of Fredonia’s government oil contracts, igniting a lasting corporate rivalry.
 
 ## Coca’s origin
 
-Westport is also the only place [[coca|Coca]] remembered when she wandered into [[vesalipolis|Vesalipolis]] as a starving stray Eevee—making the city a quiet personal link between Queen Recina’s royal household and Providence.
+Far from boardroom feuds, Westport is also the only place [[coca|Coca]] remembered when she wandered into [[vesalipolis|Vesalipolis]] as a starving stray Eevee—leaving a quiet personal thread between Queen Recina’s royal household and Providence.

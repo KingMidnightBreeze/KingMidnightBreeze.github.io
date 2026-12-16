@@ -28,7 +28,7 @@ On November 16, 2022, reports of a secret changeling hive brought [[midnight-bre
 
 ## The shooting
 
-A physical struggle broke out between Midnight and Crystalline. Moments later, Crystalline’s weapons expert Eris teleported into the room and fired, striking Ember in the chest. Midnight rushed the mortally wounded president to Fredonia Medical, where [[michael-rush|Senator Michael Rush]] confirmed she had died and bagged the bullet as evidence.
+A physical struggle broke out between Midnight and Crystalline. Moments later, Crystalline’s weapons expert Eris teleported into the room and fired, striking Ember in the chest. Midnight rushed the mortally wounded president to Fredonia Medical, where [[michael-rush|Senator Michael Rush]] pronounced her dead and bagged the bullet as evidence.
 
 ## Political aftermath
 

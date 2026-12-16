@@ -1,6 +1,6 @@
 ---
 title: Original RP rules and systems
-summary: The archived rule summary gives a useful starting point, but it is not automatically the new server’s rulebook.
+summary: A snapshot of the original roleplay’s core rules, species approvals, and linked systems—preserved for reference rather than as a live server rulebook.
 facts:
   Authority: Historical rules only
   Source collection: The all-in-one archive
@@ -11,16 +11,16 @@ related:
 
 ## Core restrictions
 
-The historical rules explicitly prohibit metagaming, unkillable characters, killing without reason and overpowered powers, abilities or weapons.
+The original rules draw firm lines against metagaming, unkillable characters, unprovoked killing, and overpowered abilities or weapons.
 
 ## Species approvals
 
-Older species rules require approval for certain interspecies relationships, hybrids and exceptional character types. They also describe natural magic, including Arcanite.
+Certain interspecies relationships, hybrids, and exceptional character types required approval under the original guidelines, which also outline how natural magic and [[arcanite|Arcanite]] work.
 
 ## Separate systems
 
-The old archive links to longer war, construction and resource-system documents. Their links appear in a 2023 copy of the rules, but the ZIP does not contain the linked documents, so the website does not pretend to reproduce their details.
+A 2023 copy of the rules links out to separate, longer documents covering war, construction, and resource systems. Those external files weren’t included in the saved archive, so their specifics aren’t covered here.
 
 ## For the resumption
 
-Use these as a record of how the original RP worked. New or revised rules should be supplied by the players before this page is labeled current.
+Treat this page as a record of how the original RP operated. Whenever play resumes, any updated or replacement rules will come from the players themselves.

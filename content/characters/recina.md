@@ -1,6 +1,8 @@
 ---
 title: Queen Recina
 summary: The changeling commander who turns against Chrysalis, wins the civil war and rules the Junta, while maintaining a family life within her court.
+image: images/characters/recina.jpg
+imageAlt: Portrait of Queen Recina
 aliases:
   - Queen Recina
   - Commander Recina
@@ -25,7 +27,7 @@ channels:
   - ditrysium
 last:
   date: June 2023 · Queens’ Throne Room
-  text: Still ruling the Changeling Junta. Her court was discussing operations involving Providence; Phobos described long-range missile capabilities. These were discussions and proposals, not proof of an executed attack.
+  text: Still ruling the Changeling Junta, weighing potential operations against Providence after Phobos outlined long-range missile capabilities at court.
 sources:
   - channel: 🗞equestria-chronicles
     message: "880615917741035550"
@@ -43,36 +45,34 @@ sources:
 
 ## A commander in Chrysalis’s war
 
-Recina first appears in the civil-war history as an effective commander on the traditionalist side. She fights the reformed changelings while nominally serving Queen Chrysalis. Campaigns at Vraks and Vesalipolis make her militarily indispensable and put her in a position to challenge the crown.
+Recina first made her name in the changeling civil war as a formidable traditionalist commander fighting the reformed changelings under Queen Chrysalis. Hard-won campaigns at Vraks and Vesalipolis made her militarily indispensable—and put her in a position to challenge the crown itself.
 
-Her eventual break is not a conversion to the reformist cause. She remains committed to defeating that movement, but concludes that Chrysalis has betrayed another changeling queen and misrepresented what happened to her hive.
+When Recina finally turned against Chrysalis, she never wavered in her hostility toward the reformists. What broke her loyalty was discovering that Chrysalis had betrayed a fellow changeling queen and lied about what happened to her hive.
 
 ## Argynnis and the break with Chrysalis
 
-After the recovery of Vraks, Queen Argynnis tells Recina that she had wanted neutrality. Chrysalis had occupied the hive and forced it into the war, then portrayed its later fall as Argynnis’s betrayal. Recina tells her soldiers what she has learned, and their anger helps turn a military campaign into a rebellion against their own sovereign.
+After retaking Vraks, Recina learned the truth from Queen Argynnis: Argynnis had wanted neutrality, only for Chrysalis to occupy her hive, force it into the war, and then brand its eventual fall as Argynnis’s treason. Recina shared that revelation with her troops, and their fury turned a military campaign into an open mutiny against their queen.
 
-Recina takes Vesalipolis under her own banner. Chrysalis returns expecting loyalty and is captured instead. The new regime is named the Changeling Junta. Recina’s objectives include destroying the reformist movement, replacing the old leadership and establishing relations with Equestria and countries beyond the continent.
+Recina seized Vesalipolis under her own banner and captured Chrysalis when she returned expecting obedience. Proclaiming the Changeling Junta, Recina set out to crush the reformist movement, sweep aside the old regime, and open diplomatic ties with Equestria and powers beyond the continent.
 
 ## Victory and self-coronation
 
-The remaining hives are brought to her side and Chrysalis is executed. Recina crowns herself rather than accepting the crown from the other hive queens in the customary manner. The gesture makes the source of her authority explicit: she takes the office as the victorious ruler, not simply as a figure jointly installed by her peers.
+After bringing the remaining hives to her side and executing Chrysalis, Recina broke with tradition by placing the crown on her own head rather than receiving it from the other hive queens—making it unmistakable that she ruled by conquest, not at the pleasure of her peers.
 
-Her forces then defeat the reformists’ remaining territorial resistance. At Hjortland, Pharynx leads the assault while Thorax organizes an evacuation with outside assistance. Winning the war does not eliminate the defeated population or the political problem it represents.
+Her armies then broke the reformists’ remaining holdouts. At Hjortland, Pharynx led the final assault while Thorax scrambled to evacuate his followers with outside help, ending the territorial war without extinguishing the exiled reformists as a political force.
 
 ## Ruling the Junta and occupied Olenia
 
-Recina governs a state built through military victory. She also seeks trade, reconstruction and foreign recognition. In Olenia she presents occupation as an effort to keep the deer population content and establish friendship, while the protectorate and the extraction of love expose the unequal relationship underneath that claim.
+Forged by military victory, Recina’s regime pairs iron authority with a push for trade, reconstruction, and foreign recognition. In occupied Olenia, she publicly frames the protectorate as an effort to keep the deer content and foster friendship, even as forced occupation and love extraction lay bare the unequal power beneath the rhetoric.
 
-Her diplomacy therefore combines the defense of traditional changeling life with coercive power. Some opponents see her government as an existential threat; others cooperate with her to avoid another war or to pursue trade. Her own assurances are part of that diplomacy, not independent proof that every subject experiences her rule benevolently.
+Her foreign policy blends fierce defense of traditional changeling life with blunt coercive leverage. Some neighbors view her government as an existential threat, while others deal with her to keep the peace or secure trade.
 
 ## Mother, daughter and court
 
-The royal court is also a household. Queen Helvia is identified as Recina’s mother, and [[coca|Coca]] as Recina’s adopted daughter. These relationships bring intergenerational family life into a setting otherwise dominated by commanders, visiting leaders and political negotiations.
+Behind the decrees and war councils, Recina’s court is also a family household. Her mother, Queen Helvia, and her adopted daughter, [[coca|Coca]], bring an unexpected warmth and intergenerational bond into halls otherwise crowded with generals, envoys, and high-stakes diplomacy.
 
-Icarus and other changelings move through that same court in both personal and official capacities. The coexistence of these roles is important to Recina’s story: she is not only the name attached to military decrees, and her private relationships do not erase the consequences of her public rule.
+Figures like Icarus move through that same court in both personal and official capacities—a reminder that Recina is a devoted mother and daughter as well as a ruthless head of state, neither side softening the other.
 
 ## The Providence crisis
 
-By 2023, the murder of Colonel Venom and the presence of reformed changelings in Providence contribute to an escalating confrontation. Reports describe retaliatory plotting, and court scenes discuss possible operations against Providence. Sierra Cartner’s diplomacy takes place against that background.
-
-The surviving June discussions include proposals rather than a demonstrated conclusion to the conflict. Recina remains ruler in those scenes. A resumption should not turn a suggested invasion or missile operation into a completed war without an additional canonical decision.
+By 2023, the murder of Colonel Venom and Providence’s sheltering of reformed changelings drove tensions with the republic to a boiling point. Retaliatory plots circulated while court meetings weighed possible military and missile operations against Providence, even as Sierra Cartner pursued diplomacy to head off war. As of June 2023, those strike plans remained proposals on the table, with Recina firmly at the helm of the Junta.

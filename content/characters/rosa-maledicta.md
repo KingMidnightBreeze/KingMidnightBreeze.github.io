@@ -1,6 +1,8 @@
 ---
 title: Rosa Maledicta
 summary: An occult character whose rituals, infernal associations and encounters with ordinary residents cross the boundary between everyday domestic stories and the supernatural.
+image: images/characters/rosa-maledicta.jpg
+imageAlt: Portrait of Rosa Maledicta
 tags:
   - Supernatural
   - Occult
@@ -20,7 +22,7 @@ channels:
   - 🗞equestria-chronicles
 last:
   date: May 9, 2023 · Fredonia
-  text: After earlier occult and infernal storylines, Rosa appeared hooded in Fredonia, visiting horticultural shops. No conclusive end to her wider story is recorded here.
+  text: Spotted moving through Fredonia under a hood, browsing horticultural shops after her earlier occult and infernal chapters.
 sources:
   - channel: ⚰graveyard
     message: "904880662396407868"
@@ -38,16 +40,16 @@ sources:
 
 ## Occult work
 
-Rosa appears at gravesites and in possession of an occult book. Her activities unfold across cemeteries, secluded locations and Hell-related settings.
+Known as the Queen of Blood, Rosa Maledicta moves through graveyards, secluded haunts, and Hell-touched spaces with an occult tome in tow—living squarely on the dark edge of the setting.
 
 ## The infernal ritual
 
-In the Chapel of Hell, Rosa offers her soul in eternal service during a ritual in which her wounds heal. That event is part of her established supernatural history.
+Inside the Chapel of Hell, Rosa pledged her soul to eternal service in a grim ritual that mended her wounds, binding her fate to the infernal powers she walks beside.
 
 ## Connections to the living world
 
-She also appears in Ponyville and Fredonia, interacting with characters whose concerns are domestic or political rather than infernal.
+For all her eerie reputation, Rosa doesn’t stay confined to cemeteries or the underworld. She turns up in Ponyville and Fredonia as well, crossing paths with ordinary residents whose lives revolve around home, family, and politics rather than dark magic.
 
-## Latest scene
+## Latest sightings
 
-In May 2023, Rosa moves through Fredonia under a hood and enters horticultural shops. The archive does not supply a closed final chapter for her.
+In May 2023, Rosa slipped through Fredonia beneath a hood, quietly browsing local horticultural shops—a strangely grounded glimpse of a figure whose deeper motives remain shrouded in mystery.

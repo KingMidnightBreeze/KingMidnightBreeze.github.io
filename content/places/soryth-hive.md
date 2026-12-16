@@ -1,6 +1,6 @@
 ---
 title: Soryth
-summary: A major changeling hive with its own queen, political character and extensive scenes.
+summary: Queen Yaria’s changeling hive—a distinct political court that once sheltered Chrysalis during the Changeling Civil War.
 nation: changeling-junta
 tags:
   - Hive
@@ -28,12 +28,12 @@ sources:
 
 ## Queen Yaria
 
-Soryth was led by Queen Yaria when Chrysalis arrived seeking refuge during the Changeling Civil War.
+Under Queen Yaria’s rule, Soryth stepped into the spotlight during the Changeling Civil War when [[chrysalis|Chrysalis]] arrived at its gates seeking refuge.
 
 ## People
 
-Icarus, Crystalline, Recina and Coca recur in scenes tied to the hive, along with its own leadership.
+Alongside the hive’s own leadership, figures such as Icarus, Crystalline, [[recina|Recina]], and [[coca|Coca]] regularly pass through its halls.
 
 ## A distinct hive
 
-Soryth has its own court, projects and political interests, distinct from Vesalipolis, Vraks and Ditrysium.
+Within the [[changeling-junta|Changeling Junta]], Soryth maintains its own court, projects, and political interests, standing apart from [[vesalipolis|Vesalipolis]], [[vraks|Vraks]], and [[ditrysium|Ditrysium]].

@@ -1,6 +1,6 @@
 ---
 title: New Unicornia
-summary: A major recurring setting in Crystalline’s changeling storyline.
+summary: A recurring changeling community and hive setting centered on Queen Crystalline.
 facts:
   Associated character: Crystalline
 related:
@@ -10,8 +10,8 @@ related:
 
 ## People
 
-Scenes there include Queen Crystalline and other visitors, forming part of the continuing hive and community narrative.
+[[crystalline|Queen Crystalline]] anchors life in New Unicornia, welcoming visitors and guiding the daily affairs of her hive and wider community.
 
 ## Continuity
 
-New Unicornia has a substantial roleplay history of its own. Its exact present political status should be established from the latest scenes rather than inferred from the location name.
+Despite its pony-sounding name, New Unicornia carries a rich changeling history of its own, shaped by shifting hive politics and the changing tides of the [[changeling-junta|Changeling Junta]] era.

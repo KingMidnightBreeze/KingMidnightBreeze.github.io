@@ -1,6 +1,6 @@
 ---
 title: Rosey Residence
-summary: Rose Petal’s Ponyville home, an important recurring setting for domestic and occasionally supernatural stories.
+summary: Rose Petal’s Ponyville home—a warm household shaped by family care, quiet routines, and the occasional brush with the supernatural.
 nation: equestria
 tags:
   - Ponyville
@@ -31,12 +31,12 @@ sources:
 
 ## Household
 
-Rose Petal’s home is a center of everyday domestic life and care for family members, including Aloe Florent’s earlier years with her.
+[[rose-petal|Rose Petal]]’s Ponyville house is a lived-in haven of everyday care and family life, including the earlier years [[aloe-florent|Aloe Florent]] spent growing up under her roof.
 
 ## Connections
 
-The house connects to Providence through Aloe, to Equestria through its Ponyville setting and to darker storylines through visitors such as Rosa Maledicta.
+Quiet as it looks from the street, the household ties into far wider worlds: to [[providence|Providence]] through Aloe, to Equestria through Ponyville itself, and to darker currents whenever visitors like [[rosa-maledicta|Rosa Maledicta]] cross the threshold.
 
 ## Recent record
 
-May 2023 scenes show Rose at home in Ponyville; this ordinary domestic continuity matters alongside major political news.
+Even as international crises dominate the headlines, Rose’s ordinary life at home in Ponyville continues steadily into May 2023.

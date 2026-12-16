@@ -1,6 +1,6 @@
 ---
 title: The Dream Realm
-summary: A recurring supernatural setting separate from ordinary countries and cities.
+summary: A supernatural plane of dreams set apart from ordinary nations and waking geography.
 tags:
   - Supernatural
   - Dreams
@@ -19,8 +19,8 @@ sources:
 
 ## The setting
 
-The Dream Realm has its own extended roleplay scenes. Its inhabitants and events should not automatically be treated as geographically adjacent to Limbo or Equestria.
+The Dream Realm stands apart from the waking map—a supernatural plane with its own inhabitants and unfolding events, distinct from both [[limbo|Limbo]] and Equestria.
 
 ## Continuity
 
-The archive establishes it as a distinct roleplay location, but does not provide a single definitive cosmology that explains every cross-realm connection.
+Though dreamers and wanderers cross into it from elsewhere, no single map or cosmology pins down every path linking the Dream Realm to the waking world or other planes.

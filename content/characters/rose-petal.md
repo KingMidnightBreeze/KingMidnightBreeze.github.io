@@ -21,7 +21,7 @@ channels:
   - 🌹rosey-residence-ponyville🌹
 last:
   date: May 11, 2023 · Rosey Residence
-  text: At home in Ponyville. Her home remained an active setting for intimate, domestic scenes.
+  text: Still at home in Ponyville, keeping Rosey Residence a warm hearth for family and visitors alike.
 sources:
   - channel: 🗞equestria-chronicles
     message: "933949478480797766"
@@ -36,16 +36,16 @@ sources:
 
 ## Home and family
 
-Rose Petal is a Ponyville unicorn whose home, [[rosey-residence|Rosey Residence]], serves as a recurring domestic anchor. In September 2021, she found an orphaned young Leafeon—[[aloe-florent|Aloe Florent]]—hiding in an Equestrian jungle, carried him home, and raised him as her foster son, even enduring an ambush by Queen Ambrosia to protect him before [[joanne-cartner|Joanne Cartner]] healed them both.
+Rose Petal is a warm-hearted Ponyville unicorn whose home, [[rosey-residence|Rosey Residence]], serves as a grounding domestic hearth. In September 2021, she found an orphaned young Leafeon—[[aloe-florent|Aloe Florent]]—hiding in an Equestrian jungle, carried him home, and raised him as her foster son, even braving an ambush by Queen Ambrosia to protect him before [[joanne-cartner|Joanne Cartner]] healed them both.
 
-## Public consequences
+## Public pride
 
-Aloe becomes president of Providence, and contemporary reporting explicitly names Rose as his proud foster mother. His political life cannot be separated from those earlier family relationships.
+When Aloe rose to become President of Providence, newspapers proudly named Rose as his foster mother—linking the republic’s highest office straight back to her quiet Ponyville kitchen.
 
 ## Extraordinary visitors
 
-The Rosey Residence scenes sometimes bring the supernatural into an otherwise domestic world, including interactions involving Rosa Maledicta.
+Life at Rosey Residence isn’t always strictly ordinary; Rose’s open door has drawn unusual and even supernatural visitors into her parlor, including Rosa Maledicta.
 
-## Last scene
+## At home in Ponyville
 
-In May 2023, Rose remains at home in Ponyville. No later definitive change to her household is established by this entry.
+By May 2023, Rose remained comfortably at home in Ponyville, keeping Rosey Residence a welcoming refuge for family and friends.

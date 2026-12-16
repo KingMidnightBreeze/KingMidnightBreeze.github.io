@@ -39,14 +39,14 @@ sources:
 
 ## Corporate empire and political reach
 
-Scarlet Blackgold is an Equestrian-born unicorn mare based in [[providence|Providence]] whose [[blackgold-oil|Black Gold Oil Co.]] grew into the world’s largest private exporter of crude oil, fuel, and military-grade lubricants. In January 2022, she sealed a landmark $710 million oil contract with President [[aloe-florent|Aloe Florent]] while cutting defense rival [[david-ambers|David Ambers]] out as the middleman—launching a fierce, ongoing corporate cold war between their two companies.
+Scarlet Blackgold is an Equestrian-born unicorn mare operating out of [[providence|Providence]], where her [[blackgold-oil|Black Gold Oil Co.]] grew into the world’s largest private exporter of crude oil, fuel, and military-grade lubricants. In January 2022, she locked in a landmark $710 million oil contract with President [[aloe-florent|Aloe Florent]] while cutting defense rival [[david-ambers|David Ambers]] out as middleman—igniting a bitter corporate cold war between their two firms.
 
-Beneath her smooth corporate charm, Scarlet operates an aggressive political and covert-arms network: bribing legislators, funding friendly campaigns, and selling undocumented antimatter plasma weapons to foreign buyers.
+Behind her polished executive charm runs an aggressive political and black-market machine: bribing legislators, bankrolling friendly campaigns, and moving undocumented antimatter plasma weapons to foreign buyers.
 
 ## Canterhorn and Arcanite weapons
 
-In November 2022, [[midnight-breeze|King Midnight Breeze]] inadvertently exposed Scarlet’s unlicensed weapons manufacturing in front of President Aloe Florent and a delighted David Ambers at [[canterhorn-castle|Canterhorn Castle]]. Rather than breaking her empire, the confrontation ended with Aloe granting her a regulated weapons license under federal oversight so that Midnight could keep an Equestrian-born manufacturer building [[arcanite|Arcanite]] weaponry using Ambers’s refined crystals.
+In November 2022, [[midnight-breeze|King Midnight Breeze]] accidentally exposed Scarlet’s unlicensed weapons manufacturing in front of President Aloe Florent and a gleeful David Ambers at [[canterhorn-castle|Canterhorn Castle]]. Rather than sinking her empire, the fallout ended with Aloe granting her a regulated weapons license under federal oversight so Midnight could keep an Equestrian-born manufacturer producing [[arcanite|Arcanite]] weaponry using Ambers’s refined crystals.
 
 ## Late 2023 standing
 
-By May 2023, Scarlet showcased 79%-pure refined Arcanite crystals and plasma sidearms to newly elected President [[sierra-cartner|Sierra Cartner]], though her boast about shutting David Ambers out soured Sierra on her monopolistic streak. In June 2023, Scarlet remained at the center of high-stakes corporate research, weighing whether to sell or retain a powerful discovery.
+By May 2023, Scarlet was pitching 79%-pure refined Arcanite crystals and plasma sidearms to newly elected President [[sierra-cartner|Sierra Cartner]], though boasting about freezing David Ambers out soured Sierra on her monopolistic streak. By June 2023, Scarlet remained at the center of high-stakes corporate research, deciding whether to sell a powerful new discovery or keep it locked away as a company secret.

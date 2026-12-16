@@ -1,6 +1,6 @@
 ---
 title: jake
-summary: A reformed changeling with transformation and teleportation abilities in the submitted profile.
+summary: A reformed changeling skilled in transformation and teleportation.
 status: submission
 coverage: background
 tags:
@@ -15,4 +15,4 @@ sources:
 
 ## Character background
 
-A reformed changeling with transformation and teleportation abilities in the submitted profile.
+Jake is a reformed changeling whose abilities center on transformation and teleportation.

@@ -13,8 +13,8 @@ related:
 
 ## Her role
 
-In an April 2022 Ditrysium scene Helvia introduces herself as Recina’s mother.
+Queen Helvia rules Ditrysium and is the mother of Queen Recina, bridging two generations of changeling royalty. She stepped into view in Ditrysium in April 2022, introducing herself warmly as Recina’s mother.
 
 ## The family
 
-Helvia also identifies Coca as Recina’s newly adopted daughter. That makes Helvia relevant to the family history surrounding Recina and Coca, not just to the governance of Ditrysium.
+During that same gathering, Helvia welcomed Coca as Recina’s newly adopted daughter, anchoring the quieter family circle behind the Junta’s royal leadership.

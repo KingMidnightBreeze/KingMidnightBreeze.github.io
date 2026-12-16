@@ -1,6 +1,6 @@
 ---
 title: OKB Zero
-summary: A laboratory and engineering hub for changeling technology, health, armor and manufacturing.
+summary: The changeling R&D and engineering hub behind hive medicine, protective armor, and advanced manufacturing.
 tags:
   - Science
   - Engineering
@@ -26,12 +26,12 @@ sources:
 
 ## Purpose
 
-OKB Zero is a changeling technical center for medical systems, protective armor, manufacturing and other advanced research.
+OKB Zero serves as a central changeling laboratory and engineering hub, driving work on medical systems, protective armor, manufacturing, and other advanced technologies.
 
 ## Researchers
 
-Phobos is a recurring scientific figure. Coca also visits, making the setting part of the royal family’s story as well as the industrial one.
+[[phobos|Phobos]] anchors the facility’s recurring scientific work, while visits from [[coca|Coca]] tie the lab into the royal family’s personal story as much as the hives’ industrial output.
 
 ## Political importance
 
-Its projects intersect with defense planning, the needs of the hives and Recina’s government.
+Projects inside OKB Zero rarely stay purely academic—its work feeds directly into defense planning, everyday hive needs, and the priorities of Recina’s government.

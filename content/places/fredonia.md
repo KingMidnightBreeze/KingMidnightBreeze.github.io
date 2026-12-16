@@ -1,6 +1,6 @@
 ---
 title: Fredonia
-summary: The Providencian city where diplomacy, daily life, hospitals and national government regularly intersect.
+summary: Providence’s bustling capital—a city of state summits, royal visits, hospitals, businesses, and everyday street life.
 nation: providence
 tags:
   - Providence
@@ -32,8 +32,8 @@ sources:
 
 ## Capital and diplomacy
 
-Fredonia is Providence’s recurring seat for leadership meetings and visits from Equestrian royals. In 2021, those meetings included discussion of a transoceanic bridge.
+Fredonia is [[providence|Providence]]’s seat of government and the usual stage for leadership summits and visits from Equestrian royals—including the 2021 talks over a proposed transoceanic bridge.
 
 ## Life beyond government
 
-Hospitals, businesses, streets and families appear throughout Fredonia, as do high-level diplomatic encounters.
+Step away from the diplomatic motorcades and Fredonia reads like any living metropolis, filled with busy streets, local businesses, hospitals, and families whose daily routines run right alongside high-stakes statecraft.

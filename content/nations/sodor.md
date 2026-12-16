@@ -29,12 +29,12 @@ sources:
 
 ## From defeat to exile
 
-After the junta defeated the reformist movement, surviving reformists evacuated to Sodor, off the coast of the United Kingdom. They worked to build a different society from the one they left behind.
+After the Changeling Junta crushed the reformist movement, surviving reformists evacuated to **Sodor**, an island off the coast of the United Kingdom, determined to build a different kind of changeling society in exile.
 
 ## An improvised state
 
-Contemporary dispatches describe outside support from Equestria and the United Nations, then the gradual formation of local law enforcement, currency, farms and civilian institutions.
+Backed by outside aid from Equestria and the United Nations, the exiles gradually assembled the foundations of a working state—establishing local law enforcement, a currency, farms, and civilian institutions from the ground up.
 
 ## An unresolved question
 
-Sodor represents a rival vision for changeling society. Its existence keeps the ideological divide alive well after the main battles of the civil war end.
+Standing as a living rival to the Junta’s vision of changelingkind, Sodor kept the civil war’s ideological divide alive long after the fighting ended.

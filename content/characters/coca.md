@@ -29,7 +29,7 @@ channels:
   - okb-zero
 last:
   date: May 11, 2023 · Vesalipolis
-  text: Coca was last seen spending time with Emily and walking around Vesalipolis, still living as Queen Recina and Icarus’s adopted daughter while wrestling with her identity between her royal family and her Providencian origins.
+  text: Last seen walking around Vesalipolis with Emily, still living as Queen Recina and Icarus’s adopted daughter while torn between her royal upbringing and her Providencian roots.
 sources:
   - channel: ditrysium
     message: "959520088443207730"
@@ -54,4 +54,4 @@ Two weeks after receiving her name, Coca accidentally evolved into a frost-kisse
 
 ## Caught between two worlds
 
-As she matured amid [[vesalipolis|Vesalipolis]], [[soryth-hive|Soryth]], [[ditrysium|Ditrysium]], and [[okb-zero|OKB Zero]], Coca became painfully aware of the tension at the heart of her life: she was a child of Providence being raised as a princess in the throne room of the queen preparing for potential war against it. Though deeply loyal to her adoptive family, she quietly wondered whether she truly belonged in the royal court or longed for a home of her own.
+Growing up across [[vesalipolis|Vesalipolis]], [[soryth-hive|Soryth]], [[ditrysium|Ditrysium]], and [[okb-zero|OKB Zero]], Coca felt the contradiction at the center of her life: a child of Providence raised as a princess in the court of a queen preparing for potential war against her homeland. Loyal as she was to her adoptive family, she quietly wondered whether she truly belonged in the royal court—or longed for a home of her own.

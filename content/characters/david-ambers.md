@@ -1,6 +1,6 @@
 ---
 title: David Ambers
-summary: The brash, privately held founder and CEO of Amber Weapons Industries, Providence’s premier defense contractor and arch-rival to Scarlet Blackgold.
+summary: Brash founder and former CEO of Amber Weapons Industries—Providence’s premier defense contractor and Scarlet Blackgold’s sharpest rival—killed in a helicopter crash still under investigation.
 aliases:
   - Ambers
   - CEO Ambers
@@ -9,11 +9,14 @@ tags:
   - Business
   - Providence
 facts:
-  Role: Founder & CEO, Amber Weapons Industries
-  Headquarters: Westport, Providence
-  Ownership: Privately held
+  Role: Founder & former CEO, Amber Weapons Industries
+  Status: Deceased (helicopter crash, under investigation)
+  Headquarters: Westport, Calastra, Providence
+  Family: Father of Elizabeth Ambers
   Rival: Scarlet Blackgold
 related:
+  - elizabeth-ambers
+  - david-ambers-crash
   - amber-weapons
   - scarlet-blackgold
   - blackgold-oil
@@ -28,24 +31,28 @@ channels:
   - 🕍castle-of-canterhorn
   - capital-building
 last:
-  date: June 2023 · Providence
-  text: Remains privately held and fiercely competitive against Black-Gold Oil Co., looking to capitalize on Sierra Cartner’s skepticism toward Scarlet Blackgold’s monopoly.
+  date: Under investigation · Providence
+  text: Killed in a helicopter crash still under investigation; his daughter Elizabeth Ambers succeeded him and renamed the company to Ambers Corporation.
 ---
 
 ## The defense contractor of Westport
 
-David Ambers is the outspoken founder and CEO of [[amber-weapons|Amber Weapons Industries]] (often called Ambers Corp), operating from a waterfront skyscraper in Westport, Providence. Unlike publicly traded conglomerates, Ambers Corp is privately held—a fact David gleefully uses to taunt rivals who threaten hostile buyouts.
+From a waterfront skyscraper in [[westport|Westport]], [[providence|Providence]], David Ambers ran [[amber-weapons|Amber Weapons Industries]] (often called Ambers Corp) with a loud streak and a fiercely independent hand. Because the company was privately held, David took open pleasure in taunting rivals who threatened hostile buyouts.
 
-His company builds supercarriers, Mach 3.6 pony-adapted fighter jets, plasma munitions, antimatter propulsion systems, and high-purity refined [[arcanite|Arcanite]] crystals.
+His catalog spanned the bleeding edge of Providencian defense: supercarriers, Mach 3.6 pony-adapted fighter jets, plasma munitions, antimatter propulsion systems, and high-purity refined [[arcanite|Arcanite]] crystals.
 
 ## Corporate rivalry with Scarlet Blackgold
 
-David’s defining business rivalry is with [[scarlet-blackgold|Scarlet Blackgold]] of [[blackgold-oil|Black Gold Oil Co.]]. In January 2022, Scarlet flew into Westport to cut Ambers out as the oil middleman for Fredonia’s government contracts. Pragmatic enough to accept the shift so long as fuel prices stayed fair, David nonetheless kept close tabs on her political lobbying and suspiciously large orders of plasma weapons.
+David’s sharpest rivalry is with [[scarlet-blackgold|Scarlet Blackgold]] of [[blackgold-oil|Black Gold Oil Co.]]. When Scarlet flew into Westport in January 2022 to cut Ambers out as the oil middleman on Fredonia’s government contracts, David was pragmatic enough to accept the change as long as fuel prices stayed fair—while quietly tracking her political lobbying and suspiciously large orders of plasma weapons.
 
-Months later, after Scarlet dismissed him as a strictly domestic contractor, David undercut Black Gold by 10% to secure a major defense contract with [[alyssa-abram|Queen Alyssa Abram]] of [[columbia|Columbia]]. He also traveled to [[rijekograd|Rijekograd]] at [[aloe-florent|Aloe Florent]]’s request to offer [[river-swirl|River Swirl]] export defense systems for the [[river-federation|River Federation]].
+Months later, after Scarlet brushed him off as a strictly domestic contractor, David undercut Black Gold by 10% to land a major defense deal with [[alyssa-abram|Queen Alyssa Abram]] of [[columbia|Columbia]]. At [[aloe-florent|Aloe Florent]]’s request, he also traveled to [[rijekograd|Rijekograd]] to pitch export defense systems to [[river-swirl|River Swirl]] for the [[river-federation|River Federation]].
 
 ## Arcanite refinement and Canterhorn
 
-Ambers Corp’s R&D division achieved a major breakthrough in November 2022 after [[midnight-breeze|King Midnight Breeze]] agreed to share raw Equestrian Arcanite crystals with Providence and the River Federation. Within days, David’s scientists refined the crystals to up to 12% higher purity than Equestrian baselines—and rumors circulated of synthetic Arcanite research as well.
+In November 2022, after [[midnight-breeze|King Midnight Breeze]] agreed to share raw Equestrian Arcanite crystals with Providence and the River Federation, Ambers Corp’s R&D team delivered a breakthrough. Within days, David’s scientists refined the crystals to up to 12% higher purity than Equestrian baselines, sparking rumors of synthetic Arcanite research as well.
 
-When David delivered his refined crystals to [[canterhorn-castle|Canterhorn Castle]], he was stunned to learn Midnight intended to contract Black Gold Oil for the actual weapons manufacturing. Delighted to watch the fallout, David openly confirmed Scarlet’s unlicensed weapons sales in front of President Aloe Florent, forcing Aloe to issue a regulated license with federal oversight to keep the Equestria–Providence alliance intact.
+Delivering those crystals to [[canterhorn-castle|Canterhorn Castle]], David was floored to learn Midnight planned to hire Black Gold Oil for the weapons manufacturing itself. Relishing the fallout, David openly confirmed Scarlet’s unlicensed weapons sales in front of President Aloe Florent, forcing Aloe to issue a regulated license under federal oversight just to keep the Equestria–Providence alliance intact.
+
+## Fatal helicopter crash
+
+David Ambers was later killed in [[david-ambers-crash|a helicopter crash]] that remains under investigation. Following his death, his daughter [[elizabeth-ambers|Elizabeth Ambers]] took control of the company and renamed it **[[amber-weapons|Ambers Corporation]]**, moving to expand its business beyond weapons manufacturing.

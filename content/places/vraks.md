@@ -1,6 +1,6 @@
 ---
 title: Vraks
-summary: A powerful hive and strategic objective whose contested loyalties accelerate the fall of Chrysalis.
+summary: An industrial changeling hive under Queen Argynnis whose neutrality crisis helped spark the rebellion against Chrysalis.
 nation: changeling-junta
 tags:
   - Industrial hive
@@ -31,12 +31,12 @@ sources:
 
 ## An industrial hive
 
-Vraks was a strategically important industrial center contested during the civil war.
+Built around heavy industry, Vraks stood as a coveted strategic center throughout the Changeling Civil War.
 
 ## Queen Argynnis
 
-Argynnis’s desire for neutrality and Chrysalis’s treatment of her became crucial to Recina’s decision to rebel.
+[[argynnis|Queen Argynnis]]’s desire for neutrality—and Chrysalis’s harsh treatment of her—proved a turning point, helping drive [[recina|Recina]] into open rebellion.
 
 ## Beyond the war
 
-Later Vraks scenes include researchers, manufacturing and automated defenses, giving the hive an ongoing technical role.
+Since the war, Vraks has kept its technical edge within the [[changeling-junta|Changeling Junta]], humming with researchers, manufacturing lines, and automated defenses.

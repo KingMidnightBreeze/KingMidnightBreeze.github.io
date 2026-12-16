@@ -33,34 +33,30 @@ sources:
 
 ## What Arcanite is
 
-The worldbuilding defines Arcanite as a heavy nonmetal with octahedral crystals, distinct from the real mineral with a similar name. It is the material source of the setting’s known magic. Trace amounts within certain species make natural magical abilities possible; concentrated crystals can also be used outside living bodies.
-
-This is a rule of the fictional setting, not a claim about real chemistry or medicine. Its role is to connect seemingly different phenomena—flight, spellcasting, shapeshifting and magical machinery—within one system.
+Arcanite is a heavy nonmetal that forms octahedral crystals (distinct from the real-world mineral with a similar name), and it is the material foundation for all known magic in the setting. Trace amounts inside certain species make natural magical abilities possible, while concentrated crystals can be harnessed outside living bodies—tying flight, spellcasting, shapeshifting, and magical machinery into a single physical system.
 
 ## Natural magic and species
 
-Ponies have traces in their hooves, horns and wings, connecting the material to handling objects, spellcasting and flight. Changelings have corresponding magical structures and use them in changing form. Draconequus are described as having it distributed throughout their bodies, while the included Eeveelutions have traces in their bones.
+Different peoples carry Arcanite in different ways. Ponies hold traces in their hooves, horns, and wings, powering object handling, spellcasting, and flight. Changelings have corresponding magical structures that drive their shapeshifting. Draconequus carry it throughout their entire bodies, while Eeveelutions hold traces in their bones.
 
-Deer are a special case in the rules. Most do not possess useful natural magic, but appropriate magical plants and dietary sources can enable limited abilities in the hooves and antlers. Other unlisted species without natural magic cannot simply gain spellcasting by eating the same substances.
+Deer are an unusual edge case: most lack useful natural magic of their own, yet specific magical plants and dietary sources can awaken limited abilities in their hooves and antlers. Other unlisted species without natural magic can’t replicate that trick simply by eating the same plants.
 
 ## Energy, purity and training
 
-An Arcanite crystal can store and release energy. The rules distinguish capacity from power: size and quantity affect how much can be stored, while concentration and purity affect the complexity of the magic that can be performed.
+Arcanite crystals both store and release energy, and the mechanics separate raw capacity from finesse. Size and quantity determine how much energy a crystal can hold, while concentration and purity determine how complex the magic can be.
 
-Magical education is described as refining the crystals within a unicorn’s horn. More difficult abilities, including teleportation and summoning, require that development. Casting still costs energy, so the system does not make a trained unicorn inexhaustible. The lore connects recovery and increased storage to diet and specialized magical foods.
+For unicorns, magical training works by refining the crystals inside their horns—a prerequisite for demanding feats like teleportation and summoning. Casting still burns through energy, so even a skilled unicorn can run dry, though diet and specialized magical foods help replenish reserves and expand capacity.
 
 ## Tools for those without natural magic
 
-Characters without the biological capacity for natural magic can use external devices. The listed possibilities include specially equipped prosthetics, wands, staffs and technological components. These require access to suitable material and equipment; they are not a universal exception that lets every character develop unlimited powers.
-
-This distinction helps explain why control over crystals and expertise matters politically. A scarce resource can change the capabilities of people and institutions that would not otherwise have access to magic.
+People without natural biological magic aren’t completely locked out of it. External devices—such as specially equipped prosthetics, wands, staffs, and technological components—can channel Arcanite instead. Because those tools rely on scarce crystals and specialized craftsmanship, they don’t hand out unlimited power, which is precisely why controlling crystal supplies and technical expertise carries so much political weight.
 
 ## Deposits, plants and industry
 
-The worldbuilding names Key Lake, the Smokey Mountains and Mount Everhoof as important deposits. It also mentions rumors of traces in the soil of the Everfree Forest and Kululu Jungle, possibly explaining magical plants there. Those plant-related claims are left less settled than the named mining locations.
+Key Lake, the Smokey Mountains, and Mount Everhoof are the best-known mining deposits. Rumors also point to trace Arcanite in the soil of the Everfree Forest and Kululu Jungle as a possible reason for the magical flora growing there, though those claims remain less settled than the major deposits.
 
-Arcanite is used in power systems and military technology as well as personal spellcraft. The encyclopedia records those fictional applications at the level needed to understand the story, rather than treating the setting as a real engineering manual.
+Outside personal spellcraft, Arcanite powers industrial energy grids and advanced military hardware.
 
 ## Its role in the story
 
-Equestria’s cooperation with Providencian researchers and arms manufacturers gives the resource a major geopolitical role. The same element that supports ordinary pony abilities therefore also connects the world’s industry, international dependencies and armed conflicts.
+Equestria’s cooperation with Providencian researchers and arms manufacturers turns Arcanite into a centerpiece of global geopolitics. The same element that lets a pegasus fly or a unicorn cast a spell also drives the world’s heavy industry, strategic alliances, and armed conflicts.

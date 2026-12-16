@@ -34,12 +34,12 @@ sources:
 
 ## After the Civil War
 
-Following Recina’s victory, Olenia was reorganized as a protectorate. The 2021 reports describe General Pharynx overseeing an administration divided into four regions with appointed governors.
+Following Queen Recina’s victory in the Changeling Civil War, Olenia was reorganized as a Junta protectorate. By 2021, General Pharynx oversaw an administration divided into four regions, each placed under an appointed governor.
 
 ## Rebuilding and extraction
 
-Roads, towns, farms and homes were rebuilt, often according to deer preferences, while the regime’s feeding economy introduced a love tax. This is a recurring tension between the promise of protection and the demands of changeling rule.
+Under changeling rule, roads, towns, farms, and homes were rebuilt—often designed to suit native deer preferences. At the same time, the regime’s feeding economy imposed a **love tax**, leaving Olenia caught between promised protection and the ongoing demands of occupation.
 
 ## A stage for later conflict
 
-The Olenian Mountains and Hjortland become sites of occupation, military campaigns, disputed territory and political encounters. The deer’s experiences are essential to understanding the Junta’s claims about its rule.
+Both the Olenian Mountains and Hjortland remained flashpoints for occupation, military campaigns, territorial disputes, and high-stakes diplomacy, putting the deer population at the center of debates over the legitimacy of Junta rule.

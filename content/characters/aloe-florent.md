@@ -1,6 +1,8 @@
 ---
 title: Aloe Florent
 summary: A Leafeon rescued from an Equestrian jungle by Rose Petal, whose rise from a Ponyville household led to two terms as President and later Chief Justice of Providence.
+image: images/characters/aloe-florent.jpg
+imageAlt: Portrait of Aloe Florent
 aliases:
   - Aloe Florence
   - Aloe
@@ -49,7 +51,7 @@ Aloe’s story begins in grief: as a young Leafeon orphaned in an Equestrian jun
 
 After a sudden growth spurt in November 2021, Aloe moved to [[fredonia|Fredonia]] to make his own way. A chance café meeting with wealthy Umbreon stockbroker [[lilith-defeo-jr|Lilith DeFeo Jr.]] introduced him to both his own species and the world of politics, sparking a lasting partnership and inspiring him to file for the Senate the very next morning.
 
-The relationships around Rose also connect Aloe to [[rosa-maledicta|Rosa Maledicta]] and the unresolved questions surrounding her. Personal concern for people close to the family continues alongside his national responsibilities.
+Through Rose’s household, Aloe also crossed paths with [[rosa-maledicta|Rosa Maledicta]] and the strange mysteries around her—a reminder that even at the height of his political career, his ties to Ponyville never faded.
 
 ## Two presidencies and the reformists
 

@@ -33,18 +33,18 @@ last:
 
 ## Surgeon and statesman
 
-Senator Michael Rush represents Gazon in the Providencian Senate while also practicing as one of the finest surgeons at Fredonia Medical. A quiet, principled Espeon with strong telekinetic abilities, he lives in a modest cabin in the Gazonian countryside and balances legislative ethics with hands-on medical care.
+Senator Michael Rush represents Gazon in the Providencian Senate while also practicing as one of the premier surgeons at Fredonia Medical. A quiet, principled Espeon with formidable telekinetic skill, he lives in a modest cabin in the Gazonian countryside, balancing legislative ethics with hands-on medicine.
 
 ## Saving King Midnight Breeze
 
-In September 2021, [[midnight-breeze|King Midnight Breeze]] was rushed into Fredonia Medical with severe internal injuries, a cursed stab wound, a broken wing, and spinal misalignment. Rush led the emergency surgery, stabilizing the cursed wound, restoring Midnight’s internal organs, and improving the nerve-to-muscle connections in Midnight’s wings—cementing a lasting friendship between the senator and the Equestrian king.
+In September 2021, [[midnight-breeze|King Midnight Breeze]] was rushed into Fredonia Medical with severe internal injuries, a cursed stab wound, a broken wing, and spinal misalignment. Rush led the emergency surgery, stabilizing the cursed wound, repairing Midnight’s internal organs, and improving the nerve-to-muscle connections in his wings—forging a lasting friendship between the senator and the Equestrian king.
 
 ## Conscience of the Senate
 
-Though Rush narrowly lost the November 2021 presidential election to rookie [[aloe-florent|Aloe Florent]], he worked closely alongside Aloe’s administration while refusing to look away from corporate corruption. When he caught a fellow senator accepting an $8 million bribe from [[scarlet-blackgold|Scarlet Blackgold]], Rush confronted him directly in his office.
+After narrowly losing the November 2021 presidential election to newcomer [[aloe-florent|Aloe Florent]], Rush worked closely with Aloe’s administration while refusing to look past corporate corruption. When he caught a fellow senator pocketing an $8 million bribe from [[scarlet-blackgold|Scarlet Blackgold]], Rush walked straight into his office and confronted him.
 
-In March 2022, after federal delays left [[thorax|King Thorax]]’s Reformed Changelings struggling in their mountain refuge, Rush personally traveled on behalf of Gazon with $10 billion in aid, security guarantees, and a sincere apology. Later that year, in November 2022, Rush was the surgeon on duty when Midnight carried the mortally wounded President [[ember-h-williams|Ember H. Williams]] into Fredonia Medical, preserving the assassin’s bullet as evidence.
+In March 2022, after federal delays left [[thorax|King Thorax]]’s Reformed Changelings struggling in their mountain refuge, Rush traveled personally on behalf of Gazon with $10 billion in aid, security guarantees, and a sincere apology. Later that year, in November 2022, he was the surgeon on duty when Midnight carried the mortally wounded President [[ember-h-williams|Ember H. Williams]] into Fredonia Medical, carefully preserving the assassin’s bullet as evidence.
 
 ## The 2023 presidential bid
 
-In January 2023, with Aloe reaching his term limit, Rush mounted a second presidential campaign alongside running mate Sidney Adams, winning strong caucus backing before narrowly losing the general election to political outsider [[sierra-cartner|Sierra Cartner]].
+In January 2023, with Aloe reaching his term limit, Rush launched a second presidential run alongside running mate Sidney Adams, earning strong caucus backing before narrowly falling in the general election to political outsider [[sierra-cartner|Sierra Cartner]].

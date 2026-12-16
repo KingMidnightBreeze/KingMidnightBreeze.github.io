@@ -1,6 +1,6 @@
 ---
 title: AspieJack
-summary: An Earth pony teenager who enjoys games, drawing and socializing. His submitted history centers on his family and growing up with autism.
+summary: A sixteen-year-old earth pony who loves drawing, toys, games, and hanging out with friends, shaped by his close-knit family and growing up with autism.
 status: submission
 coverage: background
 tags:
@@ -14,22 +14,12 @@ sources:
     date: Saturday, June 10, 2023 10:45 PM
 ---
 
-## Personality
+## Personality and interests
 
-Anxious, Confusing, Funny, awkward
+Anxious, funny, awkward, and occasionally hard to read, AspieJack unwinds by drawing, playing with toys and games, and socializing with friends. He dislikes annoying situations, certain noises, and feeling weak.
 
-## Likes
+## Background
 
-Playing with toys and Games, socializing with friends
+From foalhood, AspieJack stood out from other young ponies—crying more often and struggling to put into words what was bothering him. Frequent doctor visits and pony play therapy helped him find his voice as he grew older. When his cutie mark appeared, it was a green, red, yellow, and blue puzzle piece, celebrating his autism and what makes him unique.
 
-## Dislikes
-
-Annoying situations, certain Noises, being weak
-
-## Hobbies
-
-Playing with toys and games, drawing
-
-## Original character background
-
-When he was born he acted differently than other fillies, he cried more than some, and had a hard time expressing what’s wrong, he had to go to pony play therapy and to a doctor a lot to help with his problems, as he got older he could express himself more, but when he got his cutie mark, it was a green red yellow and blue puzzle, he had autism and that’s what made him special, he still plays with toys at age 16, plays games every once and a while, lives with his parents, ones a earth pony named Dandy and the other is a Pegasus named Jewely, he has 2 sisters, one who is older and one who is younger, Sunshine belle and moonlight belle
+At sixteen, he still enjoys toys alongside occasional games and lives at home with his parents—Dandy, an earth pony, and Jewely, a pegasus—and his two sisters, Sunshine Belle and Moonlight Belle, one older and one younger.

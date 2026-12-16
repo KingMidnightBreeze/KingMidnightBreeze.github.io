@@ -27,34 +27,34 @@ sources:
 
 ## War becomes a struggle for survival
 
-In the later origin account, the crisis begins around the battle of Whitebell and the Yeacon River during the Second Changeling Invasion. A fictional disease spreads through the war zone, affecting ponies and changelings alike. The archive uses several descriptions of the disease; this is the setting’s fictional Pathogen, not a medical account of a real organism.
+The **Pathogen crisis** erupted around the battle of Whitebell and the Yeacon River during the Second Changeling Invasion, when a devastating plague swept through the war zone and struck ponies and changelings alike.
 
-The outbreak destroys the possibility of continuing the invasion as an ordinary campaign. Changelings lose access to the love needed to sustain their forces, infected communities become a danger to their neighbors, and both sides face losses beyond those inflicted by each other.
+The outbreak made ordinary warfare impossible. Cut off from the love needed to sustain their ranks, changeling forces faltered while infected towns became deadly hazards to their neighbors, inflicting losses far worse than the battle itself.
 
 ## An alliance born of necessity
 
-The Mane Six recognize that defeating one another will not stop the catastrophe. Their cooperation with Chrysalis and with reformed changelings creates a practical alliance for survival, even though hatred and mistrust have not vanished.
+Recognizing that fighting one another would only doom both species, the Mane Six forged an uneasy survival alliance with Queen Chrysalis and reformed changelings—even as old hatreds and mistrust lingered beneath the surface.
 
-Rainbow Dash and Applejack scout for surviving settlements and help establish communication between them. Fluttershy and Pinkie Pie work with reformists, while Twilight and Rarity focus on containment and the search for a cure. The scattered laboratories make it possible to share discoveries instead of leaving every community isolated.
+Rainbow Dash and Applejack scouted for surviving settlements and reestablished lines of communication. Fluttershy and Pinkie Pie worked alongside the reformists, while Twilight Sparkle and Rarity led containment efforts and the hunt for a cure, linking scattered laboratories so discoveries could be shared instead of lost in isolation.
 
 ## The search for a cure
 
-Twilight’s initial attempts to solve the crisis through magic fail. The struggle continues across months, during which settlements and laboratories are lost. The successful breakthrough comes from a laboratory at Hollow Shades.
+Twilight’s first attempts to break the plague with magic failed. Months passed as settlements and laboratories fell one by one, until a laboratory in **Hollow Shades** finally achieved a breakthrough.
 
-The cure is shared through the surviving research network and used in a broader recovery effort led in part by Rainbow and Applejack. The story also places Midnight Breeze and Solar Eclipse in the Whinnyapolis effort, where their medical and relief work bring them together.
+Distributed across the surviving research network, the cure powered a wider recovery effort led in part by Rainbow Dash and Applejack. In Whinnyapolis, the medical and relief campaign also brought Midnight Breeze and Solar Eclipse together.
 
 ## Recovery and a new monarch
 
-When the survivors return to Canterlot, the Mane Six are celebrated. Celestia and Luna are missing, and a council and the public consider who should rule while the search continues. Rainbow’s direct role in encouraging and rescuing communities wins support, and she becomes queen.
+When survivors returned to Canterlot, the Mane Six were hailed as heroes. With Princesses Celestia and Luna still missing, a council and the public weighed who should govern while searches continued. Rainbow Dash’s tireless work rallying and rescuing cut-off communities won broad support, and she was crowned **queen**.
 
-She brings her friends and Scootaloo into the new administration. Recovery does not restore the old order exactly as it was: the crown, the relationship with changelings and the lives of survivors have all changed.
+Bringing her friends and Scootaloo into the new administration, Rainbow presided over a kingdom permanently altered—in its crown, its ties with changelings, and the lives of its survivors.
 
 ## The unresolved danger
 
-The backstory leaves some abandoned laboratories unaccounted for. Stories of infected creatures and disappearances survive as rumors that many citizens dismiss. The cure’s knowledge is no longer readily at hand in ordinary society, leaving the possibility of another outbreak unresolved.
+Even after the recovery, several abandoned laboratories remained unaccounted for. Rumors of infected creatures and unexplained disappearances still circulate, though most citizens dismiss them. With knowledge of the cure no longer readily at hand in ordinary society, the threat of a second outbreak has never been fully laid to rest.
 
-Rainbow’s later illness makes the crisis personally relevant to the next royal succession. Midnight can save her life but cannot undo all the damage; her resulting incapacity contributes to his selection as successor.
+The Pathogen also reshaped the next royal succession: when Rainbow later fell ill, Midnight Breeze saved her life but could not undo the lasting damage, leading to her removal and his selection as king.
 
-## Chronology note
+## Chronology
 
-The archive dates the backstory across a broad period and contains individual biographies with their own chronology, so exact year-by-year reconciliation remains an editorial question.
+Because accounts of the outbreak span a wide stretch of history and vary across personal biographies, its exact year-by-year timeline remains unsettled.

@@ -1,6 +1,6 @@
 ---
 title: Castle of Canterhorn
-summary: A sprawling center of government, medicine, family, diplomacy and danger—the largest single channel in the archive.
+summary: Equestria’s seat of royal power in Canterlot—part court, part family home, and part diplomatic crossroads.
 nation: equestria
 tags:
   - Canterlot
@@ -28,12 +28,12 @@ sources:
 
 ## A living palace
 
-More than 32,000 substantive messages are preserved in the Castle of Canterhorn export. Foreign leaders, royals, children, doctors, guards and unexpected visitors all cross its rooms.
+Perched in Canterlot, the Castle of Canterhorn rarely knows a quiet hour. Foreign leaders, royals, children, doctors, guards, and unannounced visitors continually cross its halls, making it the single most heavily documented setting in the archive with more than 32,000 messages.
 
 ## The political nerve center
 
-State visits, personal medical emergencies, royal debates and international disputes play out here, often within the same sequence of messages.
+High statecraft and sudden crisis share the same corridors here. State visits, royal debates, and international disputes unfold alongside personal medical emergencies—often back-to-back within the same sequence of events.
 
 ## Not every scene is a headline
 
-The castle is also a domestic space. Reading its chronological scenes reveals the personalities behind the most important speeches.
+For all its ceremony, Canterhorn is still a lived-in family home. Between the grand speeches and treaty talks, its private rooms hold the quieter domestic moments that show the personalities behind the crown.

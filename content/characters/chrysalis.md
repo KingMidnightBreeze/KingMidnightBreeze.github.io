@@ -1,6 +1,6 @@
 ---
 title: Queen Chrysalis
-summary: The former ruler at the center of the changeling war, whose leadership became the catalyst for Recina’s seizure of power.
+summary: Former ruler of the changelings whose desperate civil war leadership triggered Recina’s coup.
 tags:
   - Changeling
   - Former queen
@@ -31,12 +31,12 @@ sources:
 
 ## Traditionalist ruler
 
-The August war reports portray Chrysalis leading a desperate fight against Thorax’s reformists while relying on Recina to hold the major hives.
+In August 2021, Chrysalis waged a desperate campaign against Thorax’s reformists, leaning heavily on Recina to keep the major hives in line.
 
 ## Vraks and the rupture
 
-A dispute over Queen Argynnis’s attempt to remain neutral exposed the limits of Chrysalis’s authority. Recina used the revelations to rally her own troops.
+Her authority cracked over Hive Vraks. A clash over Queen Argynnis’s attempt to remain neutral gave Recina the opening—and the grievance—to rally troops against her.
 
 ## The end of a reign
 
-The chronicles subsequently report Chrysalis’s capture and execution, followed by Recina’s self-coronation. This is the reported course of events in the preserved 2021 political timeline.
+Chrysalis’s reign ended in capture and execution, clearing the way for Recina to crown herself queen.

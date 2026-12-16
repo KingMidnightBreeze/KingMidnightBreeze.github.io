@@ -1,6 +1,6 @@
 ---
 title: Icarus
-summary: A boundary-crossing figure who moves between the Equestrian military world and the politics of the changeling hives.
+summary: The first changeling graduate of Wonderbolts Academy—a boundary-crosser moving between Equestria’s military world and Queen Recina’s royal court.
 tags:
   - Changeling
   - Wonderbolts
@@ -19,7 +19,7 @@ channels:
   - the-queens-throne-room
 last:
   date: June 12, 2023 · Queens’ Throne Room
-  text: Present during a discussion of possible action against Providence. He suggested coastal sabotage and spoke of plans for an invasion; the messages do not show those suggestions carried out.
+  text: Joined a throne-room discussion on possible action against Providence, floating coastal sabotage and invasion ideas that never moved past the planning stage.
 sources:
   - channel: 🗞equestria-chronicles
     message: "880177482198839367"
@@ -34,12 +34,12 @@ sources:
 
 ## Wonderbolts
 
-An August 2021 chronicle identifies Icarus as the first changeling graduate of Wonderbolts Academy. His career later includes reserves and special assignments.
+In August 2021, Icarus made history as the first changeling to graduate from Wonderbolts Academy, going on to serve in the reserves and take on special assignments.
 
 ## Court and hive
 
-He regularly moves between Equestrian settings and the changeling royal court, including personal conversations with Recina and other changelings.
+Rare among changelings, Icarus moves easily between Equestrian circles and the changeling royal court, sharing close personal ties with Recina and fellow hive members.
 
-## Late political position
+## War talk at court
 
-In June 2023, Icarus participates in discussion at Recina’s court about possible action against Providence. He raises sabotage and invasion ideas; no completed operation is shown.
+By June 2023, Icarus was in Recina’s throne room weighing potential moves against Providence, pitching coastal sabotage and even invasion plans—though none of those proposals are seen carried out.

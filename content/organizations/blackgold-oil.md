@@ -1,6 +1,6 @@
 ---
 title: Black Gold Oil Co.
-summary: A major energy enterprise selling fuel, refining technologies and strategic materials across national borders.
+summary: Scarlet Blackgold’s international energy powerhouse, supplying fuel, refining tech, and strategic materials across national borders.
 tags:
   - Oil
   - Industry
@@ -31,12 +31,12 @@ sources:
 
 ## Business
 
-Black Gold Oil supplies petroleum products and refining services on a large international scale, including to government customers.
+Black Gold Oil operates on a massive international scale, supplying petroleum products and refining services to both commercial markets and foreign governments.
 
 ## Leadership
 
-Scarlet Blackgold appears in direct business and political negotiations, often with heads of state or their representatives.
+[[scarlet-blackgold|Scarlet Blackgold]] leads from the front, stepping directly into high-stakes commercial and political negotiations with heads of state and their envoys.
 
 ## Research
 
-The company also explores unusual and arcane materials, with later discussions over whether powerful findings should remain proprietary.
+Beyond conventional fuel, the company invests in unusual and arcane materials—sparking later debates over whether discoveries with that much potential should stay locked behind corporate secrecy.

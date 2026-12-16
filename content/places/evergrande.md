@@ -1,6 +1,6 @@
 ---
 title: Evergrande
-summary: The capital and royal seat of Columbia, home to Queen Alyssa Abram as she opens the western Zebrican kingdom to foreign diplomacy.
+summary: The royal capital of Columbia, where Queen Alyssa Abram is steering the western Zebrican kingdom onto the world stage.
 nation: columbia
 tags:
   - Columbia
@@ -17,4 +17,4 @@ related:
 
 ## Royal seat of Columbia
 
-Evergrande is the home and seat of [[alyssa-abram|Queen Alyssa Abram]] in [[columbia|Columbia]]. Following the death of the previous monarch, Evergrande became the center of Columbia’s shift away from isolationism toward new diplomatic and commercial ties with [[equestria|Equestria]] and [[providence|Providence]].
+Evergrande is the capital and royal seat of [[alyssa-abram|Queen Alyssa Abram]] in [[columbia|Columbia]]. After the death of the previous monarch, the city became the launchpad for Columbia’s break with isolationism, opening new diplomatic and commercial ties with [[equestria|Equestria]] and [[providence|Providence]].

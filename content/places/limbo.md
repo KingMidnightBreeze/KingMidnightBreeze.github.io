@@ -1,6 +1,6 @@
 ---
 title: Limbo
-summary: A supernatural location with its own scenes, separate from the ordinary geographic map.
+summary: A supernatural plane set outside ordinary geography, drifting apart from the nations of the waking world.
 related:
   - dream-realm
   - rosa-maledicta
@@ -8,8 +8,8 @@ related:
 
 ## Place in the RP
 
-Limbo appears as an active supernatural setting separate from ordinary geography.
+Limbo is an active supernatural realm beyond the borders of the physical map, hosting encounters detached from ordinary nations and cities.
 
 ## Not yet defined
 
-The source material does not establish one tidy, fully resolved set of borders or travel rules for every supernatural location.
+Like the [[dream-realm|Dream Realm]], Limbo resists neat cartography—its boundaries and the rules for crossing into or out of it remain fluid and largely unmapped.

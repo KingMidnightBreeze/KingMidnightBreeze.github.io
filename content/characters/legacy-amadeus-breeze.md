@@ -1,6 +1,6 @@
 ---
 title: Amadeus Breeze
-summary: A young royal of the Breeze family with an interest in history and military replicas. An early submission describes a different succession state from later scenes; treat it as an earlier character snapshot.
+summary: A young Breeze royal fascinated by history and military replicas, captured in an early 2021 profile that imagines a different succession from later scenes.
 status: submission
 coverage: background
 tags:
@@ -15,10 +15,10 @@ sources:
     date: Tuesday, October 26, 2021 3:54 PM
 ---
 
-## Original character background
+## Early profile
 
-The young soon to be ruler of Equestria, Amadeus, was born a while back. He had always had a fascination with learning about history, and loves collecting replicas of old weapons and shields. He is currently 9 years old and now forced to take up the responsibility of being ruler of Equestria after his dad, Midnight Breeze, was eaten alive by a changeling queen.
+A nine-year-old pegasus of the Breeze family, Amadeus grew up fascinated by history and happiest collecting replicas of old weapons and shields. In this early draft of his story, he is thrust onto Equestria’s throne far too young after his father, Midnight Breeze, is eaten alive by a changeling queen.
 
 ## Hobbies
 
-He loves sweet candy, collecting historical replicas, learning about history, pretending like his a great commander.
+Outside royal duties, he loves sweet candy, studying history, collecting historical replicas, and pretending to be a great military commander.

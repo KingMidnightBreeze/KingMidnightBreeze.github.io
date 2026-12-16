@@ -34,12 +34,12 @@ sources:
 
 ## At war with family
 
-The August 2021 chronicles identify Pharynx as Thorax’s brother and describe his violent conflict with the reformist cause.
+Thorax’s own brother, Pharynx stood squarely on the opposite side of the changeling civil war, throwing himself into the violent campaign to crush the reformist movement in August 2021.
 
 ## Hjortland
 
-Pharynx leads the assault on Hjortland as reformists evacuate, before assuming a major administrative role in the occupied deer lands.
+As the reformists scrambled to evacuate, Pharynx led the assault on Hjortland. Once the city fell, he stepped straight from battlefield command into a leading administrative post over the occupied deer lands.
 
 ## Occupation government
 
-The archive describes him supervising reconstruction and the regional governorship system under Recina’s protectorate.
+Under Recina’s protectorate, Pharynx oversaw reconstruction and the regional governorship system across occupied Olenia, turning military conquest into day-to-day rule.

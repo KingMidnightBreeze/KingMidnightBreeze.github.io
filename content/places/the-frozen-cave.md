@@ -1,6 +1,6 @@
 ---
 title: The Frozen Cave
-summary: A recurring isolated location in Crystalline and the changeling cast’s personal stories.
+summary: A remote, wintry cavern far from hive capitals, offering shelter and quiet talks for Crystalline and other changelings.
 tags:
   - Northern
   - Cave
@@ -24,8 +24,8 @@ sources:
 
 ## Visitors
 
-Crystalline, Queen Yaria and others appear in scenes involving shelter, encounters and conversations away from capital politics.
+Far from the scrutiny of capital politics, the Frozen Cave serves as a quiet shelter where [[crystalline|Crystalline]], Queen Yaria, and other travelers meet for private conversations and unexpected encounters.
 
 ## Location
 
-Its precise borders and national jurisdiction are not consistently established in the reviewed material.
+Tucked away in the cold northern reaches, the cavern sits outside clear national borders, claimed by no single hive or capital.

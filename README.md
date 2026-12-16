@@ -39,6 +39,30 @@ Edit any `.md` or `.json` file under `content/` directly in the GitHub web UI an
    ```
 4. Commit and push to `main`.
 
+## Adding Images to Articles
+
+Images are completely optional — if an article has no image set, nothing is rendered.
+
+### Featured / portrait image (frontmatter)
+Drop your image into an `images/` folder (e.g. `images/characters/midnight-breeze.png`) or use a direct image URL, then add `image` (plus optional `imageAlt` and `imageCaption`) to the article's YAML frontmatter:
+
+```yaml
+image: images/characters/midnight-breeze.png
+imageAlt: Portrait of King Midnight Breeze
+imageCaption: King Midnight Breeze at Canterhorn Castle.
+```
+
+This displays at the top of the article sidebar on desktop (and above the article on mobile), and also replaces the initials monogram if the character is featured on the home page.
+
+### Inline images (article body)
+Place a standard Markdown image on its own paragraph anywhere in an article:
+
+```markdown
+![Canterhorn Castle skyline](images/places/canterhorn.jpg "Optional caption shown below the image")
+```
+
+Running `node scripts/build.mjs` will warn you if a local image path doesn't exist.
+
 ## Retconning Articles
 
 To remove an article from the live site without losing its text:

@@ -1,6 +1,6 @@
 ---
 title: Queen Argynnis
-summary: A hive queen whose wish to remain neutral becomes a decisive spark in Recina’s break from Chrysalis.
+summary: Queen of Hive Vraks, whose bid for neutrality sparked Recina’s break from Chrysalis.
 tags:
   - Changeling
   - Queen
@@ -28,12 +28,12 @@ sources:
 
 ## Vraks and the civil war
 
-Queen Argynnis tried to keep Vraks neutral. Chrysalis’s treatment of the hive and its queen drew Recina’s anger after Vraks fell to reformists.
+When the civil war broke out, Queen Argynnis tried to keep Vraks neutral. After the hive fell to reformists, Chrysalis’s treatment of Vraks and its queen drew Recina’s fury.
 
 ## The break with Chrysalis
 
-Recina’s acceptance of Argynnis’s account was a turning point. She began rallying troops against Chrysalis and later seized Vesalipolis.
+Recina believed Argynnis’s account, and that moment broke her loyalty to Chrysalis. She rallied troops of her own and went on to seize Vesalipolis.
 
 ## After the coup
 
-Argynnis continues to appear in Vraks scenes beyond the civil war, though this entry does not establish a single final outcome for her reign.
+Argynnis remained a presence in Vraks well beyond the civil war, though the ultimate fate of her reign remains open.

@@ -1,6 +1,6 @@
 ---
 title: Chief
-summary: A changeling characterized in the original submission as a practiced, ruthless killer.
+summary: A blunt, no-nonsense changeling killer known for getting the job done.
 status: submission
 coverage: background
 tags:
@@ -14,6 +14,6 @@ sources:
     date: Friday, September 10, 2021 6:35 AM
 ---
 
-## Original character background
+## Character background
 
-Well… he’s been killing things. Aaaaaand he still kills things. Dono. Simple guy who gets the job done
+Chief is a changeling of few words and a single, ruthless specialty. As his original profile bluntly puts it, he has been killing things, still kills things, and considers himself a simple guy who gets the job done.

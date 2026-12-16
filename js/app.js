@@ -80,23 +80,45 @@ const placesInNation = (nationId) =>
   );
 
 function rich(s) {
-  return esc(s).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, label) =>
-    BY_ID.has(id)
-      ? `<a href="#/article/${esc(id)}">${label || esc(BY_ID.get(id).title)}</a>`
-      : label || id
-  );
+  return esc(s)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>')
+    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, label) =>
+      BY_ID.has(id)
+        ? `<a href="#/article/${esc(id)}">${label || esc(BY_ID.get(id).title)}</a>`
+        : label || id
+    );
 }
+
+const IMAGE_LINE_RE = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/;
 
 function prose(s) {
   return String(s)
     .split(/\n\s*\n/)
     .filter(Boolean)
-    .map((p) => `<p>${rich(p).replace(/\n/g, '<br>')}</p>`)
+    .map((p) => {
+      const trimmed = p.trim();
+      const imgMatch = trimmed.match(IMAGE_LINE_RE);
+      if (imgMatch) {
+        const [, alt, src, caption] = imgMatch;
+        return `<figure class="article-figure"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">${caption ? `<figcaption>${rich(caption)}</figcaption>` : ''}</figure>`;
+      }
+      return `<p>${rich(trimmed).replace(/\n/g, '<br>')}</p>`;
+    })
     .join('');
 }
 
 function clean(s) {
-  return String(s || '').replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, l) => l || (BY_ID.get(id) || {}).title || id);
+  return String(s || '')
+    .replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1$2')
+    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, l) => l || (BY_ID.get(id) || {}).title || id);
+}
+
+function renderArticleImage(a, cls) {
+  if (!a.image) return '';
+  return `<figure class="${cls}"><img src="${esc(a.image)}" alt="${esc(a.imageAlt || a.title)}" loading="lazy">${a.imageCaption ? `<figcaption>${rich(a.imageCaption)}</figcaption>` : ''}</figure>`;
 }
 
 const storage = {
@@ -176,7 +198,10 @@ function home() {
              .map((x) => x[0])
              .slice(0, 2)
              .join('');
-           return `<a class="person-link" href="#/article/${esc(id)}"><span class="monogram">${esc(initials)}</span><span>${esc(a.title)}<small>${esc((a.facts[0] || ['', 'Character biography'])[1])}</small></span></a>`;
+           const avatar = a.image
+             ? `<span class="monogram has-image"><img class="monogram-img" src="${esc(a.image)}" alt="" loading="lazy"><span class="monogram-fallback">${esc(initials)}</span></span>`
+             : `<span class="monogram">${esc(initials)}</span>`;
+           return `<a class="person-link" href="#/article/${esc(id)}">${avatar}<span>${esc(a.title)}<small>${esc((a.facts[0] || ['', 'Character biography'])[1])}</small></span></a>`;
          })
          .join('')}</div>`
     : '';
@@ -185,13 +210,13 @@ function home() {
     <div class="home-heading"><h1>Season 1</h1><span class="small-label">Reference & story guide</span></div>
     <section class="welcome" aria-label="Start reading">
       <div class="welcome-text">
-        <div class="eyebrow">The setting and its people</div>
-        <h2>Start here</h2>
-        <p>Read a character’s history, get to know a nation, or catch up on the events that connect them.</p>
+        <div class="eyebrow">Welcome to the world</div>
+        <h2>Everyday life &amp; quiet intrigue across a shared world</h2>
+        <p>Explore Equestria, Providence, the Changeling Junta, the River Federation, and the people who live in them—from neighborhood homes and flight academies to royal courts and international diplomacy.</p>
       </div>
       <div class="entry-paths">
-        <a class="entry-path" href="#/article/getting-started">${ico('book')}<div><strong>New to Season 1?</strong><span>Start with the setting and its history</span></div>${ico('arrow')}</a>
-        <a class="entry-path" href="#/resume">${ico('resume')}<div><strong>Returning to play?</strong><span>See where the stories left off</span></div>${ico('arrow')}</a>
+        <a class="entry-path" href="#/article/getting-started">${ico('book')}<div><strong>New here or coming from Season 2?</strong><span>Get the lay of the land in Getting started</span></div>${ico('arrow')}</a>
+        <a class="entry-path" href="#/resume">${ico('resume')}<div><strong>Checking past threads?</strong><span>See where Season 1 scenes left off</span></div>${ico('arrow')}</a>
       </div>
     </section>
     <button class="home-search" data-search>${ico('search')}<span>Search characters, nations, places and stories</span><span class="search-hint">All reference articles</span></button>
@@ -206,7 +231,7 @@ function home() {
     <div class="home-bottom">
       <section class="note-panel">
         <h3>The wider history</h3>
-        <p>Follow the Pathogen crisis, the Changeling Civil War and the later conflicts between nations.</p>
+        <p>From Equestria’s rebuild after the Pathogen crisis to the Changeling Civil War and modern diplomacy.</p>
         <a class="text-link" href="#/timeline">Open the timeline ${ico('arrow')}</a>
       </section>
       <section class="note-panel">
@@ -231,7 +256,13 @@ function card(a) {
           ? `${esc(nation.title)} · Place`
           : 'Other · Place'
         : kindLabels[a.kind] || 'Article';
-  return `<a class="article-card" href="#/article/${esc(a.id)}"><div class="kind-label">${label}</div><h2>${esc(a.title)}</h2><p>${esc(clean(a.summary))}</p><div class="card-bottom"><span>${a.coverage === 'background' ? 'Read background' : 'Read article'}</span>${ico('arrow')}</div></a>`;
+  const cardMedia =
+    a.kind === 'nation' && a.image
+      ? `<img class="card-flag" src="${esc(a.image)}" alt="" loading="lazy">`
+      : a.kind === 'character' && a.image
+        ? `<img class="card-avatar" src="${esc(a.image)}" alt="" loading="lazy">`
+        : '';
+  return `<a class="article-card" href="#/article/${esc(a.id)}"><div class="card-top"><div class="kind-label">${label}</div>${cardMedia}</div><h2>${esc(a.title)}</h2><p>${esc(clean(a.summary))}</p><div class="card-bottom"><span>${a.coverage === 'background' ? 'Read background' : 'Read article'}</span>${ico('arrow')}</div></a>`;
 }
 
 let directoryItems = [];
@@ -391,6 +422,7 @@ function article(id) {
         <button class="bookmark" data-bookmark="${esc(id)}" aria-pressed="${bookmarks.has(id)}">${ico('bookmark')}<span>${bookmarks.has(id) ? 'Saved' : 'Save for later'}</span></button>
       </div>
     </header>
+    ${renderArticleImage(a, 'mobile-article-media')}
     <details class="mobile-contents">
       <summary>On this page & quick facts</summary>
       ${a.facts?.length ? renderFacts(a) : ''}
@@ -414,6 +446,7 @@ function article(id) {
         ${validRelated.length ? `<h3 class="related-heading">Connected reading</h3><div class="related-links">${validRelated.map(titleLink).join('')}</div>` : ''}
       </article>
       <aside class="article-aside" aria-label="Article navigation">
+        ${renderArticleImage(a, 'aside-box aside-media')}
         ${a.facts?.length ? `<div class="aside-box"><div class="aside-label">At a glance</div>${renderFacts(a)}</div>` : ''}
         <div class="aside-box"><div class="aside-label">On this page</div>${toc(a)}</div>
         ${nationPlaces.length ? `<div class="aside-box"><div class="aside-label">Places</div><div class="aside-related">${nationPlaces.map((p) => titleLink(p.id)).join('')}</div></div>` : ''}
@@ -527,6 +560,18 @@ function route() {
   else html = directory(type);
 
   $('#main').innerHTML = html;
+  $('#main').querySelectorAll('img').forEach((img) => {
+    img.addEventListener('error', () => {
+      if (img.classList.contains('monogram-img')) {
+        img.closest('.monogram')?.classList.remove('has-image');
+        img.remove();
+      } else if (img.classList.contains('card-flag') || img.classList.contains('card-avatar')) {
+        img.remove();
+      } else {
+        img.closest('figure')?.remove();
+      }
+    });
+  });
   if ($('#directoryFilter')) {
     updateDirectory();
     $('#directoryFilter').addEventListener('input', updateDirectory);

@@ -1,6 +1,6 @@
 ---
 title: The Stormheart residence
-summary: The main home setting for Gold StormHeart, Cuno and their extended circle.
+summary: The River lands home of electrician and single father Gold StormHeart, Cuno, and their extended circle.
 nation: river-federation
 tags:
   - Family home
@@ -27,12 +27,12 @@ sources:
 
 ## The family
 
-Gold StormHeart is an electrician and single father. Cuno is a central figure in the household. Their relationship extends through home life, school and adventures.
+[[gold-stormheart|Gold StormHeart]]—an electrician and single father—shares his household with [[cuno|Cuno]]. Their life together moves through the everyday rhythms of home, school, and shared adventures.
 
 ## The setting
 
-The original Stormheart residence and the later new residence are separate scene locations within a continuing family storyline. They include routine conversations as well as serious emotional turning points.
+The family’s story spans two houses—the original Stormheart residence and a later new home—both filled with routine conversations as well as heavy emotional turning points.
 
 ## Follow the people
 
-For an RP resumption, the key entry points are Gold and Cuno’s character pages, rather than the original channel order.
+More than any single street address, the Stormheart home is defined by the people inside it, anchored by [[gold-stormheart|Gold]] and [[cuno|Cuno]]’s bond in the [[river-federation|River Federation]].

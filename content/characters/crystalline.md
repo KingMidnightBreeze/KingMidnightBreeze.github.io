@@ -1,6 +1,6 @@
 ---
 title: Crystalline
-summary: A changeling queen and Midnight Breeze’s adopted daughter whose relationships and ambitions place her between Equestria and changeling politics.
+summary: Changeling queen and Midnight Breeze’s adopted daughter, caught between Equestrian royal life and hive politics.
 tags:
   - Changeling
   - Adopted family
@@ -19,7 +19,7 @@ channels:
   - watertown
 last:
   date: November 4, 2023 · Canterhorn Castle
-  text: Earlier in May she and Midnight said they had resolved a severe family confrontation. In November, a distant explosion and strange colored light prompted a new scene; the linked destination was a deleted channel.
+  text: After settling a severe family rift with Midnight in May 2023, she was at Canterhorn Castle in November when a distant explosion and strange colored light drew her into a scene left unresolved after its linked channel was deleted.
 sources:
   - channel: 🗞equestria-chronicles
     message: "1074501356255186954"
@@ -34,16 +34,16 @@ sources:
 
 ## Family
 
-Crystalline is identified as Midnight Breeze’s adopted daughter. This bond brings her into everyday life at Canterhorn while also complicating the politics of her own hive.
+As Midnight Breeze’s adopted daughter, Crystalline grew up woven into everyday life at Canterhorn—a bond that inevitably complicated the politics of her own hive.
 
 ## Leadership and independence
 
-Her story extends across Fish’s Hive ruins, New Unicornia, the Frozen Cave, Wonderbolts Academy and the changeling hives. She develops an identity and loyalties outside Equestria’s royal household.
+Her path carried her well beyond Equestria’s royal household, through Fish’s Hive ruins, New Unicornia, the Frozen Cave, Wonderbolts Academy, and the changeling hives, shaping loyalties and an identity distinctly her own.
 
 ## Rupture and reconciliation
 
-The relationship with Midnight turned violent during a confrontation in May 2023, after which both later said their differences had been settled.
+Tensions with Midnight boiled over into a violent confrontation in May 2023, though both later maintained they had put their differences behind them.
 
 ## Later scenes
 
-In November 2023, Crystalline was at Canterhorn when a distant blast and unfamiliar light attracted attention. The immediate continuation of that scene is absent from the exported channels.
+In November 2023, Crystalline was at Canterhorn when a distant blast and unfamiliar colored light broke the quiet, drawing her into an unresolved turn of events.

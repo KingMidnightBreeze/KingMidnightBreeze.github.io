@@ -12,8 +12,8 @@ related:
 
 ## Background
 
-Noel’s character submission describes him as a dragon who became involved in early Providencian politics.
+Noel Kaida is a dragon statesman who helped shape early Providencian politics and served as one of the republic’s early presidents.
 
 ## Administration
 
-He appears in early Providence diplomacy. When Aloe Florent assumed the presidency, government scenes referenced notes Noel had left about previous affairs.
+He played a key role in Providence’s early diplomacy. When Aloe Florent later took office, his administration relied on briefing notes Noel had left behind covering previous state affairs.

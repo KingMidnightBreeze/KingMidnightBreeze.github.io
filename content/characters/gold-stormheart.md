@@ -1,6 +1,6 @@
 ---
 title: Gold StormHeart
-summary: An Equestrian pegasus, electrician and single father whose relationship with Cuno is central to the Stormheart household stories.
+summary: An Equestrian pegasus, electrician, and single father whose devotion to Cuno anchors the Stormheart household.
 tags:
   - Pegasus
   - Parent
@@ -18,7 +18,7 @@ channels:
   - coltonia-elementary
 last:
   date: November 4, 2023 · Canterhorn Castle
-  text: Investigating a strange distant light with Cuno riding on his back. They departed the castle together; the destination referenced a deleted channel.
+  text: Flew out of Canterhorn Castle with Cuno riding on his back to investigate a strange distant light, leaving their destination unresolved after the linked channel was deleted.
 sources:
   - channel: 🎀character-submission
     message: "896299324084989964"
@@ -33,12 +33,12 @@ sources:
 
 ## Personal background
 
-Gold’s updated character submission identifies him as an electrician and single father. The Stormheart residences preserve a long-running family story, including parenting, anxiety, support and everyday domestic life.
+An electrician and single father living in the River Federation, Gold anchors the Stormheart household through the everyday realities of domestic life—parenting, anxiety, mutual support, and quiet home routines.
 
 ## Family
 
-Cuno accompanies Gold in numerous scenes. Their interactions at Coltonia Elementary and around Equestria give the relationship more texture than a simple family tree.
+Gold and Cuno are rarely far apart. Whether navigating a first day at Coltonia Elementary or traveling across Equestria, their easy, protective bond gives the Stormheart household its heart.
 
-## Late documented event
+## Later scene
 
-On November 4, 2023, a strange distant light drew Gold out of Canterhorn Castle. Cuno insisted on coming, climbed onto him and flew away with him toward the phenomenon. The destination channel is missing.
+On November 4, 2023, a strange distant light drew Gold out of Canterhorn Castle. Cuno insisted on coming along, climbing onto his back as they flew off toward it together.

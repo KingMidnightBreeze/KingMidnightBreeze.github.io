@@ -1,6 +1,6 @@
 ---
 title: Cuno
-summary: A young member of the Stormheart family whose curiosity and attachment to Gold drive many of the household’s scenes.
+summary: A curious young member of the Stormheart family whose close bond with Gold anchors much of their household’s story.
 tags:
   - Child character
   - Family
@@ -17,7 +17,7 @@ channels:
   - watertown
 last:
   date: November 4, 2023 · Canterhorn Castle
-  text: Insisted on accompanying Gold StormHeart toward an unexplained light and flew off with him. The continuation is not included in the exported channel.
+  text: Insisted on joining Gold StormHeart to investigate an unexplained light near Canterhorn Castle, flying off on his back into an unresolved cliffhanger.
 sources:
   - channel: coltonia-elementary
     message: "923769271610380349"
@@ -32,12 +32,12 @@ sources:
 
 ## Family life
 
-Cuno is repeatedly present in the Stormheart household and appears with Gold in ordinary outings and family moments, as well as more unusual adventures.
+At the heart of the Stormheart household, Cuno sticks close to Gold through quiet family routines, casual outings, and stranger adventures alike.
 
 ## School
 
-The Coltonia Elementary sequences record a notably personal first-day-of-school interaction and Gold’s role as a parent.
+His first day at Coltonia Elementary stands out as an especially tender milestone, capturing both Cuno’s attachment and Gold’s steady hand as a parent.
 
 ## Later scene
 
-On November 4, 2023, Cuno insisted on joining Gold on a flight toward a strange light near Canterhorn, riding on his back as they departed. What happens next is not preserved in the current exports.
+On November 4, 2023, Cuno refused to be left behind when a strange light appeared near Canterhorn, climbing onto Gold’s back as they flew off toward it.

@@ -1,6 +1,6 @@
 ---
 title: Cloudsdale
-summary: An Equestrian pegasus city significant to the Breeze family, aviation and early national history.
+summary: Equestria’s sky-borne pegasus city, rooted in aviation, weather craft, and the Breeze family’s early history.
 nation: equestria
 facts:
   Nation: Equestria
@@ -12,8 +12,8 @@ related:
 
 ## People
 
-Midnight Breeze and Rainbow Dash both have important Cloudsdale origins in their character histories.
+Suspended above [[equestria|Equestria]], Cloudsdale is the hometown that shaped both [[midnight-breeze|Midnight Breeze]] and [[rainbow-dash|Rainbow Dash]], anchoring their early lives in the pegasus world above the clouds.
 
 ## Institutions
 
-Cloudsdale’s weather-related activity and its citizens connect the city to the Wonderbolts, Equestrian military service and life above the ground.
+Built around weather craft and flight, the city maintains deep ties to the Wonderbolts and Equestrian military service, turning out flyers raised to treat the open sky as home.

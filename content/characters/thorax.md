@@ -30,12 +30,12 @@ sources:
 
 ## A divided species
 
-The 2021 reports place Thorax opposite Chrysalis, Recina and his brother Pharynx during the civil war.
+As a leading voice of the changeling reformist movement during the 2021 civil war, Thorax stood directly against Queen Chrysalis, Commander Recina, and even his own brother Pharynx.
 
 ## Escape
 
-The battle for Hjortland ends with surviving reformists being evacuated, aided by forces from the United Kingdom.
+When the battle for Hjortland ended in defeat, Thorax and the surviving reformists evacuated under fire with help from forces of the United Kingdom.
 
 ## After the battles
 
-Sodor’s story follows a wider reformist population trying to establish security, farms, currency and community after the defeat.
+In exile on Sodor, the displaced reformist population turned from fighting a war to building a society from the ground up—working to establish security, farms, a working currency, and a lasting home.

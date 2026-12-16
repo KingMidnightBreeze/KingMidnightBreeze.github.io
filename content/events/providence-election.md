@@ -22,12 +22,12 @@ sources:
 
 ## A very public win
 
-The January 20, 2022 chronicles describe Aloe emerging from a narrow Providence election, with his foster mother Rose Petal proud of him.
+On January 20, 2022, Aloe Florent emerged victorious from a closely fought presidential election in Providence, bringing immense pride to his foster mother, Rose Petal.
 
 ## The issues awaiting him
 
-His administration inherits tensions with the River Federation, Recina’s Junta, domestic politics and conflicts around powerful non-state actors.
+Taking office offered little honeymoon. His administration immediately inherited fraught ties with the River Federation, friction with Recina’s Junta, domestic political battles, and conflicts involving powerful non-state actors.
 
 ## A personal price
 
-The dispatch places his relationship and family concerns alongside the responsibilities of office, making the election a key bridge between private drama and world politics.
+Even as Aloe stepped onto the international stage, his private relationships and family worries stayed tightly bound to the burdens of the presidency.

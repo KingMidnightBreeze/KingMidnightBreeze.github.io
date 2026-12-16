@@ -40,24 +40,16 @@ sources:
 
 ## A union, not a single city
 
-The River Federation brings together distinct communities and political units. Rijekograd, Watertown and Farbrook appear in its story, and discussions of governors and senators show that federal politics involve more than the preference of one leader. Characters can be connected to the Federation through residence and family life as well as government.
-
-This matters when reading an individual location: something that happens in Watertown is not automatically a policy announcement by the whole Federation, and the outlook of one community need not represent every member.
+The River Federation binds together distinct communities and political units—among them **Rijekograd**, **Watertown**, and **Farbrook**—with governors and senators sharing power across the union. Local outlooks vary widely from one member state to the next, giving federal politics a fractious, decentralized character.
 
 ## River Swirl’s government
 
-River Swirl is a major political representative of the Federation. Earlier accounts call her president; a later introduction uses prime minister. The surviving terminology should be preserved with that change visible rather than silently replacing every historical title.
-
-Her diplomatic conversations connect the Federation with Providence, Equestria and the changeling states. Domestic debates over changelings become especially important because they affect both the rights of residents and relations with Recina’s government.
+**River Swirl** stands as the Federation’s foremost political figure, styled *president* in earlier years and later *prime minister*. Her diplomacy links the Riverlands with Providence, Equestria, and the changeling states, while domestic disputes over changeling residents increasingly test both civil liberties at home and relations with Queen Recina abroad.
 
 ## Changeling rights and public hostility
 
-Reporting describes rising crime attributed to changelings in Farbrook, arrests, disappearances and fear among pony communities. It also describes River Swirl advocating restrictions that reduce changeling rights. These are accounts of a political conflict and its prejudices, not a neutral assertion that an entire species is inherently criminal.
-
-Greneclyf and the Echo Hive are named in the accusations, while anger spreads across the wider Federation. Recina’s opposition to anti-changeling treatment makes the issue an international dispute as well as an internal one. The lives of individual changelings cannot be understood separately from that political environment.
+Rising crime blamed on changelings in Farbrook sparked arrests, disappearances, and growing fear among pony communities, with **Greneclyf** and the **Echo Hive** singled out in the accusations. As anger spread across the Federation, River Swirl advocated restrictions curbing changeling rights. Queen Recina’s fierce opposition to the crackdown quickly turned an internal backlash into an international dispute.
 
 ## Life beyond national politics
 
-The Stormheart family’s River connections and the scenes in Watertown show the Federation as somewhere people live, not merely a name on diplomatic documents. Gold’s work and parenting, Cuno’s school life and encounters involving Crystalline belong to that social history.
-
-A complete account must therefore keep the federal institutions and minority-rights conflict alongside the household stories, rather than assuming that every scene exists only to advance River Swirl’s politics.
+Away from the capital halls, the Federation is home to everyday community life—seen most clearly in Watertown, where the Stormheart family’s River roots play out through Gold’s work and parenting, Cuno’s school days, and encounters involving Crystalline.

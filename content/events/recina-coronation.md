@@ -28,12 +28,12 @@ sources:
 
 ## A turning point at Vraks
 
-Argynnis’s revelations turned Recina against the existing throne. She created a new faction, destroyed Chrysalis’s banners and announced the Junta.
+Queen Argynnis’s revelations at Vraks turned Recina decisively against Chrysalis. Breaking ranks, Recina carved out her own faction, tore down Chrysalis’s banners, and proclaimed the **Changeling Junta**.
 
 ## The crown
 
-The August 31 dispatch reports Chrysalis’s execution and Recina crowning herself, a pointed break with traditional hive custom.
+On August 31, 2021, Chrysalis was executed and Recina placed the crown on her own head—a pointed break with traditional hive custom that announced a new era of military rule.
 
 ## An unsettled peace
 
-The new regime immediately faced the consequences of the civil war: the surviving reformists, the Olenian protectorate and suspicion from foreign governments.
+Taking the throne brought no easy calm. Recina’s regime immediately had to contend with surviving reformists, the Olenian protectorate, and deep suspicion from foreign governments.

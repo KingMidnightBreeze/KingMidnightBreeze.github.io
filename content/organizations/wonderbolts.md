@@ -1,6 +1,6 @@
 ---
 title: The Wonderbolts
-summary: An Equestrian aerial institution that connects iconic flight culture with personal ambition and the wider military story.
+summary: Equestria’s premier aerial institution, blending elite flight culture and fierce personal ambition with national defense.
 tags:
   - Equestria
   - Flight
@@ -26,12 +26,12 @@ sources:
 
 ## Flight and training
 
-The Wonderbolts Academy trains talented flyers, with personal rivalries, mentorship and ambition central to its scenes.
+At the Wonderbolts Academy, Equestria’s most gifted flyers push their limits in an atmosphere defined by mentorship, fierce rivalry, and personal ambition.
 
 ## Icarus
 
-Icarus was celebrated as the first changeling to graduate from the academy, a milestone during wider pony-changeling tensions.
+[[icarus|Icarus]] earned acclaim as the first changeling to graduate from the academy—a landmark moment set against wider pony-changeling tensions.
 
 ## Military role
 
-The Wonderbolts also take part in national defense and special operations when Equestria faces war and other threats.
+Beyond the training grounds, the Wonderbolts step into national defense and special operations whenever [[equestria|Equestria]] faces war or major threats.

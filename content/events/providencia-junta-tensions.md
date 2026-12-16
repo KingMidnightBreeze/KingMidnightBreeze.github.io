@@ -15,12 +15,12 @@ related:
 
 ## The meeting
 
-Sierra Cartner visited Recina’s throne room in May 2023, speaking to the queen and those around her amid disputed political and security issues.
+In May 2023, Sierra Cartner traveled to Queen Recina’s throne room, meeting with the queen and her court amid sharp disputes over politics and regional security.
 
 ## Plans under discussion
 
-In June, Icarus and Phobos discussed the possibility of action involving Providence, including military capability and hypothetical operations. These discussions should not be retold as a war that definitely occurred.
+By June, Icarus and Phobos were weighing military capabilities and hypothetical operations against Providence. None of those contingency plans had escalated into open war.
 
 ## What was unresolved
 
-The archive captures a difficult diplomatic moment and military planning, not a settled final agreement or outcome.
+Despite high-level talks and behind-the-scenes military planning, the standoff between Fredonia and Vesalipolis remained unsettled, with neither a lasting agreement nor an outbreak of fighting.

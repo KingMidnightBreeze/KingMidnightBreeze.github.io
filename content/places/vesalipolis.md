@@ -1,6 +1,6 @@
 ---
 title: Vesalipolis
-summary: A hive-city whose throne and defenses become symbolic prizes in the Changeling Civil War.
+summary: The Changeling capital hive—a contested prize of the Civil War and the seat of Queen Recina’s Junta court.
 nation: changeling-junta
 tags:
   - Changeling capital
@@ -27,12 +27,12 @@ sources:
 
 ## Civil-war struggle
 
-Reformists seized the capital in August 2021, forcing Chrysalis to flee. Recina later retook the city and used it to break from the old regime.
+In August 2021, reformist forces seized Vesalipolis and drove Chrysalis into flight. [[recina|Recina]] later retook the hive-city, using its throne to break cleanly from the old regime.
 
 ## The Junta’s seat
 
-The queens’ throne room hosts government deliberations, negotiations and the personal life of Recina’s court.
+Inside the palace, the queens’ throne room serves as the nerve center of the [[changeling-junta|Changeling Junta]], hosting government deliberations, negotiations, and the daily life of Recina’s court.
 
 ## Family and visitors
 
-The city is also home to family encounters involving [[coca|Coca]] and members of the royal court; in May 2023 Coca walked through Vesalipolis with Emily.
+Beyond statecraft, the hive’s streets and chambers hold a quieter royal family life centered on [[coca|Coca]] and members of the court—including a May 2023 walk through Vesalipolis with Emily.

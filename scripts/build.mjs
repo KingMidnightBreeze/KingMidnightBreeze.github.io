@@ -224,7 +224,11 @@ function parseArticleMarkdown(rawText, filePath, folderName) {
 
   // Auto-calculate word count from clean prose (matches original site-data convention)
   const cleanText = sections
-    .map(([, text]) => text.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, label) => label || target))
+    .map(([, text]) =>
+      text
+        .replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, '')
+        .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, target, label) => label || target)
+    )
     .join(' ');
   const wordCount = cleanText.trim() ? cleanText.trim().split(/\s+/).length : 0;
 
@@ -252,6 +256,11 @@ function parseArticleMarkdown(rawText, filePath, folderName) {
   }
   if (fm.last && (fm.last.date || fm.last.text)) {
     article.last = [String(fm.last.date ?? ''), String(fm.last.text ?? '')];
+  }
+  if (fm.image) {
+    article.image = String(fm.image).trim();
+    if (fm.imageAlt) article.imageAlt = String(fm.imageAlt).trim();
+    if (fm.imageCaption) article.imageCaption = String(fm.imageCaption).trim();
   }
 
   return article;
@@ -302,9 +311,17 @@ function main() {
 
   const byId = new Set(articles.map((a) => a.id));
 
-  // Validate internal wikilinks, related links, and place nation refs across articles
+  const isExternalUrl = (p) => /^(?:https?:|data:|\/\/)/i.test(p);
+
+  // Validate internal wikilinks, related links, place nation refs, and local image paths
   for (const a of articles) {
     const relPath = seenIds.get(a.id);
+    if (a.image && !isExternalUrl(a.image)) {
+      const imgPath = path.resolve(ROOT, a.image);
+      if (!fs.existsSync(imgPath)) {
+        warnings.push(`${relPath}: image file "${a.image}" not found`);
+      }
+    }
     if (a.nation && !byId.has(a.nation)) {
       warnings.push(`${relPath}: broken nation reference "${a.nation}"`);
     }
@@ -317,6 +334,12 @@ function main() {
       for (const m of text.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)) {
         if (!byId.has(m[1])) {
           warnings.push(`${relPath} (section "${heading}"): broken wikilink [[${m[1]}]]`);
+        }
+      }
+      for (const m of text.matchAll(/!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)) {
+        const src = m[1];
+        if (!isExternalUrl(src) && !fs.existsSync(path.resolve(ROOT, src))) {
+          warnings.push(`${relPath} (section "${heading}"): image file "${src}" not found`);
         }
       }
     }

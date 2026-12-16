@@ -27,12 +27,12 @@ sources:
 
 ## An assassination
 
-The February 12 chronicle identifies Colonel Venom as a figure in Recina’s ranks and reports his murder by a reformist, described as politically motivated.
+On February 12, 2023, news broke that **Colonel Venom**, an officer in Queen Recina’s ranks, had been murdered by a reformist in a politically motivated killing.
 
 ## A widening crisis
 
-It details plans for retaliation, anxieties over a wider war, and Equestria’s difficult defense relationship with Providence.
+The assassination sparked retaliatory plotting inside the Junta and heightened fears of open war with Providence, putting Equestria’s defense ties with Fredonia under immediate strain.
 
 ## The diplomatic consequences
 
-The same report follows Midnight’s effort to recall researchers and extricate Equestria from the escalation. As a contemporary report, it reflects what characters knew at that moment.
+Determined to keep Equestria from being dragged into the escalation, King Midnight moved to recall Equestrian researchers and distance the crown from the looming conflict.

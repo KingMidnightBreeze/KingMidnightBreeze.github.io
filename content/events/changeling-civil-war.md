@@ -39,40 +39,40 @@ sources:
 
 ## Why the conflict begins
 
-The Pathogen crisis temporarily gives ponies and changelings a common survival problem. It also accelerates a divide within changeling society: some reform and build new relationships with ponies, while others retain older methods and resent the former enemy. The later backstory leaves Chrysalis uncertain between those constituencies.
+The Pathogen crisis forced ponies and changelings to cooperate for survival, yet it also deepened the rift inside changeling society. While many reformed and built new ties with ponies, traditionalists clung to the old ways and nursed their resentment, leaving Queen Chrysalis caught between two hostile camps.
 
-By the first major civil-war announcement, open fighting has begun. Thorax is associated with the reformists, while his brother Pharynx speaks vehemently against them. The war involves propaganda, infiltration fears and competing claims to the future of the species.
+By August 2021, open fighting had broken out. Thorax championed the reformists while his brother Pharynx railed against them, turning the war into a clash of propaganda, infiltration fears, and competing visions for the species’ future.
 
 ## Recina’s early victories
 
-Recina initially fights as a traditionalist commander under Chrysalis. Her campaigns recover Vraks and Vesalipolis. Military success gives her control of important territory and makes her troops central to the crown’s war effort.
+Recina began the war as one of Chrysalis’s traditionalist commanders, winning vital campaigns to recover **Vraks** and **Vesalipolis**. Those victories placed key territory under her control and made her troops the backbone of the royal war effort.
 
-At Vraks she encounters Queen Argynnis’s account of how the hive entered the conflict. Argynnis had wanted neutrality, but Chrysalis had imposed occupation and participation. When reformists later took the hive, Chrysalis blamed its queen rather than acknowledging that coercion.
+At Vraks, however, she heard Queen Argynnis’s account of how the hive had been dragged into the war. Argynnis had wanted neutrality, only for Chrysalis to force occupation and combat upon her—and then blame Argynnis when reformists later seized the hive.
 
 ## A revolt inside the traditionalist camp
 
-Recina shares the revelation with her troops and turns against Chrysalis. She takes Vesalipolis for herself, replaces the old banners and forms the Changeling Junta. Chrysalis, unaware that her commander’s allegiance has changed, returns and is captured.
+Recina carried the truth to her soldiers and turned against the crown. Seizing Vesalipolis for herself, she tore down Chrysalis’s banners and proclaimed the **Changeling Junta**. Returning unaware of her commander’s betrayal, Chrysalis walked straight into capture.
 
-This is the decisive political turn: the conflict is no longer simply Chrysalis against Thorax. Recina intends to overthrow the former and defeat the latter. Other hive queens and commanders become important to consolidating her claim.
+The revolt transformed a two-sided war into a three-way struggle: Recina set out to topple Chrysalis and crush Thorax alike, rallying rival hive queens and commanders to her side.
 
 ## Execution and coronation
 
-The remaining hives are brought into Recina’s alignment. Chrysalis is executed, and Recina places the crown on her own head rather than receiving it through the customary participation of the other queens. The self-coronation expresses the military character of the new order.
+With the remaining hives brought into her coalition, Recina had Chrysalis executed and placed the crown on her own head—bypassing the customary role of the other queens in a stark declaration of military rule.
 
-The reformists continue resisting, but reporting describes their position collapsing under the new regime’s campaigns. Their defeat is followed by displacement, not the disappearance of their movement from the story.
+The reformists fought on, but their lines collapsed under the Junta’s offensives, driving the movement from its homeland into exile.
 
 ## Hjortland and the evacuation
 
-Pharynx leads the assault on Hjortland while Thorax tries to evacuate the remaining reformists. Outside forces intervene against the attackers and buy time for the escape. Refuge and survival beyond the Junta’s borders become the next chapter of the reformist story.
+Pharynx led the final assault on **Hjortland** while Thorax scrambled to evacuate the remaining reformists. Outside forces intervened against the attackers long enough to buy time for the escape, sending the defeated movement beyond the Junta’s borders in search of refuge.
 
-Olenia is brought under a protectorate. Recina announces that she wants good relations with its deer population, but that rhetoric exists alongside military occupation and the state’s demand for love.
+In the aftermath, Olenia became a Junta protectorate. Recina spoke of friendship with the native deer, even as military occupation and the love tax defined daily life under her regime.
 
 ## Consequences beyond the battlefield
 
-Recina gains the central throne, Chrysalis loses her regime and her life, and Thorax’s people lose their original territorial base. The conflict changes the positions of the individual hive queens and creates an enduring division between the Junta and the reformed diaspora.
+The war reshaped the changeling world: Recina claimed the central throne, Chrysalis lost both crown and life, and Thorax’s followers lost their homeland. Across the hives, local queens adjusted to a new order while an enduring gulf opened between the Junta and the reformed diaspora.
 
-The later settlement of reformists in Providence brings those consequences into Providencian politics. Disputes over changeling rights, Recina’s diplomacy and the crisis following Colonel Venom’s murder are not isolated new disagreements: they take place in a world shaped by the civil war’s outcome.
+When surviving reformists later resettled in Providence, the war’s legacy followed them abroad—fueling disputes over changeling rights, complicating Recina’s diplomacy, and feeding the crisis sparked by Colonel Venom’s murder.
 
-## Dating the history
+## Chronology
 
-The principal announcements were posted in August 2021. Later news compresses or expands in-world elapsed time, including references to generations of changelings and years since the war. The posting dates establish the order in which the group recorded events, not a fully reconciled in-world calendar.
+The war’s main dispatches began in August 2021, though later chronicles compress or stretch the elapsed years—at times referring to entire generations since the fighting—leaving a strict in-world calendar unsettled.

@@ -48,36 +48,34 @@ sources:
 
 ## A kingdom after the crisis
 
-Equestria is the main pony-led kingdom of Season 1, but it is not the whole setting. Canterlot is its seat of government, and the Castle of Canterhorn is both a royal residence and a place where diplomacy, medicine, security and family life meet. Ponyville, Cloudsdale, Whinnyapolis and other communities provide settings away from the court.
+Equestria is the foremost pony-led kingdom, governed from Canterlot and the **Castle of Canterhorn**—a royal seat where diplomacy, medicine, security, and family life intersect. Beyond the capital, communities such as Ponyville, Cloudsdale, and Whinnyapolis anchor the kingdom’s daily life.
 
-The later foundational backstory begins with a country that has already survived familiar threats under Celestia and Luna. During the Second Changeling Invasion, the Pathogen turns the war into a catastrophe for both sides. Communities are isolated or lost, the invaders’ supply of love is disrupted, and surviving ponies and changelings are forced to cooperate.
+Having weathered earlier threats under Princesses Celestia and Luna, Equestria was pushed to the brink during the Second Changeling Invasion when the **Pathogen** turned the war into a shared catastrophe. Whole towns were cut off or lost, the invaders’ supply of love collapsed, and surviving ponies and changelings were forced to band together to endure.
 
 ## Rainbow Dash and the reconstruction
 
-Rainbow Dash and Applejack help organize scouting, rescue and communication between surviving communities. Twilight and Rarity work on a cure while Fluttershy and Pinkie Pie are involved with the reformed changelings. A breakthrough from a laboratory in Hollow Shades enables a wider recovery effort.
+During the collapse, Rainbow Dash and Applejack organized scouting, rescue, and communication between scattered towns. Twilight Sparkle and Rarity pursued a cure, while Fluttershy and Pinkie Pie worked alongside reformed changelings. A breakthrough from a laboratory in Hollow Shades finally opened the path to recovery.
 
-When the survivors gather to choose a leader while the missing Celestia and Luna are sought, Rainbow’s visible role in keeping the rescue effort moving earns her broad support. She is crowned queen rather than princess, brings her friends into government, and includes Scootaloo in the new administration. The disappearance of the sisters remains significant: searches fail to find them, yet the sun and moon continue to rise and set.
+When survivors gathered to choose a leader while searches for Celestia and Luna continued, Rainbow Dash’s visible leadership in holding the rescue effort together won broad backing. Crowned **queen** rather than princess, she brought her friends into government and gave Scootaloo a place in the new administration. Celestia and Luna were never found, though the sun and moon continued to rise and set without them.
 
 ## The succession to Midnight Breeze
 
-Rainbow’s later infection and its lasting damage create a second crisis, this time at the top of government. Her physician, [[midnight-breeze|Midnight Breeze]], saves her life but cannot reverse all the harm. The Council of Ministers removes her as unfit to lead, and Rainbow chooses Midnight to succeed her in the absence of a willing immediate heir.
+A second crisis struck the crown when Rainbow Dash herself fell ill with the Pathogen. Her physician, [[midnight-breeze|Midnight Breeze]], saved her life but could not undo all the lasting damage. Deemed unfit to rule by the Council of Ministers, Rainbow chose Midnight to succeed her in the absence of a willing immediate heir.
 
-The change places a former field medic and surgeon on the throne. Midnight’s professional knowledge remains part of his kingship; the castle is still a medical setting as well as a political one. His relationship with Rainbow does not end at the succession, though later conflicts strain it.
+The succession placed a former field medic and surgeon on the throne. Midnight carried his medical vocation into his reign, keeping Canterhorn as much a clinic as a court. His bond with Rainbow endured past the transfer of power, though later political and personal conflicts put it under heavy strain.
 
 ## Institutions and daily life
 
-Equestria’s public life includes the royal administration, armed forces, the [[wonderbolts|Wonderbolts]] and their academy. Its scientific and medical institutions matter to the story as much as its ceremonial ones. Cloudsdale’s industry and flight education are especially important to Rainbow’s and Midnight’s backgrounds.
+Public life in Equestria rests on its royal administration, armed forces, and the [[wonderbolts|Wonderbolts]] and their academy, alongside scientific and medical institutions vital to a recovering nation. Cloudsdale’s industry and flight schools in particular shaped both Rainbow Dash and Midnight Breeze.
 
-The [[rosey-residence|Rosey Residence]] and [[stormheart-residence|Stormheart household]] are not side notes to national politics. They are places where families form and characters receive care, make commitments and develop loyalties that later affect the larger story. A history of the kingdom therefore includes both its state institutions and the people living under them.
+Closer to the ground, households like the [[rosey-residence|Rosey Residence]] and the [[stormheart-residence|Stormheart household]] reflect the private loyalties, care, and family ties that repeatedly intersect with affairs of state.
 
 ## Foreign relations and later conflicts
 
-Equestria develops close relations with [[providence|Providence]], including an ambitious transoceanic bridge proposal and later military cooperation. It also deals with Recina’s victorious Junta, the displaced reformists and the River Federation. These relationships are not permanently friendly or hostile: military necessity, minority protection and leaders’ personal loyalties can pull in different directions.
+Abroad, Equestria cultivated close ties with [[providence|Providence]], from an ambitious transoceanic bridge proposal to mutual-defense and weapons-development agreements. At the same time, Canterlot had to navigate Recina’s victorious Changeling Junta, displaced reformists, and the River Federation, where strategic necessity, minority protection, and personal loyalties often pulled in competing directions.
 
-By the 2023 political crisis, Midnight is trying to avoid being drawn into a Providence–Junta war through the mutual-defense relationship and weapons-development cooperation he previously supported.
+By the political crisis of 2023, Midnight found himself working to prevent Equestria’s defense commitments and joint weapons programs with Providence from pulling the kingdom into a war against the Junta.
 
-## Family conflict and the surviving cutoff
+## Family conflict and unfinished business
 
-Midnight’s adopted changeling daughter [[crystalline|Crystalline]] has a position and loyalties of her own. His conflict with her becomes entangled with violence attributed to native changeling hives and with the limits of Equestrian jurisdiction outside its borders. Later scenes record a reconciliation rather than leaving the family permanently at the point of rupture.
-
-The surviving late scenes also include a strange light near Canterhorn, investigated by Gold StormHeart and Cuno. The linked continuation is missing from the supplied export, so the incident cannot be assigned an invented conclusion.
+Midnight’s estrangement from his adopted changeling daughter, [[crystalline|Crystalline]], became tangled with violence attributed to native changeling hives and the limits of Equestrian jurisdiction abroad, though the two eventually reconciled. Closer to home, Gold StormHeart and Cuno set out to investigate a strange light spotted near Canterhorn—a mystery that remained unresolved.

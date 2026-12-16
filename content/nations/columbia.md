@@ -30,12 +30,12 @@ sources:
 
 ## A succession
 
-After the death of the former monarch, Alyssa Abram became queen.
+Following the death of the former monarch, Alyssa Abram ascended the throne of Columbia as its new queen.
 
 ## A change of policy
 
-The new queen moved away from Columbia’s established isolationism and began opening diplomatic channels.
+Breaking with the kingdom’s long-standing isolationism, Queen Alyssa set out to open diplomatic channels with foreign powers.
 
 ## Equestrian contact
 
-In October 2022, her court moved toward friendly relations with King Midnight, including an invitation for a gathering in Canterlot. The relationship was developing, not already a permanent formal alliance.
+In October 2022, her court reached out to King Midnight with an invitation to a gathering in Canterlot, taking the first steps toward friendly relations between the two crowns without yet forging a formal alliance.

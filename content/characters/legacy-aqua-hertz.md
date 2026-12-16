@@ -1,6 +1,6 @@
 ---
 title: Aqua Hertz
-summary: A Cloudsdale pegasus inventor whose hobby inventions range from playful gadgets to more ambitious devices.
+summary: A Cloudsdale pegasus tinkerer whose hobby inventions range from playful gadgets to ambitious devices.
 status: submission
 coverage: background
 tags:
@@ -16,4 +16,4 @@ sources:
 
 ## Character background
 
-A Cloudsdale pegasus inventor whose hobby inventions range from playful gadgets to more ambitious devices.
+Hailing from Cloudsdale, Aqua Hertz is a pegasus inventor whose hobby projects span everything from playful gadgets to far more ambitious devices.

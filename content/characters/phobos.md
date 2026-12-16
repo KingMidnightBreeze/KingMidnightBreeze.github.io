@@ -34,12 +34,12 @@ sources:
 
 ## Scientific work
 
-Phobos works on changeling medicine, protective equipment, combat armor and research. Her role takes her between OKB Zero, Vraks and the royal court.
+Phobos is a versatile scientist and engineer working across changeling medicine, protective gear, combat armor, and advanced research. Her duties keep her moving constantly between OKB Zero, the industrial heart of Vraks, and the royal court.
 
 ## Industry and politics
 
-Her projects are tied to the Junta’s expanding technological and defensive ambitions, and she speaks directly with Recina about their direction.
+Her projects sit at the core of the Junta’s growing technological and defensive ambitions, giving her direct access to Queen Recina whenever new designs or priorities are on the table.
 
 ## Late research
 
-In June 2023, Phobos described the potential reach of large missile systems during a meeting involving Recina and Icarus. That is a discussion of capability, not a documented strike.
+In June 2023, Phobos met with Recina and Icarus to outline the potential reach of large long-range missile systems under development—a grim technical briefing on what the Junta’s arsenal could eventually threaten.

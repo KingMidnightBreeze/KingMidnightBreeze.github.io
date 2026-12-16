@@ -1,6 +1,6 @@
 ---
 title: Ponyville
-summary: An Equestrian town where domestic, medical and supernatural plots frequently meet.
+summary: A lively Equestrian town where everyday civilian life, local clinics, and strange visitors from the Enchanted Forest cross paths.
 nation: equestria
 facts:
   Nation: Equestria
@@ -12,8 +12,8 @@ related:
 
 ## Life in the town
 
-Rosey Residence, Hoofshire Square, local eateries, medical facilities and surrounding woods show a busy civilian setting.
+Between [[rosey-residence|Rosey Residence]], Hoofshire Square, neighborhood eateries, local medical facilities, and the surrounding woods, Ponyville hums with ordinary small-town life.
 
 ## Connections
 
-Rose Petal’s home is a frequent anchor. The town also connects to magical and occult storylines through the Enchanted Forest and visitors from beyond it.
+[[rose-petal|Rose Petal]]’s home anchors much of the town’s day-to-day rhythm, while the nearby Enchanted Forest—and the visitors who step out of it—pull Ponyville into magical and occult affairs.

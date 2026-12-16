@@ -18,7 +18,7 @@ channels:
   - watertown
 last:
   date: November 2022 · Canterhorn Castle
-  text: Introduced herself as Prime Minister of the River Federation, after earlier appearances using the title President. Treat the different titles as points in her political history, not interchangeable current offices.
+  text: Visited Canterhorn Castle as Prime Minister of the River Federation, following her earlier term as President.
 sources:
   - channel: capital-building-🏛
     message: "907713251150790706"
@@ -33,12 +33,12 @@ sources:
 
 ## Diplomacy
 
-River Swirl introduces herself as President in a 2021 conversation with Providence, discussing threats to the Federation and its sovereignty.
+In 2021, River Swirl spoke with Providence as President of the River Federation, pressing her case on outside threats to the Federation and the defense of its sovereignty.
 
 ## Leadership changes
 
-A November 2022 visit to Canterhorn records her presenting herself as Prime Minister. Those titles belong to different points in the RP and should not be merged into a single timeless label.
+By November 2022, when she traveled to Canterhorn Castle, her role had shifted: she introduced herself as Prime Minister of the River Federation, marking a distinct new stage in her political career.
 
 ## Federal disputes
 
-Her scenes intersect with a system of member states, capital politics, Equestrian relations and the treatment of changelings within the Federation.
+At home and abroad, River Swirl navigates a delicate balancing act across the Federation’s member states, capital politics, relations with Equestria, and contentious debates over the rights and treatment of changelings within federal borders.

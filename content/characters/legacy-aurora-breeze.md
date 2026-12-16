@@ -1,6 +1,6 @@
 ---
 title: Aurora Breeze
-summary: A member of the Breeze family. The older submission gives conflicting ages and calls her an infant; later castle scenes show her present with Midnight’s household.
+summary: A young pegasus of the Breeze family who appears alongside Midnight Breeze’s castle household.
 status: submission
 coverage: background
 tags:
@@ -17,4 +17,4 @@ sources:
 
 ## Character background
 
-A member of the Breeze family. The older submission gives conflicting ages and calls her an infant; later castle scenes show her present with Midnight’s household.
+Aurora Breeze is a pegasus member of the Breeze family. Although her earliest character profile gives conflicting ages and describes her as an infant, later castle scenes place her alongside Midnight’s household.

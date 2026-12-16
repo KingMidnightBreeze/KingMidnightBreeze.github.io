@@ -11,12 +11,12 @@ related:
 
 ## The confrontation
 
-Midnight refers to a recent attack in which Crystalline had tried to kill him and nearly harmed his daughter. The scene makes clear that a family crisis also had political implications.
+Relations between King Midnight and his adopted daughter Crystalline reached a breaking point after an attack in which she tried to kill him and nearly harmed his daughter—a family rupture that carried heavy political fallout across Canterhorn.
 
 ## Afterward
 
-On May 10, Midnight told Sierra Cartner that he and Crystalline had settled their differences. Crystalline confirmed that they had finally settled matters after the attack.
+On May 10, 2023, Midnight told Sierra Cartner that he and Crystalline had settled their differences, and Crystalline confirmed that the two had finally made peace after the attack.
 
-## What it means for the resumption
+## Moving forward
 
-They should not automatically be written as still openly estranged at the point the archive ends, although the reconciliation does not erase their history.
+Though the reconciliation could not erase the violence between them, father and daughter were no longer openly estranged.
