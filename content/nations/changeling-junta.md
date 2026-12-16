@@ -1,6 +1,10 @@
 ---
 title: Changeling Junta
 summary: The military-led changeling state forged by Queen Recina after her revolt against Chrysalis and conquest of the reformists.
+mapView:
+  x: 50.4
+  y: 22.0
+  zoom: 3.1
 aliases:
   - Changeling Lands
   - Junta

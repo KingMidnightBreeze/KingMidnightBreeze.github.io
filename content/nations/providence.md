@@ -4,6 +4,10 @@ summary: A major state whose changing leadership, support for reformists and tie
 image: images/nations/providence-flag.svg
 imageAlt: Flag of Providence
 imageCaption: Flag of Providence
+mapView:
+  x: 15.5
+  y: 36.5
+  zoom: 2.35
 aliases:
   - Providencia
   - United States of Providence
@@ -53,8 +57,6 @@ sources:
 ## The country and its institutions
 
 Providence is a major federal republic centered on [[fredonia|Fredonia]] and a network of constituent states and cities. Its government—divided among an executive, Congress, and Supreme Court—is led primarily by Vees (including Leafeons, Umbreons, Espeons, and Sylveons) alongside ponies, dragons, and resettled Reformed Changelings. Over the years, the nation has been styled **Providence**, the **United States of Providence**, the **Providencian Republic**, and the **United Providencian States**.
-
-![Map of Providence showing Fredonia, Gazon, Libertia, Calastra, Las Paria, Westport, Calais, Montgomery, and Dells](images/nations/providence-map.jpg "Map of Providence, showing its constituent states and major cities.")
 
 ## States and major cities
 

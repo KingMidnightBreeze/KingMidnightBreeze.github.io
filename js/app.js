@@ -110,6 +110,10 @@ function prose(s) {
         const [, alt, src, caption] = imgMatch;
         return `<figure class="article-figure"><img src="${esc(src)}" alt="${esc(alt)}" loading="lazy">${caption ? `<figcaption>${rich(caption)}</figcaption>` : ''}</figure>`;
       }
+      const lines = trimmed.split('\n');
+      if (lines.every((l) => /^-\s+/.test(l.trim()))) {
+        return `<ul class="article-list">${lines.map((l) => `<li>${rich(l.trim().replace(/^-\s+/, ''))}</li>`).join('')}</ul>`;
+      }
       return `<p>${rich(trimmed).replace(/\n/g, '<br>')}</p>`;
     })
     .join('');
@@ -439,6 +443,29 @@ function article(id) {
     <div class="article-layout">
       <article class="article-body" aria-label="${esc(a.title)}">
         ${a.coverage === 'background' ? '<div class="coverage-intro">This entry preserves the original submitted character background. A full account of later roleplay has not yet been reconstructed here.</div>' : ''}
+        ${
+          a.mapView && DATA.worldMap
+            ? `<section class="article-map-card" aria-label="${esc(a.title)} map">
+                 <div class="article-map-head">
+                   <span>${ico('map')}<strong>${esc(a.title)} · Territory map</strong></span>
+                   <a class="text-link" href="#/map">Open full world map ${ico('arrow')}</a>
+                 </div>
+                 <div class="world-map-stage article-map-stage" id="articleMapStage" tabindex="0">
+                   <div class="world-map-canvas" id="articleMapCanvas"></div>
+                   <svg class="world-map-svg" id="articleMapSvg" aria-hidden="true"></svg>
+                   <img class="world-map-probe" id="articleMapImg" src="${esc(DATA.worldMap.image)}" alt="" hidden>
+                   <div class="world-map-markers" id="articleMapMarkers"></div>
+                   <div class="map-popup" id="articleMapPopup" hidden></div>
+                   <div class="map-controls" role="group" aria-label="Map zoom controls">
+                     <button type="button" id="articleMapZoomIn" aria-label="Zoom in" title="Zoom in">${ico('plus')}</button>
+                     <span class="map-zoom-label" id="articleMapZoomLabel">100%</span>
+                     <button type="button" id="articleMapZoomOut" aria-label="Zoom out" title="Zoom out">${ico('minus')}</button>
+                     <button type="button" id="articleMapFitBtn" aria-label="Recenter on ${esc(a.title)}" title="Recenter">${ico('fit')}</button>
+                   </div>
+                 </div>
+               </section>`
+            : ''
+        }
         ${a.sections.map((s, i) => `<section aria-labelledby="section-${i}"><h2 id="section-${i}">${esc(s[0])}</h2>${prose(s[1])}</section>`).join('')}
         ${a.last ? `<aside class="cutoff"><h3>Where the story left off</h3><span class="date">${esc(a.last[0])}</span>${prose(a.last[1])}</aside>` : ''}
         ${
@@ -1289,6 +1316,309 @@ function initWorldMap() {
   });
 }
 
+function initEmbeddedMap(view) {
+  const stage = $('#articleMapStage');
+  const canvas = $('#articleMapCanvas');
+  const svgEl = $('#articleMapSvg');
+  const img = $('#articleMapImg');
+  const markersEl = $('#articleMapMarkers');
+  const popupEl = $('#articleMapPopup');
+  const zoomLabel = $('#articleMapZoomLabel');
+  if (!stage || !canvas || !img || !view) return;
+
+  const wm = DATA.worldMap || {};
+  const maxZoom = Math.max(2, Number(wm.maxZoom) || 8);
+  const markers = Array.isArray(wm.markers) ? wm.markers : [];
+  const borders = Array.isArray(wm.borders) ? wm.borders : [];
+
+  let iw = 0;
+  let ih = 0;
+  let baseScale = 1;
+  let zoom = 1;
+  let tx = 0;
+  let ty = 0;
+  let tileCount = 0;
+  let activeMarkerId = null;
+
+  const pointers = new Map();
+  let dragStart = null;
+  let pinchStart = null;
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  function ensureTiles(needed) {
+    tileCount = needed;
+    const src = wm.image || 'images/world-map.jpg';
+    if (canvas.dataset.src !== src) {
+      canvas.dataset.src = src;
+      canvas.style.backgroundImage = `url("${src.replace(/"/g, '\\"')}")`;
+    }
+  }
+
+  function wrapAndClampPan() {
+    const vw = stage.clientWidth;
+    const vh = stage.clientHeight;
+    const s = baseScale * zoom;
+    const worldW = iw * s;
+    const worldH = ih * s;
+    if (worldW > 0) {
+      tx = ((tx % worldW) + worldW) % worldW;
+      if (tx > 0) tx -= worldW;
+    }
+    ty = worldH <= vh ? (vh - worldH) / 2 : clamp(ty, vh - worldH, 0);
+  }
+
+  function smoothPath(pts) {
+    if (pts.length < 2) return '';
+    if (pts.length === 2) return `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}L${pts[1][0].toFixed(1)},${pts[1][1].toFixed(1)}`;
+    let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+      const my = (pts[i][1] + pts[i + 1][1]) / 2;
+      d += `Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`;
+    }
+    const last = pts[pts.length - 1];
+    d += `L${last[0].toFixed(1)},${last[1].toFixed(1)}`;
+    return d;
+  }
+
+  function renderBorders() {
+    if (!svgEl || !iw || !ih) return;
+    const vw = stage.clientWidth;
+    const vh = stage.clientHeight;
+    svgEl.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+    svgEl.setAttribute('width', String(vw));
+    svgEl.setAttribute('height', String(vh));
+    const s = baseScale * zoom;
+    const worldW = iw * s;
+    const worldH = ih * s;
+    const intlW = clamp(0.85 + zoom * 0.28, 1.0, 2.2);
+    const stateW = clamp(0.8 + zoom * 0.16, 1.0, 1.6);
+    const parts = [];
+    for (const b of borders) {
+      const kind = b.kind === 'international' ? 'international' : 'state';
+      const minZ = b.minZoom ?? (kind === 'state' ? 1.65 : 0);
+      if (minZ && zoom < minZ) continue;
+      if (b.maxZoom && zoom > b.maxZoom) continue;
+      const raw = b.points || [];
+      if (raw.length < 2) continue;
+      const sw = (kind === 'international' ? intlW : stateW).toFixed(2);
+      const cw = ((kind === 'international' ? intlW : stateW) + 1.4).toFixed(2);
+      for (let k = 0; k < tileCount; k++) {
+        const offsetX = tx + k * worldW;
+        let minX = Infinity, maxX = -Infinity;
+        const pts = raw.map(([xp, yp]) => {
+          const px = offsetX + (xp / 100) * worldW;
+          const py = ty + (yp / 100) * worldH;
+          if (px < minX) minX = px;
+          if (px > maxX) maxX = px;
+          return [px, py];
+        });
+        if (maxX < -40 || minX > vw + 40) continue;
+        const d = smoothPath(pts);
+        parts.push(`<path class="map-border-casing map-border-${kind}-casing" style="stroke-width:${cw}" d="${d}"/>`);
+        parts.push(`<path class="map-border map-border-${kind}" style="stroke-width:${sw}" d="${d}"/>`);
+      }
+    }
+    svgEl.innerHTML = parts.join('');
+  }
+
+  function renderMarkers() {
+    if (!iw || !ih) return;
+    const vw = stage.clientWidth;
+    const s = baseScale * zoom;
+    const worldW = iw * s;
+    const items = [];
+    for (const m of markers) {
+      if (m.minZoom && zoom < m.minZoom) continue;
+      if (m.maxZoom && zoom > m.maxZoom) continue;
+      const baseX = tx + (Number(m.x) / 100) * worldW;
+      const y = ty + (Number(m.y) / 100) * ih * s;
+      const kind = esc(m.kind || 'city');
+      const active = activeMarkerId === m.id ? ' active' : '';
+      const isRegion = kind === 'nation' || kind === 'state';
+      for (let k = 0; k < tileCount; k++) {
+        const x = baseX + k * worldW;
+        if (x < -140 || x > vw + 140) continue;
+        if (isRegion) {
+          items.push(
+            `<button type="button" class="map-region-label map-region-${kind}${active}" data-marker="${esc(m.id)}" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)">${esc(m.label)}</button>`
+          );
+        } else {
+          items.push(
+            `<button type="button" class="map-pin map-pin-${kind}${active}" data-marker="${esc(m.id)}" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)">` +
+              `<span class="map-pin-dot"></span><span class="map-pin-label">${esc(m.label)}</span></button>`
+          );
+        }
+      }
+    }
+    markersEl.innerHTML = items.join('');
+  }
+
+  function render() {
+    if (!iw || !ih) return;
+    const vw = stage.clientWidth;
+    const s = baseScale * zoom;
+    const worldW = iw * s;
+    const worldH = ih * s;
+    ensureTiles(Math.max(3, Math.ceil(vw / Math.max(1, worldW)) + 2));
+    wrapAndClampPan();
+    canvas.style.backgroundSize = `${worldW.toFixed(2)}px ${worldH.toFixed(2)}px`;
+    canvas.style.backgroundPosition = `${tx.toFixed(2)}px ${ty.toFixed(2)}px`;
+    if (zoomLabel) zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+    renderBorders();
+    renderMarkers();
+  }
+
+  function focusView() {
+    const vw = stage.clientWidth;
+    const vh = stage.clientHeight;
+    if (!iw || !ih || !vw || !vh) return;
+    baseScale = Math.min(vw / iw, vh / ih);
+    zoom = clamp(Number(view.zoom) || 2.5, 1, maxZoom);
+    const s = baseScale * zoom;
+    tx = vw / 2 - (Number(view.x) / 100) * iw * s;
+    ty = vh / 2 - (Number(view.y) / 100) * ih * s;
+    render();
+  }
+
+  function zoomAt(factor, clientX, clientY) {
+    if (!iw || !ih) return;
+    const rect = stage.getBoundingClientRect();
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+    const oldS = baseScale * zoom;
+    const mx = (px - tx) / oldS;
+    const my = (py - ty) / oldS;
+    zoom = clamp(zoom * factor, 1, maxZoom);
+    const newS = baseScale * zoom;
+    tx = px - mx * newS;
+    ty = py - my * newS;
+    render();
+  }
+
+  function zoomCenter(factor) {
+    const rect = stage.getBoundingClientRect();
+    zoomAt(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  }
+
+  function showPopup(m) {
+    activeMarkerId = m.id;
+    const art = m.article && BY_ID.has(m.article) ? BY_ID.get(m.article) : null;
+    const summary = m.summary || (art ? clean(art.summary) : '');
+    const kindName = { nation: 'Nation', state: 'State', capital: 'National capital', city: 'State capital', landmark: 'Landmark' }[m.kind] || 'Location';
+    popupEl.innerHTML = `
+      <button type="button" class="map-popup-close" id="articleMapPopupClose" aria-label="Close popup">${ico('close')}</button>
+      <div class="eyebrow">${esc(kindName)}</div>
+      <h3>${esc(m.label)}</h3>
+      ${summary ? `<p>${esc(summary)}</p>` : ''}
+      ${art ? `<a class="text-link" href="#/article/${esc(art.id)}">Read article ${ico('arrow')}</a>` : ''}`;
+    popupEl.hidden = false;
+    renderMarkers();
+  }
+
+  function hidePopup() {
+    activeMarkerId = null;
+    popupEl.hidden = true;
+    renderMarkers();
+  }
+
+  function onReady() {
+    iw = img.naturalWidth;
+    ih = img.naturalHeight;
+    focusView();
+  }
+  if (img.complete && img.naturalWidth) onReady();
+  else img.addEventListener('load', onReady, { once: true });
+
+  const ro = new ResizeObserver(() => {
+    if (!iw || !ih) return;
+    focusView();
+  });
+  ro.observe(stage);
+
+  // Only capture wheel zoom on Ctrl+scroll / trackpad pinch so normal page scrolling works smoothly
+  stage.addEventListener(
+    'wheel',
+    (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 24;
+      const factor = Math.exp(clamp(-dy * 0.012, -0.45, 0.45));
+      zoomAt(factor, e.clientX, e.clientY);
+    },
+    { passive: false }
+  );
+
+  stage.addEventListener('dblclick', (e) => {
+    if (e.target.closest('.map-controls, .map-popup, .map-pin, .map-region-label')) return;
+    zoomAt(e.shiftKey ? 0.5 : 1.75, e.clientX, e.clientY);
+  });
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.map-controls, .map-popup, .map-pin, .map-region-label')) return;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    stage.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1) {
+      dragStart = { x: e.clientX, y: e.clientY, tx, ty };
+      stage.classList.add('is-dragging');
+    } else if (pointers.size === 2) {
+      const [p1, p2] = [...pointers.values()];
+      pinchStart = { dist: Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1, zoom };
+      dragStart = null;
+    }
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size === 1 && dragStart) {
+      tx = dragStart.tx + (e.clientX - dragStart.x);
+      ty = dragStart.ty + (e.clientY - dragStart.y);
+      render();
+    } else if (pointers.size === 2 && pinchStart) {
+      const [p1, p2] = [...pointers.values()];
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      const targetZoom = clamp(pinchStart.zoom * (dist / pinchStart.dist), 1, maxZoom);
+      zoomAt(targetZoom / zoom, (p1.x + p2.x) / 2, (p1.y + p2.y) / 2);
+    }
+  });
+
+  function endPtr(e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (pointers.size === 0) {
+      stage.classList.remove('is-dragging');
+      dragStart = null;
+      pinchStart = null;
+    } else if (pointers.size === 1) {
+      const [rem] = [...pointers.values()];
+      dragStart = { x: rem.x, y: rem.y, tx, ty };
+      pinchStart = null;
+    }
+  }
+  stage.addEventListener('pointerup', endPtr);
+  stage.addEventListener('pointercancel', endPtr);
+
+  markersEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-marker]');
+    if (!btn) return;
+    const m = markers.find((x) => x.id === btn.dataset.marker);
+    if (m) showPopup(m);
+  });
+  popupEl.addEventListener('click', (e) => {
+    if (e.target.closest('#articleMapPopupClose')) hidePopup();
+  });
+
+  $('#articleMapZoomIn')?.addEventListener('click', () => zoomCenter(1.4));
+  $('#articleMapZoomOut')?.addEventListener('click', () => zoomCenter(1 / 1.4));
+  $('#articleMapFitBtn')?.addEventListener('click', () => {
+    hidePopup();
+    focusView();
+  });
+}
+
 function saved() {
   nav('saved');
   document.title = 'Saved reading · Season 1';
@@ -1353,6 +1683,10 @@ function route() {
   });
   if ($('#worldMapStage')) {
     initWorldMap();
+  }
+  if ($('#articleMapStage') && type === 'article') {
+    const art = BY_ID.get(decodeURIComponent(id || ''));
+    if (art?.mapView) initEmbeddedMap(art.mapView);
   }
   if ($('#directoryFilter')) {
     updateDirectory();

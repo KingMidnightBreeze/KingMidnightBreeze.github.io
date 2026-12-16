@@ -1,6 +1,10 @@
 ---
 title: Columbia
 summary: A western Zebrican kingdom whose new queen begins opening its foreign relations after a period of isolation.
+mapView:
+  x: 72.5
+  y: 65.5
+  zoom: 2.5
 tags:
   - Zebra kingdom
   - Zebrica

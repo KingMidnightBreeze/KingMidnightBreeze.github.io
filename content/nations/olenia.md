@@ -1,6 +1,10 @@
 ---
 title: Olenia
 summary: The Olenian deer homeland, later governed as a protectorate under the victorious Changeling Junta.
+mapView:
+  x: 47.0
+  y: 28.0
+  zoom: 3.5
 tags:
   - Deer
   - Protectorate

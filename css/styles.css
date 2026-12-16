@@ -917,6 +917,24 @@ h3 {
   text-decoration-color:var(--link)
 }
 
+.article-list {
+  margin:0 0 22px;
+  padding-left:22px;
+  font:17px/1.8 var(--serif);
+  color:var(--text)
+}
+
+.article-list li {
+  margin-bottom:9px
+}
+
+.article-list a {
+  color:var(--link);
+  text-decoration:underline;
+  text-decoration-color:#72a59a77;
+  text-underline-offset:3px
+}
+
 .article-body .small-prose {
   font:13px/1.7 var(--sans);
   color:var(--muted)
@@ -1242,6 +1260,45 @@ h3 {
   background:var(--nav);
   color:#f4efdf;
   border-color:var(--nav)
+}
+
+.article-map-card {
+  border:1px solid var(--line);
+  border-radius:11px;
+  overflow:hidden;
+  background:var(--card);
+  margin:0 0 32px;
+  box-shadow:var(--shadow)
+}
+
+.article-map-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:11px 16px;
+  border-bottom:1px solid var(--line);
+  font-size:13px;
+  flex-wrap:wrap
+}
+
+.article-map-head > span {
+  display:inline-flex;
+  align-items:center;
+  gap:8px
+}
+
+.article-map-head > span svg {
+  width:16px;
+  height:16px;
+  color:var(--accent)
+}
+
+.article-map-stage {
+  height:400px;
+  min-height:320px;
+  max-height:440px;
+  background:#224367
 }
 
 .world-map-shell {

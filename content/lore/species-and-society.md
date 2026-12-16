@@ -8,6 +8,7 @@ tags:
 facts:
   Document type: Historical species guide
 related:
+  - vees
   - arcanite
   - changeling-civil-war
   - providence
@@ -47,9 +48,9 @@ The original species guide notes a turbulent griffin history marked by conflict,
 
 ## Vees (Eevee and Eeveelutions)
 
-Vees—non-anthro Eevee and their evolutions—are a major established people, especially prominent in [[providence|Providence]] and active across international life. Trace [[arcanite|Arcanite]] in their bones supports species-specific abilities, and individual Eevees can evolve into specialized forms such as Leafeon, Umbreon, Espeon, Sylveon, Flareon, or Glaceon.
+[[vees|Vees]]—non-anthro Eevee and their evolutions—are a major established people across the setting, especially prominent in [[providence|Providence]]. Standing roughly a foot shorter than ponies, all Vees are born as Eevees and typically evolve around ages 1 to 2 when a strong burst of emotion awakens the trace [[arcanite|Arcanite]] in their bones, living about 30 years after full evolution.
 
-Notable Vees in the story include Leafeons [[aloe-florent|Aloe Florent]] and [[joanne-cartner|Joanne Cartner]], Umbreon [[lilith-defeo-jr|Lilith DeFeo Jr.]], Espeon [[michael-rush|Michael Rush]], Sylveon [[sierra-cartner|Sierra Cartner]], and [[coca|Coca]], who arrived in Vesalipolis as an Eevee before evolving into a Glaceon.
+Each Vee’s variant—Leafeon, Umbreon, Espeon, Sylveon, Flareon, Glaceon, Vaporeon, or Jolteon—is determined at birth and cannot be chosen, spreading all eight types across every biome with paw-friendly tools and adapted clothing. Notable Vees include Leafeons [[aloe-florent|Aloe Florent]] and [[joanne-cartner|Joanne Cartner]], Umbreon [[lilith-defeo-jr|Lilith DeFeo Jr.]], Espeons [[michael-rush|Michael Rush]] and [[elizabeth-ambers|Elizabeth Ambers]], Sylveon [[sierra-cartner|Sierra Cartner]], and Glaceon [[coca|Coca]]. For full details on their anatomy, evolution, diet, architecture, and culture, see [[vees|Vees]].
 
 ## Zebras and other established peoples
 

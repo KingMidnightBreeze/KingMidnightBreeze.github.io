@@ -262,6 +262,13 @@ function parseArticleMarkdown(rawText, filePath, folderName) {
     if (fm.imageAlt) article.imageAlt = String(fm.imageAlt).trim();
     if (fm.imageCaption) article.imageCaption = String(fm.imageCaption).trim();
   }
+  if (fm.mapView && typeof fm.mapView === 'object' && fm.mapView.x !== undefined && fm.mapView.y !== undefined) {
+    article.mapView = {
+      x: Number(fm.mapView.x),
+      y: Number(fm.mapView.y),
+      zoom: Number(fm.mapView.zoom) || 2.5,
+    };
+  }
 
   return article;
 }

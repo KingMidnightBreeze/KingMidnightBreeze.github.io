@@ -1,6 +1,10 @@
 ---
 title: River Federation
 summary: A federation of River communities whose shared government, treatment of changelings and international disputes shape both political and household stories.
+mapView:
+  x: 78.5
+  y: 28.5
+  zoom: 2.4
 aliases:
   - Riverlands
   - River lands

@@ -1,6 +1,10 @@
 ---
 title: Equestria
 summary: The pony kingdom centered on Canterlot, rebuilt through crisis and governed first by Rainbow Dash and later by Midnight Breeze.
+mapView:
+  x: 56.2
+  y: 36.8
+  zoom: 2.5
 tags:
   - Pony kingdom
   - Canterlot
