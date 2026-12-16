@@ -1,1 +1,57 @@
-# KingMidnightBreeze.github.io
+# Season 1 · Roleplay Reference
+
+A static roleplay reference archive hosted on GitHub Pages.
+
+## Repository Layout
+
+```text
+├── index.html                  # HTML shell (open directly or serve on GitHub Pages)
+├── css/styles.css              # Site styles
+├── js/app.js                   # Client-side routing, search, and rendering
+├── data/site-data.js           # Generated data bundle (rebuilt from content/)
+├── scripts/build.mjs           # Zero-dependency Node.js compiler & link validator
+└── content/
+    ├── site.json               # Edition metadata, featured characters, default search IDs
+    ├── timeline.json           # Timeline entries
+    ├── where-we-left-off.json  # Late-scene positions
+    ├── characters/             # Character biographies & backgrounds
+    ├── nations/                # Nations & governments
+    ├── places/                 # Cities, homes, hives, and realms
+    ├── events/                 # Major storylines & conflicts
+    ├── organizations/          # Institutions, companies, and military groups
+    ├── lore/                   # World lore & rules of the setting
+    ├── continuity/             # Competing drafts & rollback notes
+    ├── guides/                 # Getting started & editorial notes
+    └── _retconned/             # Excluded articles kept for reference
+```
+
+## Editing & Adding Articles
+
+1. Edit any Markdown file in `content/<category>/<id>.md` (or add a new `.md` file; the filename becomes the article ID).
+2. Use `## Section Title` for article sections and `[[article-id]]` or `[[article-id|Display Text]]` for internal links.
+3. Rebuild the site data bundle:
+   ```bash
+   node scripts/build.mjs
+   ```
+4. Commit and push to GitHub Pages.
+
+## Retconning Articles
+
+To remove an article from the live site without losing its text:
+
+1. Move its `.md` file from `content/<category>/` into `content/_retconned/`.
+2. Run `node scripts/build.mjs`.
+3. Check the printed warnings — the build script automatically lists any remaining `[[wikilinks]]`, `related` links, `timeline.json` entries, `where-we-left-off.json` links, or `site.json` featured slots that still point to the retconned article.
+4. Clean up those references, re-run `node scripts/build.mjs`, and push.
+
+To validate links without writing `data/site-data.js`:
+
+```bash
+node scripts/build.mjs --check
+```
+
+## Local Preview
+
+Because the site loads `data/site-data.js` via a standard `<script>` tag, you can either:
+- Double-click `index.html` directly in your browser, **or**
+- Run a local server (e.g. `python -m http.server 8000`) and visit `http://localhost:8000`.
