@@ -27,13 +27,17 @@ A static roleplay reference archive hosted on GitHub Pages.
 
 ## Editing & Adding Articles
 
+### Quick edits on GitHub (no Node required)
+Edit any `.md` or `.json` file under `content/` directly in the GitHub web UI and commit to `main`. The GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) automatically runs `node scripts/build.mjs` and deploys the updated site to GitHub Pages.
+
+### Local edits
 1. Edit any Markdown file in `content/<category>/<id>.md` (or add a new `.md` file; the filename becomes the article ID).
 2. Use `## Section Title` for article sections and `[[article-id]]` or `[[article-id|Display Text]]` for internal links.
-3. Rebuild the site data bundle:
+3. Optional: rebuild locally to preview changes or check for broken links:
    ```bash
    node scripts/build.mjs
    ```
-4. Commit and push to GitHub Pages.
+4. Commit and push to `main`.
 
 ## Retconning Articles
 
