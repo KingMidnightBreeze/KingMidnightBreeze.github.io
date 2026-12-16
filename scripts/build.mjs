@@ -356,6 +356,12 @@ function main() {
     if (worldMap.image && !isExternalUrl(worldMap.image) && !fs.existsSync(path.resolve(ROOT, worldMap.image))) {
       warnings.push(`content/world-map.json: map image "${worldMap.image}" not found`);
     }
+    if (worldMap.nightImage && !isExternalUrl(worldMap.nightImage) && !fs.existsSync(path.resolve(ROOT, worldMap.nightImage))) {
+      warnings.push(`content/world-map.json: night image "${worldMap.nightImage}" not found`);
+    }
+    if (worldMap.heightmap && !isExternalUrl(worldMap.heightmap) && !fs.existsSync(path.resolve(ROOT, worldMap.heightmap))) {
+      warnings.push(`content/world-map.json: heightmap "${worldMap.heightmap}" not found`);
+    }
     for (const marker of worldMap.markers || []) {
       if (marker.article && !byId.has(marker.article)) {
         warnings.push(`content/world-map.json: marker "${marker.label || marker.id}" references missing article "${marker.article}"`);

@@ -1293,7 +1293,11 @@ h3 {
 }
 
 .world-map-stage.is-globe {
-  background:#0e1c2a
+  background:#08111d
+}
+
+.world-map-stage.is-night {
+  background:#071121
 }
 
 .world-map-img {
@@ -1354,7 +1358,7 @@ h3 {
   font-weight:700;
   text-transform:uppercase;
   letter-spacing:2px;
-  text-shadow:0 1px 4px #0b1922,0 0 10px #0b1922cc;
+  text-shadow:0 1px 2px #050c12,0 0 6px #050c12f2,0 2px 10px #050c12e6,0 0 18px #050c12cc;
   padding:2px 6px;
   white-space:nowrap;
   transition:color .15s

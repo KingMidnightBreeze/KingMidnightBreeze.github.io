@@ -533,8 +533,8 @@ function worldMapPage() {
       </div>
       <div class="map-top-actions">
         <button class="map-tool-btn" id="mapOverlayToggle" type="button" aria-pressed="true" title="Show or hide names and borders">${ico('layers')}<span>Labels &amp; borders</span></button>
+        <button class="map-tool-btn" id="mapNightToggle" type="button" aria-pressed="false" title="Toggle nighttime city lights view">${ico('moon')}<span>Night view</span></button>
         <button class="map-tool-btn" id="mapGlobeToggle" type="button" aria-pressed="false" title="Switch between flat map and 3D globe">${ico('globe')}<span>Globe view</span></button>
-        <button class="map-tool-btn" id="mapPickToggle" type="button" aria-pressed="false" title="Click the map to read coordinates">${ico('crosshair')}<span>Pick coords</span></button>
         <button class="map-tool-btn" id="mapResetBtn" type="button" title="Reset view">${ico('fit')}<span>Reset view</span></button>
       </div>
     </header>
@@ -545,7 +545,6 @@ function worldMapPage() {
         <svg class="world-map-svg" id="worldMapSvg" aria-hidden="true"></svg>
         <img class="world-map-probe" id="worldMapImg" src="${esc(wm.image)}" alt="" hidden>
         <div class="world-map-markers" id="worldMapMarkers"></div>
-        <div class="map-coord-readout" id="mapCoordReadout" hidden></div>
         <div class="map-popup" id="mapPopup" hidden></div>
         <div class="map-controls" role="group" aria-label="Map zoom controls">
           <button type="button" id="mapZoomIn" aria-label="Zoom in" title="Zoom in">${ico('plus')}</button>
@@ -568,9 +567,8 @@ function initWorldMap() {
   const markersEl = $('#worldMapMarkers');
   const popupEl = $('#mapPopup');
   const zoomLabel = $('#mapZoomLabel');
-  const coordReadout = $('#mapCoordReadout');
-  const pickBtn = $('#mapPickToggle');
   const overlayBtn = $('#mapOverlayToggle');
+  const nightBtn = $('#mapNightToggle');
   const globeBtn = $('#mapGlobeToggle');
   if (!stage || !canvas || !img) return;
 
@@ -586,14 +584,13 @@ function initWorldMap() {
   let tx = 0;
   let ty = 0;
   let tileCount = 0;
-  let pickMode = false;
   let showOverlays = true;
+  let nightMode = false;
   let globeMode = false;
   let globeRotY = 0;
   let globeRotX = 0.22;
   let globeZoom = 1;
   let glState = null;
-  let pickedCoord = null;
   let activeMarkerId = null;
 
   const pointers = new Map();
@@ -613,21 +610,43 @@ function initWorldMap() {
       precision highp float;
       varying vec2 vUv;
       uniform sampler2D uTex;
+      uniform sampler2D uNightTex;
+      uniform sampler2D uHeightTex;
+      uniform float uHasHeight;
+      uniform float uNight;
       uniform vec2 uRes;
       uniform float uRadius;
       uniform float uRotY;
       uniform float uRotX;
       const float PI = 3.141592653589793;
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+      vec3 starLayer(vec2 coord, float scale, float threshold) {
+        vec2 gv = fract(coord / scale) - 0.5;
+        vec2 id = floor(coord / scale);
+        float n = hash21(id);
+        if (n < threshold) return vec3(0.0);
+        vec2 offs = vec2(hash21(id + 17.3), hash21(id + 91.7)) - 0.5;
+        float d = length(gv - offs * 0.55);
+        float b = smoothstep(0.16, 0.01, d) * (0.45 + 0.55 * fract(n * 37.1));
+        vec3 tint = mix(vec3(0.84, 0.90, 1.0), vec3(1.0, 0.92, 0.78), fract(n * 19.7));
+        return tint * b;
+      }
       void main() {
         vec2 px = vec2(vUv.x * uRes.x, (1.0 - vUv.y) * uRes.y);
         vec2 c = uRes * 0.5;
         vec2 p = vec2((px.x - c.x) / uRadius, (c.y - px.y) / uRadius);
         float r2 = dot(p, p);
-        vec3 space = vec3(0.055, 0.11, 0.165);
+        vec3 space = vec3(0.032, 0.068, 0.112);
         if (r2 > 1.0) {
           float dist = sqrt(r2) - 1.0;
-          float glow = exp(-dist * 16.0) * 0.42;
-          gl_FragColor = vec4(space + vec3(0.28, 0.56, 0.85) * glow, 1.0);
+          float glow = exp(-dist * 15.0) * 0.44;
+          vec3 stars = starLayer(px, 28.0, 0.90) * 0.85 + starLayer(px + 13.7, 52.0, 0.92) * 1.1;
+          stars *= smoothstep(0.02, 0.18, dist);
+          gl_FragColor = vec4(space + stars + vec3(0.28, 0.56, 0.85) * glow, 1.0);
           return;
         }
         float z2 = sqrt(max(0.0, 1.0 - r2));
@@ -642,24 +661,56 @@ function initWorldMap() {
         float lon = atan(x0, z0);
         float lat = asin(clamp(y0, -1.0, 1.0));
         vec2 uv = vec2(lon / (2.0 * PI) + 0.5, 0.5 - lat / PI);
-        vec3 col = texture2D(uTex, uv).rgb;
+        vec3 col = uNight > 0.5 ? texture2D(uNightTex, uv).rgb : texture2D(uTex, uv).rgb;
         float pole = smoothstep(0.92, 0.998, abs(y0));
         if (pole > 0.001) {
           float spread = pole * 0.25;
           vec3 avg = col;
-          avg += texture2D(uTex, vec2(fract(uv.x + spread), uv.y)).rgb;
-          avg += texture2D(uTex, vec2(fract(uv.x - spread), uv.y)).rgb;
-          avg += texture2D(uTex, vec2(fract(uv.x + spread * 2.0), uv.y)).rgb;
-          avg += texture2D(uTex, vec2(fract(uv.x - spread * 2.0), uv.y)).rgb;
-          avg += texture2D(uTex, vec2(fract(uv.x + 0.5), uv.y)).rgb;
+          if (uNight > 0.5) {
+            avg += texture2D(uNightTex, vec2(fract(uv.x + spread), uv.y)).rgb;
+            avg += texture2D(uNightTex, vec2(fract(uv.x - spread), uv.y)).rgb;
+            avg += texture2D(uNightTex, vec2(fract(uv.x + spread * 2.0), uv.y)).rgb;
+            avg += texture2D(uNightTex, vec2(fract(uv.x - spread * 2.0), uv.y)).rgb;
+            avg += texture2D(uNightTex, vec2(fract(uv.x + 0.5), uv.y)).rgb;
+          } else {
+            avg += texture2D(uTex, vec2(fract(uv.x + spread), uv.y)).rgb;
+            avg += texture2D(uTex, vec2(fract(uv.x - spread), uv.y)).rgb;
+            avg += texture2D(uTex, vec2(fract(uv.x + spread * 2.0), uv.y)).rgb;
+            avg += texture2D(uTex, vec2(fract(uv.x - spread * 2.0), uv.y)).rgb;
+            avg += texture2D(uTex, vec2(fract(uv.x + 0.5), uv.y)).rgb;
+          }
           avg /= 6.0;
           col = mix(col, avg, pole);
           float cap = smoothstep(0.982, 0.999, abs(y0));
-          vec3 capCol = y0 < 0.0 ? vec3(0.90, 0.93, 0.95) : avg;
+          vec3 capCol = y0 < 0.0 ? (uNight > 0.5 ? vec3(0.24, 0.30, 0.38) : vec3(0.90, 0.93, 0.95)) : avg;
           col = mix(col, capCol, cap);
         }
-        float shade = 0.72 + 0.28 * clamp(dot(vec3(p.x, p.y, z2), normalize(vec3(-0.3, 0.35, 0.9))), 0.0, 1.0);
-        float rim = pow(1.0 - z2, 3.0) * 0.32;
+
+        vec3 nView = vec3(p.x, p.y, z2);
+        vec3 lightDir = normalize(vec3(-0.32, 0.34, 0.88));
+
+        if (uHasHeight > 0.5) {
+          float du = 0.0012;
+          float dv = 0.0018;
+          float hR = texture2D(uHeightTex, vec2(fract(uv.x + du), uv.y)).r;
+          float hL = texture2D(uHeightTex, vec2(fract(uv.x - du), uv.y)).r;
+          float hD = texture2D(uHeightTex, vec2(uv.x, clamp(uv.y + dv, 0.001, 0.999))).r;
+          float hU = texture2D(uHeightTex, vec2(uv.x, clamp(uv.y - dv, 0.001, 0.999))).r;
+          float polarAtten = 1.0 - smoothstep(0.88, 0.98, abs(y0));
+          float bumpStrength = 3.0 * polarAtten;
+          float dLon = (hR - hL) * bumpStrength;
+          float dLat = (hU - hD) * bumpStrength;
+
+          vec3 t0 = vec3(cos(lon), 0.0, -sin(lon));
+          vec3 b0 = vec3(-sin(lat) * sin(lon), cos(lat), -sin(lat) * cos(lon));
+          vec3 nWorld = normalize(vec3(x0, y0, z0) - t0 * dLon - b0 * dLat);
+          vec3 n1 = vec3(nWorld.x * cy + nWorld.z * sy, nWorld.y, -nWorld.x * sy + nWorld.z * cy);
+          nView = normalize(vec3(n1.x, n1.y * cx - n1.z * sx, n1.y * sx + n1.z * cx));
+        }
+
+        float diff = clamp(dot(nView, lightDir), 0.0, 1.0);
+        float shade = uNight > 0.5 ? (0.86 + 0.22 * diff) : (0.66 + 0.38 * diff);
+        float rim = pow(1.0 - z2, 3.2) * (uNight > 0.5 ? 0.22 : 0.28);
         col = col * shade + vec3(0.32, 0.62, 0.92) * rim;
         gl_FragColor = vec4(col, 1.0);
       }`;
@@ -683,6 +734,7 @@ function initWorldMap() {
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
+    gl.activeTexture(gl.TEXTURE0);
     const tex = gl.createTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -690,6 +742,27 @@ function initWorldMap() {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.uniform1i(gl.getUniformLocation(prog, 'uTex'), 0);
+
+    gl.activeTexture(gl.TEXTURE1);
+    const hTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, hTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
+    gl.uniform1i(gl.getUniformLocation(prog, 'uHeightTex'), 1);
+
+    gl.activeTexture(gl.TEXTURE2);
+    const nTex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, nTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    gl.uniform1i(gl.getUniformLocation(prog, 'uNightTex'), 2);
 
     glState = {
       gl,
@@ -697,7 +770,38 @@ function initWorldMap() {
       uRadius: gl.getUniformLocation(prog, 'uRadius'),
       uRotY: gl.getUniformLocation(prog, 'uRotY'),
       uRotX: gl.getUniformLocation(prog, 'uRotX'),
+      uHasHeight: gl.getUniformLocation(prog, 'uHasHeight'),
+      uNight: gl.getUniformLocation(prog, 'uNight'),
+      hasHeight: 0,
+      hasNight: 0,
     };
+
+    if (wm.heightmap) {
+      const hImg = new Image();
+      hImg.onload = () => {
+        if (!glState) return;
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, hTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, hImg);
+        glState.hasHeight = 1;
+        if (globeMode) render();
+      };
+      hImg.src = wm.heightmap;
+    }
+
+    if (wm.nightImage) {
+      const nImg = new Image();
+      nImg.onload = () => {
+        if (!glState) return;
+        gl.activeTexture(gl.TEXTURE2);
+        gl.bindTexture(gl.TEXTURE_2D, nTex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, nImg);
+        glState.hasNight = 1;
+        if (globeMode && nightMode) render();
+      };
+      nImg.src = wm.nightImage;
+    }
+
     return glState;
   }
 
@@ -743,12 +847,14 @@ function initWorldMap() {
     gl.uniform1f(st.uRadius, R * dpr);
     gl.uniform1f(st.uRotY, globeRotY);
     gl.uniform1f(st.uRotX, globeRotX);
+    gl.uniform1f(st.uHasHeight, st.hasHeight);
+    gl.uniform1f(st.uNight, nightMode && st.hasNight ? 1 : 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
   function ensureTiles(needed) {
     tileCount = needed;
-    const src = wm.image || 'images/world-map.jpg';
+    const src = (nightMode && wm.nightImage) ? wm.nightImage : (wm.image || 'images/world-map.jpg');
     if (canvas.dataset.src !== src) {
       canvas.dataset.src = src;
       canvas.style.backgroundImage = `url("${src.replace(/"/g, '\\"')}")`;
@@ -892,14 +998,6 @@ function initWorldMap() {
           }
         }
       }
-      if (pickedCoord) {
-        const pp = projectGlobe(pickedCoord.x, pickedCoord.y, gm);
-        if (pp.z > 0.05) {
-          items.push(
-            `<div class="map-picked-pin" style="transform:translate(${pp.x.toFixed(1)}px,${pp.y.toFixed(1)}px)" aria-hidden="true"></div>`
-          );
-        }
-      }
       markersEl.innerHTML = items.join('');
       return;
     }
@@ -930,17 +1028,6 @@ function initWorldMap() {
             );
           }
         }
-      }
-    }
-    if (pickedCoord) {
-      const basePx = tx + (pickedCoord.x / 100) * worldW;
-      const py = ty + (pickedCoord.y / 100) * ih * s;
-      for (let k = 0; k < tileCount; k++) {
-        const px = basePx + k * worldW;
-        if (px < -30 || px > vw + 30) continue;
-        items.push(
-          `<div class="map-picked-pin" style="transform:translate(${px.toFixed(1)}px,${py.toFixed(1)}px)" aria-hidden="true"></div>`
-        );
       }
     }
     markersEl.innerHTML = items.join('');
@@ -1138,21 +1225,6 @@ function initWorldMap() {
     pointers.delete(e.pointerId);
     if (pointers.size === 0) {
       stage.classList.remove('is-dragging');
-      if (!moved && pickMode && iw && ih) {
-        const rect = stage.getBoundingClientRect();
-        const s = baseScale * zoom;
-        const worldW = iw * s;
-        const rawX = (e.clientX - rect.left - tx) / worldW;
-        const xPct = (((rawX % 1) + 1) % 1) * 100;
-        const yPct = clamp(((e.clientY - rect.top - ty) / (ih * s)) * 100, 0, 100);
-        pickedCoord = { x: Number(xPct.toFixed(2)), y: Number(yPct.toFixed(2)) };
-        const snippet = `x: ${pickedCoord.x}, y: ${pickedCoord.y}`;
-        coordReadout.textContent = `Coordinates · ${snippet}`;
-        coordReadout.hidden = false;
-        navigator.clipboard?.writeText(`"x": ${pickedCoord.x}, "y": ${pickedCoord.y}`).catch(() => {});
-        toast(`Copied ${snippet}`);
-        renderMarkers();
-      }
       dragStart = null;
       pinchStart = null;
     } else if (pointers.size === 1) {
@@ -1180,8 +1252,6 @@ function initWorldMap() {
   $('#mapZoomOut')?.addEventListener('click', () => zoomCenter(1 / 1.5));
   $('#mapFitBtn')?.addEventListener('click', fitView);
   $('#mapResetBtn')?.addEventListener('click', () => {
-    pickedCoord = null;
-    coordReadout.hidden = true;
     hidePopup();
     fitView();
   });
@@ -1189,6 +1259,12 @@ function initWorldMap() {
     showOverlays = !showOverlays;
     overlayBtn.setAttribute('aria-pressed', String(showOverlays));
     if (!showOverlays) hidePopup();
+    render();
+  });
+  nightBtn?.addEventListener('click', () => {
+    nightMode = !nightMode;
+    nightBtn.setAttribute('aria-pressed', String(nightMode));
+    stage.classList.toggle('is-night', nightMode);
     render();
   });
   globeBtn?.addEventListener('click', () => {
@@ -1208,25 +1284,8 @@ function initWorldMap() {
         toast('WebGL is not available in this browser');
         return;
       }
-      if (pickMode) {
-        pickMode = false;
-        pickBtn?.setAttribute('aria-pressed', 'false');
-        stage.classList.remove('is-picking');
-      }
     }
     render();
-  });
-  pickBtn?.addEventListener('click', () => {
-    pickMode = !pickMode;
-    pickBtn.setAttribute('aria-pressed', String(pickMode));
-    stage.classList.toggle('is-picking', pickMode);
-    if (!pickMode) {
-      pickedCoord = null;
-      coordReadout.hidden = true;
-      renderMarkers();
-    } else {
-      toast('Click anywhere on the map to copy coordinates');
-    }
   });
 }
 
