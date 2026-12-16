@@ -345,10 +345,23 @@ function main() {
     }
   }
 
-  // Load site metadata, timeline, and where-we-left-off
+  // Load site metadata, timeline, where-we-left-off, and optional world-map
   const site = loadJson(path.join(CONTENT_DIR, 'site.json'));
   const timeline = loadJson(path.join(CONTENT_DIR, 'timeline.json'));
   const where = loadJson(path.join(CONTENT_DIR, 'where-we-left-off.json'));
+  const worldMapPath = path.join(CONTENT_DIR, 'world-map.json');
+  const worldMap = fs.existsSync(worldMapPath) ? loadJson(worldMapPath) : null;
+
+  if (worldMap) {
+    if (worldMap.image && !isExternalUrl(worldMap.image) && !fs.existsSync(path.resolve(ROOT, worldMap.image))) {
+      warnings.push(`content/world-map.json: map image "${worldMap.image}" not found`);
+    }
+    for (const marker of worldMap.markers || []) {
+      if (marker.article && !byId.has(marker.article)) {
+        warnings.push(`content/world-map.json: marker "${marker.label || marker.id}" references missing article "${marker.article}"`);
+      }
+    }
+  }
 
   for (const id of site.featured || []) {
     if (!byId.has(id)) warnings.push(`content/site.json: featured ID "${id}" does not match any active article`);
@@ -396,6 +409,7 @@ function main() {
     articles,
     timeline,
     where,
+    worldMap,
     version: site.version,
     coverageNote: site.coverageNote,
     featured: site.featured || [],

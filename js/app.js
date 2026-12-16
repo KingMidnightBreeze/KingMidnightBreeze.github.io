@@ -28,6 +28,13 @@ const icons = {
   menu: '<path d="M3 6h18M3 12h18M3 18h18"/>',
   close: '<path d="m5 5 14 14M5 19 19 5"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-11v1"/>',
+  map: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5Z"/><path d="M9 4v13.5M15 6.5V20"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  minus: '<path d="M5 12h14"/>',
+  fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  crosshair: '<circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>',
+  layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/>',
+  globe: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>',
 };
 
 const ico = (n, c = '') =>
@@ -167,6 +174,7 @@ function nav(active) {
       <div class="nav-group-label">Start reading</div>
       ${navItem('#/home', 'Home', 'home', active === 'home')}
       ${navItem('#/article/getting-started', 'Getting started', 'book', active === 'getting-started')}
+      ${navItem('#/map', 'World map', 'map', active === 'map')}
       ${navItem('#/resume', 'Where we left off', 'resume', active === 'resume')}
     </nav>
     <nav aria-label="Reference sections">
@@ -511,6 +519,717 @@ function resume() {
     ${footer()}`;
 }
 
+function worldMapPage() {
+  nav('map');
+  document.title = 'World map · Season 1';
+  const wm = DATA.worldMap || { image: 'images/world-map.png', title: 'World Map', subtitle: '', maxZoom: 8, markers: [] };
+  const markerCount = (wm.markers || []).length;
+  return `
+    <header class="page-top map-page-top">
+      <div>
+        <div class="eyebrow">Interactive atlas</div>
+        <h1>${esc(wm.title || 'World Map')}</h1>
+        <p class="lede">${esc(wm.subtitle || 'Drag to pan, scroll or pinch to zoom.')}</p>
+      </div>
+      <div class="map-top-actions">
+        <button class="map-tool-btn" id="mapOverlayToggle" type="button" aria-pressed="true" title="Show or hide names and borders">${ico('layers')}<span>Labels &amp; borders</span></button>
+        <button class="map-tool-btn" id="mapGlobeToggle" type="button" aria-pressed="false" title="Switch between flat map and 3D globe">${ico('globe')}<span>Globe view</span></button>
+        <button class="map-tool-btn" id="mapPickToggle" type="button" aria-pressed="false" title="Click the map to read coordinates">${ico('crosshair')}<span>Pick coords</span></button>
+        <button class="map-tool-btn" id="mapResetBtn" type="button" title="Reset view">${ico('fit')}<span>Reset view</span></button>
+      </div>
+    </header>
+    <section class="world-map-shell" id="worldMapShell" aria-label="Interactive world map">
+      <div class="world-map-stage" id="worldMapStage" tabindex="0">
+        <div class="world-map-canvas" id="worldMapCanvas"></div>
+        <canvas class="world-map-globe" id="worldMapGlobe" hidden></canvas>
+        <svg class="world-map-svg" id="worldMapSvg" aria-hidden="true"></svg>
+        <img class="world-map-probe" id="worldMapImg" src="${esc(wm.image)}" alt="" hidden>
+        <div class="world-map-markers" id="worldMapMarkers"></div>
+        <div class="map-coord-readout" id="mapCoordReadout" hidden></div>
+        <div class="map-popup" id="mapPopup" hidden></div>
+        <div class="map-controls" role="group" aria-label="Map zoom controls">
+          <button type="button" id="mapZoomIn" aria-label="Zoom in" title="Zoom in">${ico('plus')}</button>
+          <span class="map-zoom-label" id="mapZoomLabel">100%</span>
+          <button type="button" id="mapZoomOut" aria-label="Zoom out" title="Zoom out">${ico('minus')}</button>
+          <button type="button" id="mapFitBtn" aria-label="Fit map to view" title="Fit map to view">${ico('fit')}</button>
+        </div>
+        ${markerCount ? '' : '<div class="map-hint">Scroll or pinch to zoom · Drag to pan · Double-click to zoom in</div>'}
+      </div>
+    </section>
+    ${footer()}`;
+}
+
+function initWorldMap() {
+  const stage = $('#worldMapStage');
+  const canvas = $('#worldMapCanvas');
+  const globeCanvas = $('#worldMapGlobe');
+  const svgEl = $('#worldMapSvg');
+  const img = $('#worldMapImg');
+  const markersEl = $('#worldMapMarkers');
+  const popupEl = $('#mapPopup');
+  const zoomLabel = $('#mapZoomLabel');
+  const coordReadout = $('#mapCoordReadout');
+  const pickBtn = $('#mapPickToggle');
+  const overlayBtn = $('#mapOverlayToggle');
+  const globeBtn = $('#mapGlobeToggle');
+  if (!stage || !canvas || !img) return;
+
+  const wm = DATA.worldMap || {};
+  const maxZoom = Math.max(2, Number(wm.maxZoom) || 8);
+  const markers = Array.isArray(wm.markers) ? wm.markers : [];
+  const borders = Array.isArray(wm.borders) ? wm.borders : [];
+
+  let iw = 0;
+  let ih = 0;
+  let baseScale = 1;
+  let zoom = 1;
+  let tx = 0;
+  let ty = 0;
+  let tileCount = 0;
+  let pickMode = false;
+  let showOverlays = true;
+  let globeMode = false;
+  let globeRotY = 0;
+  let globeRotX = 0.22;
+  let globeZoom = 1;
+  let glState = null;
+  let pickedCoord = null;
+  let activeMarkerId = null;
+
+  const pointers = new Map();
+  let dragStart = null;
+  let moved = false;
+  let pinchStart = null;
+
+  const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+
+  function initGlobeGL() {
+    if (glState || !globeCanvas || !iw || !ih) return glState;
+    const gl = globeCanvas.getContext('webgl', { antialias: true, alpha: false });
+    if (!gl) return null;
+
+    const vsSrc = `attribute vec2 aPos; varying vec2 vUv; void main(){ vUv = aPos * 0.5 + 0.5; gl_Position = vec4(aPos, 0.0, 1.0); }`;
+    const fsSrc = `
+      precision highp float;
+      varying vec2 vUv;
+      uniform sampler2D uTex;
+      uniform vec2 uRes;
+      uniform float uRadius;
+      uniform float uRotY;
+      uniform float uRotX;
+      const float PI = 3.141592653589793;
+      void main() {
+        vec2 px = vec2(vUv.x * uRes.x, (1.0 - vUv.y) * uRes.y);
+        vec2 c = uRes * 0.5;
+        vec2 p = vec2((px.x - c.x) / uRadius, (c.y - px.y) / uRadius);
+        float r2 = dot(p, p);
+        vec3 space = vec3(0.055, 0.11, 0.165);
+        if (r2 > 1.0) {
+          float dist = sqrt(r2) - 1.0;
+          float glow = exp(-dist * 16.0) * 0.42;
+          gl_FragColor = vec4(space + vec3(0.28, 0.56, 0.85) * glow, 1.0);
+          return;
+        }
+        float z2 = sqrt(max(0.0, 1.0 - r2));
+        float cx = cos(uRotX), sx = sin(uRotX);
+        float cy = cos(uRotY), sy = sin(uRotY);
+        float x1 = p.x;
+        float y1 = p.y * cx + z2 * sx;
+        float z1 = -p.y * sx + z2 * cx;
+        float x0 = x1 * cy - z1 * sy;
+        float y0 = y1;
+        float z0 = x1 * sy + z1 * cy;
+        float lon = atan(x0, z0);
+        float lat = asin(clamp(y0, -1.0, 1.0));
+        vec2 uv = vec2(lon / (2.0 * PI) + 0.5, 0.5 - lat / PI);
+        vec3 col = texture2D(uTex, uv).rgb;
+        float pole = smoothstep(0.92, 0.998, abs(y0));
+        if (pole > 0.001) {
+          float spread = pole * 0.25;
+          vec3 avg = col;
+          avg += texture2D(uTex, vec2(fract(uv.x + spread), uv.y)).rgb;
+          avg += texture2D(uTex, vec2(fract(uv.x - spread), uv.y)).rgb;
+          avg += texture2D(uTex, vec2(fract(uv.x + spread * 2.0), uv.y)).rgb;
+          avg += texture2D(uTex, vec2(fract(uv.x - spread * 2.0), uv.y)).rgb;
+          avg += texture2D(uTex, vec2(fract(uv.x + 0.5), uv.y)).rgb;
+          avg /= 6.0;
+          col = mix(col, avg, pole);
+          float cap = smoothstep(0.982, 0.999, abs(y0));
+          vec3 capCol = y0 < 0.0 ? vec3(0.90, 0.93, 0.95) : avg;
+          col = mix(col, capCol, cap);
+        }
+        float shade = 0.72 + 0.28 * clamp(dot(vec3(p.x, p.y, z2), normalize(vec3(-0.3, 0.35, 0.9))), 0.0, 1.0);
+        float rim = pow(1.0 - z2, 3.0) * 0.32;
+        col = col * shade + vec3(0.32, 0.62, 0.92) * rim;
+        gl_FragColor = vec4(col, 1.0);
+      }`;
+
+    const compile = (type, src) => {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      return sh;
+    };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'aPos');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+
+    glState = {
+      gl,
+      uRes: gl.getUniformLocation(prog, 'uRes'),
+      uRadius: gl.getUniformLocation(prog, 'uRadius'),
+      uRotY: gl.getUniformLocation(prog, 'uRotY'),
+      uRotX: gl.getUniformLocation(prog, 'uRotX'),
+    };
+    return glState;
+  }
+
+  function globeMetrics() {
+    const vw = stage.clientWidth;
+    const vh = stage.clientHeight;
+    const baseR = Math.min(vw, vh) * 0.43;
+    return { vw, vh, cx: vw / 2, cy: vh / 2, R: baseR * globeZoom };
+  }
+
+  function projectGlobe(xp, yp, m) {
+    const lon = (xp / 100 - 0.5) * Math.PI * 2;
+    const lat = (0.5 - yp / 100) * Math.PI;
+    const cl = Math.cos(lat);
+    const x0 = cl * Math.sin(lon);
+    const y0 = Math.sin(lat);
+    const z0 = cl * Math.cos(lon);
+    const cy = Math.cos(globeRotY), sy = Math.sin(globeRotY);
+    const cx = Math.cos(globeRotX), sx = Math.sin(globeRotX);
+    const x1 = x0 * cy + z0 * sy;
+    const y1 = y0;
+    const z1 = -x0 * sy + z0 * cy;
+    const x2 = x1;
+    const y2 = y1 * cx - z1 * sx;
+    const z2 = y1 * sx + z1 * cx;
+    return { x: m.cx + x2 * m.R, y: m.cy - y2 * m.R, z: z2 };
+  }
+
+  function renderGlobe() {
+    const st = initGlobeGL();
+    if (!st) return;
+    const { vw, vh, R } = globeMetrics();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.max(1, Math.round(vw * dpr));
+    const ph = Math.max(1, Math.round(vh * dpr));
+    if (globeCanvas.width !== pw || globeCanvas.height !== ph) {
+      globeCanvas.width = pw;
+      globeCanvas.height = ph;
+    }
+    const { gl } = st;
+    gl.viewport(0, 0, pw, ph);
+    gl.uniform2f(st.uRes, pw, ph);
+    gl.uniform1f(st.uRadius, R * dpr);
+    gl.uniform1f(st.uRotY, globeRotY);
+    gl.uniform1f(st.uRotX, globeRotX);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  function ensureTiles(needed) {
+    tileCount = needed;
+    const src = wm.image || 'images/world-map.jpg';
+    if (canvas.dataset.src !== src) {
+      canvas.dataset.src = src;
+      canvas.style.backgroundImage = `url("${src.replace(/"/g, '\\"')}")`;
+    }
+  }
+
+  function wrapAndClampPan() {
+    const vw = stage.clientWidth;
+    const vh = stage.clientHeight;
+    const s = baseScale * zoom;
+    const worldW = iw * s;
+    const worldH = ih * s;
+    if (worldW > 0) {
+      tx = ((tx % worldW) + worldW) % worldW;
+      if (tx > 0) tx -= worldW;
+    }
+    ty = worldH <= vh ? (vh - worldH) / 2 : clamp(ty, vh - worldH, 0);
+  }
+
+  function smoothPath(pts) {
+    if (pts.length < 2) return '';
+    if (pts.length === 2) return `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}L${pts[1][0].toFixed(1)},${pts[1][1].toFixed(1)}`;
+    let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+      const my = (pts[i][1] + pts[i + 1][1]) / 2;
+      d += `Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${mx.toFixed(1)},${my.toFixed(1)}`;
+    }
+    const last = pts[pts.length - 1];
+    d += `L${last[0].toFixed(1)},${last[1].toFixed(1)}`;
+    return d;
+  }
+
+  function renderBorders() {
+    if (!svgEl || !iw || !ih) return;
+    if (!showOverlays) {
+      svgEl.innerHTML = '';
+      return;
+    }
+    const vw = stage.clientWidth;
+    const vh = stage.clientHeight;
+    svgEl.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
+    svgEl.setAttribute('width', String(vw));
+    svgEl.setAttribute('height', String(vh));
+
+    const effZoom = globeMode ? globeZoom : zoom;
+    const intlW = clamp(0.85 + effZoom * 0.28, 1.0, 2.2);
+    const stateW = clamp(0.8 + effZoom * 0.16, 1.0, 1.6);
+    const parts = [];
+
+    if (globeMode) {
+      const gm = globeMetrics();
+      for (const b of borders) {
+        const kind = b.kind === 'international' ? 'international' : 'state';
+        const minZ = b.minZoom ?? (kind === 'state' ? 1.65 : 0);
+        if (minZ && effZoom < minZ) continue;
+        if (b.maxZoom && effZoom > b.maxZoom) continue;
+        const raw = b.points || [];
+        if (raw.length < 2) continue;
+        const sw = (kind === 'international' ? intlW : stateW).toFixed(2);
+        const cw = ((kind === 'international' ? intlW : stateW) + 1.4).toFixed(2);
+
+        let seg = [];
+        const flush = () => {
+          if (seg.length >= 2) {
+            const d = smoothPath(seg);
+            parts.push(`<path class="map-border-casing map-border-${kind}-casing" style="stroke-width:${cw}" d="${d}"/>`);
+            parts.push(`<path class="map-border map-border-${kind}" style="stroke-width:${sw}" d="${d}"/>`);
+          }
+          seg = [];
+        };
+        for (const [xp, yp] of raw) {
+          const p = projectGlobe(xp, yp, gm);
+          if (p.z > 0.04) seg.push([p.x, p.y]);
+          else flush();
+        }
+        flush();
+      }
+      svgEl.innerHTML = parts.join('');
+      return;
+    }
+
+    const s = baseScale * zoom;
+    const worldW = iw * s;
+    const worldH = ih * s;
+    for (const b of borders) {
+      const kind = b.kind === 'international' ? 'international' : 'state';
+      const minZ = b.minZoom ?? (kind === 'state' ? 1.65 : 0);
+      if (minZ && zoom < minZ) continue;
+      if (b.maxZoom && zoom > b.maxZoom) continue;
+      const raw = b.points || [];
+      if (raw.length < 2) continue;
+      const sw = (kind === 'international' ? intlW : stateW).toFixed(2);
+      const cw = ((kind === 'international' ? intlW : stateW) + 1.4).toFixed(2);
+
+      for (let k = 0; k < tileCount; k++) {
+        const offsetX = tx + k * worldW;
+        let minX = Infinity;
+        let maxX = -Infinity;
+        const pts = raw.map(([xp, yp]) => {
+          const px = offsetX + (xp / 100) * worldW;
+          const py = ty + (yp / 100) * worldH;
+          if (px < minX) minX = px;
+          if (px > maxX) maxX = px;
+          return [px, py];
+        });
+        if (maxX < -40 || minX > vw + 40) continue;
+        const d = smoothPath(pts);
+        parts.push(`<path class="map-border-casing map-border-${kind}-casing" style="stroke-width:${cw}" d="${d}"/>`);
+        parts.push(`<path class="map-border map-border-${kind}" style="stroke-width:${sw}" d="${d}"/>`);
+      }
+    }
+    svgEl.innerHTML = parts.join('');
+  }
+
+  function renderMarkers() {
+    if (!iw || !ih) return;
+    const items = [];
+    const effZoom = globeMode ? globeZoom : zoom;
+
+    if (globeMode) {
+      const gm = globeMetrics();
+      if (showOverlays) {
+        for (const m of markers) {
+          if (m.minZoom && effZoom < m.minZoom) continue;
+          if (m.maxZoom && effZoom > m.maxZoom) continue;
+          const p = projectGlobe(Number(m.x), Number(m.y), gm);
+          if (p.z <= 0.12) continue;
+          const kind = esc(m.kind || 'city');
+          const active = activeMarkerId === m.id ? ' active' : '';
+          const isRegion = kind === 'nation' || kind === 'state';
+          if (isRegion) {
+            items.push(
+              `<button type="button" class="map-region-label map-region-${kind}${active}" data-marker="${esc(m.id)}" style="transform:translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) translate(-50%,-50%)">${esc(m.label)}</button>`
+            );
+          } else {
+            items.push(
+              `<button type="button" class="map-pin map-pin-${kind}${active}" data-marker="${esc(m.id)}" style="transform:translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)">` +
+                `<span class="map-pin-dot"></span><span class="map-pin-label">${esc(m.label)}</span></button>`
+            );
+          }
+        }
+      }
+      if (pickedCoord) {
+        const pp = projectGlobe(pickedCoord.x, pickedCoord.y, gm);
+        if (pp.z > 0.05) {
+          items.push(
+            `<div class="map-picked-pin" style="transform:translate(${pp.x.toFixed(1)}px,${pp.y.toFixed(1)}px)" aria-hidden="true"></div>`
+          );
+        }
+      }
+      markersEl.innerHTML = items.join('');
+      return;
+    }
+
+    const vw = stage.clientWidth;
+    const s = baseScale * zoom;
+    const worldW = iw * s;
+    if (showOverlays) {
+      for (const m of markers) {
+        if (m.minZoom && zoom < m.minZoom) continue;
+        if (m.maxZoom && zoom > m.maxZoom) continue;
+        const baseX = tx + (Number(m.x) / 100) * worldW;
+        const y = ty + (Number(m.y) / 100) * ih * s;
+        const kind = esc(m.kind || 'city');
+        const active = activeMarkerId === m.id ? ' active' : '';
+        const isRegion = kind === 'nation' || kind === 'state';
+        for (let k = 0; k < tileCount; k++) {
+          const x = baseX + k * worldW;
+          if (x < -140 || x > vw + 140) continue;
+          if (isRegion) {
+            items.push(
+              `<button type="button" class="map-region-label map-region-${kind}${active}" data-marker="${esc(m.id)}" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)">${esc(m.label)}</button>`
+            );
+          } else {
+            items.push(
+              `<button type="button" class="map-pin map-pin-${kind}${active}" data-marker="${esc(m.id)}" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)">` +
+                `<span class="map-pin-dot"></span><span class="map-pin-label">${esc(m.label)}</span></button>`
+            );
+          }
+        }
+      }
+    }
+    if (pickedCoord) {
+      const basePx = tx + (pickedCoord.x / 100) * worldW;
+      const py = ty + (pickedCoord.y / 100) * ih * s;
+      for (let k = 0; k < tileCount; k++) {
+        const px = basePx + k * worldW;
+        if (px < -30 || px > vw + 30) continue;
+        items.push(
+          `<div class="map-picked-pin" style="transform:translate(${px.toFixed(1)}px,${py.toFixed(1)}px)" aria-hidden="true"></div>`
+        );
+      }
+    }
+    markersEl.innerHTML = items.join('');
+  }
+
+  function render() {
+    if (!iw || !ih) return;
+    if (globeMode) {
+      renderGlobe();
+      if (zoomLabel) zoomLabel.textContent = `${Math.round(globeZoom * 100)}%`;
+      renderBorders();
+      renderMarkers();
+      return;
+    }
+    const vw = stage.clientWidth;
+    const s = baseScale * zoom;
+    const worldW = iw * s;
+    const worldH = ih * s;
+    ensureTiles(Math.max(3, Math.ceil(vw / Math.max(1, worldW)) + 2));
+    wrapAndClampPan();
+    canvas.style.backgroundSize = `${worldW.toFixed(2)}px ${worldH.toFixed(2)}px`;
+    canvas.style.backgroundPosition = `${tx.toFixed(2)}px ${ty.toFixed(2)}px`;
+    if (zoomLabel) zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
+    renderBorders();
+    renderMarkers();
+  }
+
+  function fitView() {
+    if (globeMode) {
+      globeRotY = 0;
+      globeRotX = 0.22;
+      globeZoom = 1;
+      render();
+      return;
+    }
+    const vw = stage.clientWidth;
+    const vh = stage.clientHeight;
+    if (!iw || !ih || !vw || !vh) return;
+    baseScale = Math.min(vw / iw, vh / ih);
+    zoom = 1;
+    tx = (vw - iw * baseScale) / 2;
+    ty = (vh - ih * baseScale) / 2;
+    render();
+  }
+
+  function zoomAt(factor, clientX, clientY) {
+    if (!iw || !ih) return;
+    if (globeMode) {
+      globeZoom = clamp(globeZoom * factor, 0.85, 5);
+      render();
+      return;
+    }
+    const rect = stage.getBoundingClientRect();
+    const px = clientX - rect.left;
+    const py = clientY - rect.top;
+    const oldS = baseScale * zoom;
+    const mx = (px - tx) / oldS;
+    const my = (py - ty) / oldS;
+    zoom = clamp(zoom * factor, 1, maxZoom);
+    const newS = baseScale * zoom;
+    tx = px - mx * newS;
+    ty = py - my * newS;
+    render();
+  }
+
+  function zoomCenter(factor) {
+    const rect = stage.getBoundingClientRect();
+    zoomAt(factor, rect.left + rect.width / 2, rect.top + rect.height / 2);
+  }
+
+  function showPopup(m) {
+    activeMarkerId = m.id;
+    const art = m.article && BY_ID.has(m.article) ? BY_ID.get(m.article) : null;
+    const summary = m.summary || (art ? clean(art.summary) : '');
+    const kindName = { nation: 'Nation', state: 'State', capital: 'National capital', city: 'State capital', landmark: 'Landmark' }[m.kind] || 'Location';
+    popupEl.innerHTML = `
+      <button type="button" class="map-popup-close" id="mapPopupClose" aria-label="Close popup">${ico('close')}</button>
+      <div class="eyebrow">${esc(kindName)}</div>
+      <h3>${esc(m.label)}</h3>
+      ${summary ? `<p>${esc(summary)}</p>` : ''}
+      ${art ? `<a class="text-link" href="#/article/${esc(art.id)}">Read article ${ico('arrow')}</a>` : ''}`;
+    popupEl.hidden = false;
+    renderMarkers();
+  }
+
+  function hidePopup() {
+    activeMarkerId = null;
+    popupEl.hidden = true;
+    renderMarkers();
+  }
+
+  function onImageReady() {
+    iw = img.naturalWidth;
+    ih = img.naturalHeight;
+    fitView();
+  }
+
+  if (img.complete && img.naturalWidth) onImageReady();
+  else img.addEventListener('load', onImageReady, { once: true });
+
+  const ro = new ResizeObserver(() => {
+    if (!iw || !ih) return;
+    const vw = stage.clientWidth;
+    const vh = stage.clientHeight;
+    if (!vw || !vh) return;
+    const prevBase = baseScale;
+    baseScale = Math.min(vw / iw, vh / ih);
+    if (zoom <= 1.001) {
+      tx = (vw - iw * baseScale) / 2;
+      ty = (vh - ih * baseScale) / 2;
+    } else if (prevBase > 0) {
+      const ratio = baseScale / prevBase;
+      tx *= ratio;
+      ty *= ratio;
+    }
+    render();
+  });
+  ro.observe(stage);
+
+  stage.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      let dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 24;
+      else if (e.deltaMode === 2) dy *= 300;
+      const sensitivity = e.ctrlKey ? 0.012 : 0.0022;
+      const factor = Math.exp(clamp(-dy * sensitivity, -0.45, 0.45));
+      zoomAt(factor, e.clientX, e.clientY);
+    },
+    { passive: false }
+  );
+
+  stage.addEventListener('dblclick', (e) => {
+    if (e.target.closest('.map-controls, .map-popup, .map-pin, .map-region-label')) return;
+    zoomAt(e.shiftKey ? 0.5 : 1.85, e.clientX, e.clientY);
+  });
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.map-controls, .map-popup, .map-pin, .map-region-label')) return;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    stage.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    moved = false;
+
+    if (pointers.size === 1) {
+      dragStart = { x: e.clientX, y: e.clientY, tx, ty, rotY: globeRotY, rotX: globeRotX };
+      stage.classList.add('is-dragging');
+    } else if (pointers.size === 2) {
+      const [p1, p2] = [...pointers.values()];
+      pinchStart = {
+        dist: Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1,
+        zoom: globeMode ? globeZoom : zoom,
+      };
+      dragStart = null;
+    }
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointers.size === 1 && dragStart) {
+      const dx = e.clientX - dragStart.x;
+      const dy = e.clientY - dragStart.y;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+      if (globeMode) {
+        const { R } = globeMetrics();
+        const scale = 1.15 / Math.max(80, R);
+        globeRotY = dragStart.rotY + dx * scale;
+        globeRotX = clamp(dragStart.rotX + dy * scale, -1.25, 1.25);
+      } else {
+        tx = dragStart.tx + dx;
+        ty = dragStart.ty + dy;
+      }
+      render();
+    } else if (pointers.size === 2 && pinchStart) {
+      moved = true;
+      const [p1, p2] = [...pointers.values()];
+      const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y) || 1;
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+      if (globeMode) {
+        globeZoom = clamp(pinchStart.zoom * (dist / pinchStart.dist), 0.85, 5);
+        render();
+      } else {
+        const targetZoom = clamp(pinchStart.zoom * (dist / pinchStart.dist), 1, maxZoom);
+        zoomAt(targetZoom / zoom, midX, midY);
+      }
+    }
+  });
+
+  function endPointer(e) {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.delete(e.pointerId);
+    if (pointers.size === 0) {
+      stage.classList.remove('is-dragging');
+      if (!moved && pickMode && iw && ih) {
+        const rect = stage.getBoundingClientRect();
+        const s = baseScale * zoom;
+        const worldW = iw * s;
+        const rawX = (e.clientX - rect.left - tx) / worldW;
+        const xPct = (((rawX % 1) + 1) % 1) * 100;
+        const yPct = clamp(((e.clientY - rect.top - ty) / (ih * s)) * 100, 0, 100);
+        pickedCoord = { x: Number(xPct.toFixed(2)), y: Number(yPct.toFixed(2)) };
+        const snippet = `x: ${pickedCoord.x}, y: ${pickedCoord.y}`;
+        coordReadout.textContent = `Coordinates · ${snippet}`;
+        coordReadout.hidden = false;
+        navigator.clipboard?.writeText(`"x": ${pickedCoord.x}, "y": ${pickedCoord.y}`).catch(() => {});
+        toast(`Copied ${snippet}`);
+        renderMarkers();
+      }
+      dragStart = null;
+      pinchStart = null;
+    } else if (pointers.size === 1) {
+      const [rem] = [...pointers.values()];
+      dragStart = { x: rem.x, y: rem.y, tx, ty, rotY: globeRotY, rotX: globeRotX };
+      pinchStart = null;
+    }
+  }
+
+  stage.addEventListener('pointerup', endPointer);
+  stage.addEventListener('pointercancel', endPointer);
+
+  markersEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-marker]');
+    if (!btn) return;
+    const m = markers.find((x) => x.id === btn.dataset.marker);
+    if (m) showPopup(m);
+  });
+
+  popupEl.addEventListener('click', (e) => {
+    if (e.target.closest('#mapPopupClose')) hidePopup();
+  });
+
+  $('#mapZoomIn')?.addEventListener('click', () => zoomCenter(1.5));
+  $('#mapZoomOut')?.addEventListener('click', () => zoomCenter(1 / 1.5));
+  $('#mapFitBtn')?.addEventListener('click', fitView);
+  $('#mapResetBtn')?.addEventListener('click', () => {
+    pickedCoord = null;
+    coordReadout.hidden = true;
+    hidePopup();
+    fitView();
+  });
+  overlayBtn?.addEventListener('click', () => {
+    showOverlays = !showOverlays;
+    overlayBtn.setAttribute('aria-pressed', String(showOverlays));
+    if (!showOverlays) hidePopup();
+    render();
+  });
+  globeBtn?.addEventListener('click', () => {
+    globeMode = !globeMode;
+    globeBtn.setAttribute('aria-pressed', String(globeMode));
+    stage.classList.toggle('is-globe', globeMode);
+    if (globeCanvas) globeCanvas.hidden = !globeMode;
+    canvas.hidden = globeMode;
+    if (globeMode) {
+      const st = initGlobeGL();
+      if (!st) {
+        globeMode = false;
+        globeBtn.setAttribute('aria-pressed', 'false');
+        stage.classList.remove('is-globe');
+        if (globeCanvas) globeCanvas.hidden = true;
+        canvas.hidden = false;
+        toast('WebGL is not available in this browser');
+        return;
+      }
+      if (pickMode) {
+        pickMode = false;
+        pickBtn?.setAttribute('aria-pressed', 'false');
+        stage.classList.remove('is-picking');
+      }
+    }
+    render();
+  });
+  pickBtn?.addEventListener('click', () => {
+    pickMode = !pickMode;
+    pickBtn.setAttribute('aria-pressed', String(pickMode));
+    stage.classList.toggle('is-picking', pickMode);
+    if (!pickMode) {
+      pickedCoord = null;
+      coordReadout.hidden = true;
+      renderMarkers();
+    } else {
+      toast('Click anywhere on the map to copy coordinates');
+    }
+  });
+}
+
 function saved() {
   nav('saved');
   document.title = 'Saved reading · Season 1';
@@ -556,6 +1275,7 @@ function route() {
   else if (type === 'timeline') html = timeline();
   else if (type === 'continuity') html = continuity();
   else if (type === 'resume') html = resume();
+  else if (type === 'map') html = worldMapPage();
   else if (type === 'saved') html = saved();
   else html = directory(type);
 
@@ -572,6 +1292,9 @@ function route() {
       }
     });
   });
+  if ($('#worldMapStage')) {
+    initWorldMap();
+  }
   if ($('#directoryFilter')) {
     updateDirectory();
     $('#directoryFilter').addEventListener('input', updateDirectory);
