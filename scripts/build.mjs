@@ -247,6 +247,9 @@ function parseArticleMarkdown(rawText, filePath, folderName) {
   if (fm.coverage) {
     article.coverage = fm.coverage;
   }
+  if (fm.nation) {
+    article.nation = String(fm.nation);
+  }
   if (fm.last && (fm.last.date || fm.last.text)) {
     article.last = [String(fm.last.date ?? ''), String(fm.last.text ?? '')];
   }
@@ -299,9 +302,12 @@ function main() {
 
   const byId = new Set(articles.map((a) => a.id));
 
-  // Validate internal wikilinks & related links across articles
+  // Validate internal wikilinks, related links, and place nation refs across articles
   for (const a of articles) {
     const relPath = seenIds.get(a.id);
+    if (a.nation && !byId.has(a.nation)) {
+      warnings.push(`${relPath}: broken nation reference "${a.nation}"`);
+    }
     for (const relId of a.related) {
       if (!byId.has(relId)) {
         warnings.push(`${relPath}: broken related link "${relId}"`);
