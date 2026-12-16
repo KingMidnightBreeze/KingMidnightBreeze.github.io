@@ -1,6 +1,7 @@
 ---
 title: Hjortland
 summary: A city whose meaning changes from reformist haven to contested occupied territory during the Changeling Civil War.
+nation: olenia
 tags:
   - Olenia
   - City

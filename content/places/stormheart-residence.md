@@ -1,6 +1,7 @@
 ---
 title: The Stormheart residence
 summary: The main home setting for Gold StormHeart, Cuno and their extended circle.
+nation: river-federation
 tags:
   - Family home
   - River lands

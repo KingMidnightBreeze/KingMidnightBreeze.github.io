@@ -1,6 +1,7 @@
 ---
 title: Cloudsdale
 summary: An Equestrian pegasus city significant to the Breeze family, aviation and early national history.
+nation: equestria
 facts:
   Nation: Equestria
 related:

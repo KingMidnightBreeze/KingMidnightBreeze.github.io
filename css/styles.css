@@ -1786,3 +1786,26 @@ body.nav-open {
     display:none
   }
 }
+
+.places-directory {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.nation-group-head {
+  margin-top: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.group-count {
+  font: 12px var(--sans);
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--soft);
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-left: 6px;
+  vertical-align: middle;
+}

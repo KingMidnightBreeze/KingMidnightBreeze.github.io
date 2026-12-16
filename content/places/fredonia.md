@@ -1,6 +1,7 @@
 ---
 title: Fredonia
 summary: The Providencian city where diplomacy, daily life, hospitals and national government regularly intersect.
+nation: providence
 tags:
   - Providence
   - City

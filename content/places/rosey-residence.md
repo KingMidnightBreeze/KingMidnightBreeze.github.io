@@ -1,6 +1,7 @@
 ---
 title: Rosey Residence
 summary: Rose Petal’s Ponyville home, an important recurring setting for domestic and occasionally supernatural stories.
+nation: equestria
 tags:
   - Ponyville
   - Family

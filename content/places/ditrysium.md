@@ -1,6 +1,7 @@
 ---
 title: Ditrysium
 summary: A changeling hive whose own queen and family scenes form part of the wider Junta world.
+nation: changeling-junta
 facts:
   Known queen: Helvia
 related:

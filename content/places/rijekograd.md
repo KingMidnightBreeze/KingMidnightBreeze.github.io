@@ -1,6 +1,7 @@
 ---
 title: Rijekograd
 summary: A key federal setting for River Federation government and diplomatic scenes.
+nation: river-federation
 facts:
   Associated state: River Federation
 related:

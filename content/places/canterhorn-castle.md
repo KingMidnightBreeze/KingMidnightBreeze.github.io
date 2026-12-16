@@ -1,6 +1,7 @@
 ---
 title: Castle of Canterhorn
 summary: A sprawling center of government, medicine, family, diplomacy and danger—the largest single channel in the archive.
+nation: equestria
 tags:
   - Canterlot
   - Palace

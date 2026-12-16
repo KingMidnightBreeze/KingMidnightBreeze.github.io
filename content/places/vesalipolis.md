@@ -1,6 +1,7 @@
 ---
 title: Vesalipolis
 summary: A hive-city whose throne and defenses become symbolic prizes in the Changeling Civil War.
+nation: changeling-junta
 tags:
   - Changeling capital
   - Hive

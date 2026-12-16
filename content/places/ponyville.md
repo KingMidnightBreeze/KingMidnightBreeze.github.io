@@ -1,6 +1,7 @@
 ---
 title: Ponyville
 summary: An Equestrian town where domestic, medical and supernatural plots frequently meet.
+nation: equestria
 facts:
   Nation: Equestria
 related:

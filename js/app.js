@@ -72,6 +72,13 @@ const catFor = (a) =>
 const titleLink = (id) =>
   BY_ID.has(id) ? `<a href="#/article/${esc(id)}">${esc(BY_ID.get(id).title)}</a>` : '';
 
+const nationOf = (a) => (a?.nation && BY_ID.has(a.nation) ? BY_ID.get(a.nation) : null);
+
+const placesInNation = (nationId) =>
+  ARTICLES.filter((a) => a.kind === 'place' && a.nation === nationId).sort((a, b) =>
+    a.title.localeCompare(b.title)
+  );
+
 function rich(s) {
   return esc(s).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_, id, label) =>
     BY_ID.has(id)
@@ -215,22 +222,47 @@ function home() {
 }
 
 function card(a) {
-  const label = a.coverage === 'background' ? 'Character background' : kindLabels[a.kind] || 'Article';
+  const nation = a.kind === 'place' ? nationOf(a) : null;
+  const label =
+    a.coverage === 'background'
+      ? 'Character background'
+      : a.kind === 'place'
+        ? nation
+          ? `${esc(nation.title)} · Place`
+          : 'Other · Place'
+        : kindLabels[a.kind] || 'Article';
   return `<a class="article-card" href="#/article/${esc(a.id)}"><div class="kind-label">${label}</div><h2>${esc(a.title)}</h2><p>${esc(clean(a.summary))}</p><div class="card-bottom"><span>${a.coverage === 'background' ? 'Read background' : 'Read article'}</span>${ico('arrow')}</div></a>`;
 }
 
 let directoryItems = [];
+let currentDirectoryCat = '';
 
 function directory(catId) {
   const c = cats.find((x) => x.id === catId);
   if (!c) return notFound();
   nav(catId);
   document.title = c.name + ' · Season 1';
+  currentDirectoryCat = catId;
   directoryItems = ARTICLES.filter((a) => a.kind === c.kind);
   const intro =
     catId === 'characters'
       ? 'Find someone by name, or browse their background, relationships and story.'
-      : c.desc;
+      : catId === 'places'
+        ? 'Cities, homes, hives and other realms, organized by nation.'
+        : c.desc;
+
+  let nationFilterHtml = '';
+  if (catId === 'places') {
+    const nationIds = [...new Set(directoryItems.map((a) => a.nation).filter((id) => id && BY_ID.has(id)))].sort(
+      (a, b) => BY_ID.get(a).title.localeCompare(BY_ID.get(b).title)
+    );
+    const hasOther = directoryItems.some((a) => !nationOf(a));
+    nationFilterHtml = `<select class="filter-select" id="nationFilter" aria-label="Filter by nation">
+      <option value="all">All nations</option>
+      ${nationIds.map((id) => `<option value="${esc(id)}">${esc(BY_ID.get(id).title)}</option>`).join('')}
+      ${hasOther ? '<option value="other">Other &amp; supernatural</option>' : ''}
+    </select>`;
+  }
 
   return `
     <header class="page-top">
@@ -246,33 +278,74 @@ function directory(catId) {
           ? '<select class="filter-select" id="coverageFilter" aria-label="Profile type"><option value="all">All profiles</option><option value="story">Story articles</option><option value="background">Original backgrounds</option></select>'
           : ''
       }
+      ${nationFilterHtml}
       <select class="filter-select" id="sortSelect" aria-label="Sort articles">
         <option value="az">Name: A–Z</option>
         <option value="developed">Longer articles first</option>
       </select>
     </div>
     <div class="result-count" id="directoryCount" aria-live="polite"></div>
-    <div class="entry-grid" id="directoryGrid"></div>
+    <div class="${catId === 'places' ? 'places-directory' : 'entry-grid'}" id="directoryGrid"></div>
     ${footer()}`;
 }
 
 function updateDirectory() {
   const q = ($('#directoryFilter')?.value || '').toLocaleLowerCase().trim();
   const filter = $('#coverageFilter')?.value || 'all';
-  const items = directoryItems.filter(
-    (a) =>
-      (!q || [a.title, a.summary, ...(a.aliases || [])].join(' ').toLocaleLowerCase().includes(q)) &&
-      (filter === 'all' || (filter === 'background' ? a.coverage === 'background' : a.coverage !== 'background'))
-  );
+  const nationFilter = $('#nationFilter')?.value || 'all';
+  const items = directoryItems.filter((a) => {
+    const nation = nationOf(a);
+    const searchText = [a.title, a.summary, ...(a.aliases || []), nation ? nation.title : ''].join(' ').toLocaleLowerCase();
+    const matchesQuery = !q || searchText.includes(q);
+    const matchesCoverage =
+      filter === 'all' || (filter === 'background' ? a.coverage === 'background' : a.coverage !== 'background');
+    const matchesNation =
+      nationFilter === 'all' || (nationFilter === 'other' ? !nation : a.nation === nationFilter);
+    return matchesQuery && matchesCoverage && matchesNation;
+  });
+
   items.sort(
     $('#sortSelect')?.value === 'developed'
       ? (a, b) => b.wordCount - a.wordCount
       : (a, b) => a.title.replace(/^Queen /, '').localeCompare(b.title.replace(/^Queen /, ''))
   );
   $('#directoryCount').textContent = items.length + ' ' + (items.length === 1 ? 'entry' : 'entries');
-  $('#directoryGrid').innerHTML = items.length
-    ? items.map(card).join('')
-    : '<div class="empty-state"><h2>No matching entries</h2><p>Try a shorter name, another spelling, or search all articles.</p></div>';
+
+  if (!items.length) {
+    $('#directoryGrid').innerHTML =
+      '<div class="empty-state"><h2>No matching entries</h2><p>Try a shorter name, another spelling, or search all articles.</p></div>';
+    return;
+  }
+
+  if (currentDirectoryCat === 'places') {
+    const groups = new Map();
+    for (const a of items) {
+      const n = nationOf(a);
+      const key = n ? n.id : '__other__';
+      if (!groups.has(key)) groups.set(key, { nation: n, items: [] });
+      groups.get(key).items.push(a);
+    }
+    const sortedGroups = [...groups.values()].sort((a, b) => {
+      if (!a.nation) return 1;
+      if (!b.nation) return -1;
+      return a.nation.title.localeCompare(b.nation.title);
+    });
+    $('#directoryGrid').innerHTML = sortedGroups
+      .map(
+        (g) => `
+          <section class="nation-group">
+            <div class="section-line nation-group-head">
+              <h2>${g.nation ? esc(g.nation.title) : 'Other &amp; supernatural'} <span class="group-count">${g.items.length}</span></h2>
+              ${g.nation ? `<a class="text-link" href="#/article/${esc(g.nation.id)}">Read nation ${ico('arrow')}</a>` : ''}
+            </div>
+            <div class="entry-grid">${g.items.map(card).join('')}</div>
+          </section>`
+      )
+      .join('');
+    return;
+  }
+
+  $('#directoryGrid').innerHTML = items.map(card).join('');
 }
 
 function historyTabs(current) {
@@ -305,11 +378,13 @@ function article(id) {
     : (a.channels || []).map((ch) => `<li>${esc(ch)}</li>`).join('');
 
   const validRelated = (a.related || []).filter((rid) => BY_ID.has(rid));
+  const placeNation = a.kind === 'place' ? nationOf(a) : null;
+  const nationPlaces = a.kind === 'nation' ? placesInNation(a.id) : [];
 
   return `
-    <div class="breadcrumbs"><a href="#/home">Home</a>${ico('chevron')}<a href="#/${cat.id}">${esc(cat.name)}</a>${ico('chevron')}<span>${esc(a.title)}</span></div>
+    <div class="breadcrumbs"><a href="#/home">Home</a>${ico('chevron')}<a href="#/${cat.id}">${esc(cat.name)}</a>${placeNation ? `${ico('chevron')}<a href="#/article/${esc(placeNation.id)}">${esc(placeNation.title)}</a>` : ''}${ico('chevron')}<span>${esc(a.title)}</span></div>
     <header class="article-heading">
-      <div class="eyebrow">${kindLabels[a.kind] || 'Article'}${a.coverage === 'background' ? ' · Original background' : ''}</div>
+      <div class="eyebrow">${placeNation ? `${esc(placeNation.title)} · ` : ''}${kindLabels[a.kind] || 'Article'}${a.coverage === 'background' ? ' · Original background' : ''}</div>
       <h1>${esc(a.title)}</h1>
       <p class="lede">${esc(clean(a.summary))}</p>
       <div class="article-actions">
@@ -327,6 +402,11 @@ function article(id) {
         ${a.sections.map((s, i) => `<section aria-labelledby="section-${i}"><h2 id="section-${i}">${esc(s[0])}</h2>${prose(s[1])}</section>`).join('')}
         ${a.last ? `<aside class="cutoff"><h3>Where the story left off</h3><span class="date">${esc(a.last[0])}</span>${prose(a.last[1])}</aside>` : ''}
         ${
+          nationPlaces.length
+            ? `<h3 class="related-heading">Places in ${esc(a.title)}</h3><div class="related-links">${nationPlaces.map((p) => titleLink(p.id)).join('')}</div>`
+            : ''
+        }
+        ${
           sourceList
             ? `<details class="source-notes"><summary>Source notes</summary><p>References to the separate Season 1 archive. Dates identify the recorded messages, not necessarily the in-world calendar.</p><ul>${sourceList}</ul>${a.sources?.length ? '' : '<p>Channel-level references recovered from the earlier reference edition; individual claims have not all been rechecked.</p>'}</details>`
             : ''
@@ -336,6 +416,7 @@ function article(id) {
       <aside class="article-aside" aria-label="Article navigation">
         ${a.facts?.length ? `<div class="aside-box"><div class="aside-label">At a glance</div>${renderFacts(a)}</div>` : ''}
         <div class="aside-box"><div class="aside-label">On this page</div>${toc(a)}</div>
+        ${nationPlaces.length ? `<div class="aside-box"><div class="aside-label">Places</div><div class="aside-related">${nationPlaces.map((p) => titleLink(p.id)).join('')}</div></div>` : ''}
         ${validRelated.length ? `<div class="aside-box"><div class="aside-label">Related entries</div><div class="aside-related">${validRelated.slice(0, 6).map(titleLink).join('')}</div></div>` : ''}
       </aside>
     </div>
@@ -451,6 +532,7 @@ function route() {
     $('#directoryFilter').addEventListener('input', updateDirectory);
     $('#sortSelect').addEventListener('change', updateDirectory);
     $('#coverageFilter')?.addEventListener('change', updateDirectory);
+    $('#nationFilter')?.addEventListener('change', updateDirectory);
   }
   window.scrollTo({ top: 0, behavior: 'auto' });
   if (!firstRender) $('#main').focus({ preventScroll: true });

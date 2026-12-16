@@ -1,6 +1,7 @@
 ---
 title: Soryth
 summary: A major changeling hive with its own queen, political character and extensive scenes.
+nation: changeling-junta
 tags:
   - Hive
   - Queen Yaria

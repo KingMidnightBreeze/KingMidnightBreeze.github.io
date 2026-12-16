@@ -1,6 +1,7 @@
 ---
 title: Vraks
 summary: A powerful hive and strategic objective whose contested loyalties accelerate the fall of Chrysalis.
+nation: changeling-junta
 tags:
   - Industrial hive
   - Argynnis
