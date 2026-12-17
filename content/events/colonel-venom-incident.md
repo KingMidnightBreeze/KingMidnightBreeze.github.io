@@ -8,6 +8,7 @@ tags:
 facts:
   Report date: February 12, 2023
 related:
+  - colonel-venom
   - changeling-junta
   - providence
   - recina
@@ -27,7 +28,7 @@ sources:
 
 ## An assassination
 
-On February 12, 2023, news broke that **Colonel Venom**, an officer in Queen Recina’s ranks, had been murdered by a reformist in a politically motivated killing.
+On February 12, 2023, news broke that **[[colonel-venom|Colonel Venom]]**, an officer in Queen Recina’s ranks, had been murdered by a reformist in a politically motivated killing.
 
 ## A widening crisis
 
