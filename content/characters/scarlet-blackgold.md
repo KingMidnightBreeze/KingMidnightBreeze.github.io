@@ -1,7 +1,7 @@
 ---
 title: Scarlet Blackgold
 summary: An Equestrian-born unicorn mare and CEO of Black Gold Oil Co., whose energy monopoly, political lobbying, and covert arms trade make her one of the most powerful figures in the setting.
-image: images/characters/scarlet-blackgold.jpg
+image: images/characters/scarlet-blackgold.jpg.jpeg
 imageAlt: Portrait of Scarlet Blackgold
 tags:
   - Unicorn
