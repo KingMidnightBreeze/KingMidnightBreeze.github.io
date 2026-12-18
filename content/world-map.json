@@ -99,28 +99,6 @@
       ]
     },
     {
-      "id": "equus-junta-north",
-      "nation": "changeling-junta",
-      "kind": "international",
-      "points": [
-        [53.0, 12.2],
-        [53.1, 13.0],
-        [52.6, 15.0],
-        [52.3, 16.5],
-        [52.8, 17.8]
-      ]
-    },
-    {
-      "id": "equus-junta-soryth-north",
-      "nation": "changeling-junta",
-      "kind": "international",
-      "points": [
-        [52.8, 17.8],
-        [53.7, 18.8],
-        [54.4, 20.0]
-      ]
-    },
-    {
       "id": "equus-junta-yak",
       "nation": "changeling-junta",
       "kind": "international",
@@ -198,7 +176,9 @@
       "points": [
         [50.4, 19.4],
         [51.7, 18.4],
-        [52.8, 17.8]
+        [52.8, 17.8],
+        [53.7, 18.8],
+        [54.4, 20.0]
       ]
     },
     {
@@ -239,7 +219,8 @@
       ]
     },
     {
-      "id": "equus-polarbears-pingland",
+      "id": "equus-junta-pingland",
+      "nation": "changeling-junta",
       "kind": "international",
       "points": [
         [58.1, 12.0],
@@ -248,7 +229,8 @@
       ]
     },
     {
-      "id": "equus-polarbears-nova",
+      "id": "equus-junta-nova-griffonia",
+      "nation": "changeling-junta",
       "kind": "international",
       "points": [
         [58.5, 15.6],
@@ -277,17 +259,8 @@
       ]
     },
     {
-      "id": "equus-nova-griffonia",
-      "kind": "international",
-      "points": [
-        [60.8, 16.0],
-        [60.6, 18.2],
-        [60.4, 20.0],
-        [60.4, 21.4]
-      ]
-    },
-    {
-      "id": "equus-polarbears-yak-west",
+      "id": "equus-junta-yak-north",
+      "nation": "changeling-junta",
       "kind": "international",
       "points": [
         [54.4, 20.0],
@@ -334,9 +307,8 @@
       "kind": "international",
       "points": [
         [59.8, 24.8],
-        [61.0, 24.4],
-        [62.0, 25.1],
-        [62.3, 26.6]
+        [60.2, 26.1],
+        [60.4, 27.4]
       ]
     },
     {
@@ -351,62 +323,113 @@
         [55.8, 30.8],
         [57.4, 30.2],
         [58.8, 28.8],
+        [60.4, 27.4]
+      ]
+    },
+    {
+      "id": "equus-equestria-nova-griffonia",
+      "nation": "equestria",
+      "kind": "international",
+      "points": [
         [60.4, 27.4],
         [61.6, 26.8],
         [62.3, 26.6]
       ]
     },
     {
-      "id": "equus-equestria-buffalo-north",
-      "nation": "equestria",
+      "id": "griffonia-dread-south",
+      "nation": "kingdom-of-dread",
       "kind": "international",
       "points": [
-        [51.4, 41.8],
-        [52.6, 41.6],
-        [53.9, 41.4],
-        [54.7, 42.3],
-        [55.2, 43.6]
+        [67.6, 15.3],
+        [68.2, 16.0],
+        [69.0, 16.8],
+        [70.1, 18.0],
+        [70.9, 18.2],
+        [71.7, 18.6],
+        [72.4, 18.1],
+        [73.2, 17.9],
+        [74.1, 18.2]
       ]
     },
     {
-      "id": "equus-buffalo-thestral",
+      "id": "griffonia-dread-river",
+      "nation": "river-federation",
       "kind": "international",
       "points": [
-        [55.2, 43.6],
-        [54.6, 45.2],
-        [53.8, 46.8],
-        [54.2, 48.6]
+        [74.1, 18.2],
+        [74.7, 18.2],
+        [75.4, 17.6],
+        [76.3, 16.5]
       ]
     },
     {
-      "id": "equus-equestria-thestral",
-      "nation": "equestria",
+      "id": "griffonia-river-sunstriker",
+      "nation": "river-federation",
       "kind": "international",
       "points": [
-        [55.2, 43.6],
-        [56.3, 44.6],
-        [57.2, 45.8]
+        [74.1, 18.2],
+        [74.2, 19.6],
+        [74.8, 21.0],
+        [75.1, 22.3],
+        [74.8, 23.4]
       ]
     },
     {
-      "id": "equus-thestral-neighua",
+      "id": "griffonia-river-griffonia",
+      "nation": "river-federation",
       "kind": "international",
       "points": [
-        [57.2, 45.8],
-        [57.4, 47.6],
-        [57.6, 49.6],
-        [57.2, 52.6]
+        [74.8, 23.4],
+        [75.2, 24.4],
+        [75.5, 25.8]
       ]
     },
     {
-      "id": "equus-equestria-neighua",
-      "nation": "equestria",
+      "id": "griffonia-river-hellquill",
+      "nation": "river-federation",
       "kind": "international",
       "points": [
-        [57.2, 45.8],
-        [58.3, 45.1],
-        [59.2, 44.1],
-        [59.9, 43.3]
+        [75.5, 25.8],
+        [76.4, 26.0],
+        [77.1, 26.7],
+        [77.0, 28.4],
+        [77.1, 30.2],
+        [77.1, 31.6]
+      ]
+    },
+    {
+      "id": "griffonia-river-lushi",
+      "nation": "river-federation",
+      "kind": "international",
+      "points": [
+        [77.1, 31.6],
+        [77.6, 31.9],
+        [78.3, 31.6]
+      ]
+    },
+    {
+      "id": "griffonia-river-gryphian-host",
+      "nation": "river-federation",
+      "kind": "international",
+      "points": [
+        [78.3, 31.6],
+        [79.1, 31.5],
+        [79.8, 32.1],
+        [80.5, 33.4],
+        [81.0, 34.6],
+        [81.3, 35.9]
+      ]
+    },
+    {
+      "id": "griffonia-river-gryphus",
+      "nation": "river-federation",
+      "kind": "international",
+      "points": [
+        [81.3, 35.9],
+        [81.7, 37.0],
+        [82.0, 38.3],
+        [82.1, 39.6]
       ]
     }
   ],
@@ -556,15 +579,6 @@
       "summary": "Highland northern nation of the yaks."
     },
     {
-      "id": "polar-bear-tribes",
-      "label": "Polar Bear Tribes",
-      "kind": "state",
-      "x": 55.6,
-      "y": 17.2,
-      "minZoom": 1.65,
-      "summary": "Frozen northern frontier of the Polar Bear Tribes."
-    },
-    {
       "id": "pingland",
       "label": "Pingland",
       "kind": "state",
@@ -574,49 +588,13 @@
       "summary": "Far northeastern penguin realm."
     },
     {
-      "id": "nova",
-      "label": "Nova",
+      "id": "nova-griffonia",
+      "label": "Nova Griffonia",
       "kind": "state",
-      "x": 59.5,
-      "y": 18.0,
-      "minZoom": 1.85,
-      "summary": "Northern frontier region nestled south of Pingland."
-    },
-    {
-      "id": "equus-griffonia",
-      "label": "Griffonia",
-      "kind": "state",
-      "x": 62.6,
-      "y": 21.4,
+      "x": 61.8,
+      "y": 20.4,
       "minZoom": 1.65,
-      "summary": "Eastern griffon territory on the Equus continent."
-    },
-    {
-      "id": "buffalo-tribes",
-      "label": "Buffalo Tribes",
-      "kind": "state",
-      "x": 52.0,
-      "y": 44.6,
-      "minZoom": 1.85,
-      "summary": "Arid southwestern plains of the Buffalo Tribes."
-    },
-    {
-      "id": "thestral-realms",
-      "label": "Thestral Realms",
-      "kind": "state",
-      "x": 55.8,
-      "y": 47.4,
-      "minZoom": 1.85,
-      "summary": "Southern realms of the thestrals."
-    },
-    {
-      "id": "neighua-tribes",
-      "label": "Neighua Tribes",
-      "kind": "state",
-      "x": 58.6,
-      "y": 46.8,
-      "minZoom": 2.0,
-      "summary": "Southeastern coastal lands of the Neighua Tribes."
+      "summary": "Northeastern griffon realm on the Equus continent south of Pingland."
     },
     {
       "id": "dragon-lands",
@@ -667,8 +645,8 @@
       "id": "canterhorn-castle",
       "label": "Canterlot",
       "kind": "capital",
-      "x": 56.6,
-      "y": 34.4,
+      "x": 57.4,
+      "y": 34.6,
       "minZoom": 1.65,
       "article": "canterhorn-castle"
     },
@@ -676,8 +654,8 @@
       "id": "ponyville",
       "label": "Ponyville",
       "kind": "city",
-      "x": 55.5,
-      "y": 36.8,
+      "x": 55.4,
+      "y": 38.4,
       "minZoom": 2.0,
       "article": "ponyville"
     },
@@ -685,8 +663,8 @@
       "id": "cloudsdale",
       "label": "Cloudsdale",
       "kind": "city",
-      "x": 53.8,
-      "y": 34.6,
+      "x": 52.2,
+      "y": 34.0,
       "minZoom": 2.0,
       "article": "cloudsdale"
     },
@@ -694,8 +672,8 @@
       "id": "whinnyapolis",
       "label": "Whinnyapolis",
       "kind": "city",
-      "x": 53.0,
-      "y": 31.2,
+      "x": 52.8,
+      "y": 30.4,
       "minZoom": 2.0,
       "article": "whinnyapolis"
     },
@@ -716,6 +694,40 @@
       "y": 29.8,
       "minZoom": 2.0,
       "article": "hjortland"
+    },
+    {
+      "id": "river-federation",
+      "label": "River Federation",
+      "kind": "nation",
+      "x": 79.8,
+      "y": 28.5,
+      "article": "river-federation"
+    },
+    {
+      "id": "kingdom-of-dread",
+      "label": "Kingdom of Dread",
+      "kind": "nation",
+      "x": 72.8,
+      "y": 15.6,
+      "summary": "Frozen northern realm spanning the arctic coast of Griffonia north of the River Federation."
+    },
+    {
+      "id": "rijekograd",
+      "label": "Rijekograd",
+      "kind": "capital",
+      "x": 80.6,
+      "y": 30.8,
+      "minZoom": 1.65,
+      "article": "rijekograd"
+    },
+    {
+      "id": "watertown",
+      "label": "Watertown",
+      "kind": "city",
+      "x": 76.2,
+      "y": 19.8,
+      "minZoom": 2.0,
+      "article": "watertown"
     }
   ]
 }
