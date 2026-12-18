@@ -821,8 +821,8 @@ function initWorldMap() {
                                - 0.12 * exp(-pow((absY - 0.34) / 0.14, 2.0));
         float field = mainField * stormBelt;
 
-        float denseFront = smoothstep(0.46, 0.71, field);
-        float fineWisps = smoothstep(0.51, 0.78, wispField) * smoothstep(0.34, 0.54, field) * 0.52;
+        float denseFront = smoothstep(0.485, 0.725, field);
+        float fineWisps = smoothstep(0.535, 0.795, wispField) * smoothstep(0.36, 0.56, field) * 0.48;
         return clamp(denseFront + fineWisps, 0.0, 1.0);
       }
       float mountainElev(float h) {
@@ -863,7 +863,7 @@ function initWorldMap() {
         vec3 flatSunView = normalize(vec3(-0.46, 0.36, 0.81));
         vec3 lightDir = normalize(mix(flatSunView, realSunView, nightMix));
         float cloudZoomFade = 1.0 - smoothstep(1.35, 2.45, uZoom);
-        float drift = uTime * 0.012;
+        float drift = uTime * 0.0065;
 
         vec3 baseCol;
         if (r2 > 1.0) {
@@ -1079,7 +1079,7 @@ function initWorldMap() {
         glState.hasNight = 1;
         if (globeMode) render();
       };
-      nImg.src = wm.nightImage + (wm.nightImage.includes('?') ? '&' : '?') + 'v=3';
+      nImg.src = wm.nightImage + (wm.nightImage.includes('?') ? '&' : '?') + 'v=4';
     }
 
     return glState;
