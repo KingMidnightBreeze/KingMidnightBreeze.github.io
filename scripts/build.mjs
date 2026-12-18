@@ -269,6 +269,19 @@ function parseArticleMarkdown(rawText, filePath, folderName) {
       zoom: Number(fm.mapView.zoom) || 2.5,
     };
   }
+  if (fm.anthem) {
+    if (typeof fm.anthem === 'string') {
+      article.anthem = { title: 'National Anthem', src: fm.anthem.trim() };
+    } else if (typeof fm.anthem === 'object' && fm.anthem.src) {
+      article.anthem = {
+        title: String(fm.anthem.title || 'National Anthem').trim(),
+        src: String(fm.anthem.src).trim(),
+      };
+      if (fm.anthem.lyrics) {
+        article.anthem.lyrics = String(fm.anthem.lyrics).trim();
+      }
+    }
+  }
 
   return article;
 }
@@ -327,6 +340,12 @@ function main() {
       const imgPath = path.resolve(ROOT, a.image);
       if (!fs.existsSync(imgPath)) {
         warnings.push(`${relPath}: image file "${a.image}" not found`);
+      }
+    }
+    if (a.anthem?.src && !isExternalUrl(a.anthem.src)) {
+      const audioPath = path.resolve(ROOT, a.anthem.src);
+      if (!fs.existsSync(audioPath)) {
+        warnings.push(`${relPath}: anthem audio file "${a.anthem.src}" not found`);
       }
     }
     if (a.nation && !byId.has(a.nation)) {

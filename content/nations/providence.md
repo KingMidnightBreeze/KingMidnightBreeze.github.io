@@ -4,6 +4,10 @@ summary: A major state whose changing leadership, support for reformists and tie
 image: images/nations/providence-flag.svg
 imageAlt: Flag of Providence
 imageCaption: Flag of Providence
+anthem:
+  title: Hail to Providence
+  src: audio/nations/providence-anthem.mp3
+  lyrics: "Hail to Providence, our homeland,\nWhere the free may strive and soar;\nLift thy beacon to the nations,\nGuide the world to peace once more.\nHold the harbor, hold the heartland,\nKeep the oath our fathers swore;\nProvidence for evermore!"
 mapView:
   x: 15.5
   y: 36.5

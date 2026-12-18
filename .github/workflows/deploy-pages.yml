@@ -35,6 +35,7 @@ jobs:
           cp index.html _site/
           cp -r css js data _site/
           [ -d images ] && cp -r images _site/
+          [ -d audio ] && cp -r audio _site/
           touch _site/.nojekyll
 
       - name: Upload Pages artifact

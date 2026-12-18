@@ -35,6 +35,11 @@ const icons = {
   crosshair: '<circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>',
+  play: '<path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/>',
+  pause: '<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>',
+  volume: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
+  mute: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m16 9 6 6m0-6-6 6"/>',
+  music: '<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
 };
 
 const ico = (n, c = '') =>
@@ -130,6 +135,99 @@ function clean(s) {
 function renderArticleImage(a, cls) {
   if (!a.image) return '';
   return `<figure class="${cls}"><img src="${esc(a.image)}" alt="${esc(a.imageAlt || a.title)}" loading="lazy">${a.imageCaption ? `<figcaption>${rich(a.imageCaption)}</figcaption>` : ''}</figure>`;
+}
+
+function renderAnthemBox(a, cls) {
+  if (!a.anthem?.src) return '';
+  const lyricsHtml = a.anthem.lyrics
+    ? `<details class="anthem-lyrics"><summary>Lyrics (Verse I)</summary><blockquote>${esc(a.anthem.lyrics).replace(/\n/g, '<br>')}</blockquote></details>`
+    : '';
+  return `
+    <div class="${cls}" data-anthem-player>
+      <div class="aside-label anthem-head">${ico('music')}<span>National anthem</span></div>
+      <div class="anthem-body">
+        <div class="anthem-title">${esc(a.anthem.title || 'National Anthem')}</div>
+        <div class="anthem-controls">
+          <button type="button" class="anthem-play" data-anthem-toggle aria-label="Play national anthem">${ico('play')}</button>
+          <div class="anthem-track-wrap">
+            <input type="range" class="anthem-seek" data-anthem-seek min="0" max="1000" value="0" step="1" aria-label="Seek anthem">
+            <div class="anthem-times"><span data-anthem-cur>0:00</span><span data-anthem-dur>--:--</span></div>
+          </div>
+          <button type="button" class="anthem-mute" data-anthem-mute aria-label="Mute">${ico('volume')}</button>
+        </div>
+        ${lyricsHtml}
+        <audio preload="metadata" src="${esc(a.anthem.src)}"></audio>
+      </div>
+    </div>`;
+}
+
+let activeAudio = null;
+
+function initAnthemPlayers() {
+  const fmt = (sec) => {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  };
+
+  document.querySelectorAll('[data-anthem-player]').forEach((box) => {
+    const audio = box.querySelector('audio');
+    const toggleBtn = box.querySelector('[data-anthem-toggle]');
+    const seek = box.querySelector('[data-anthem-seek]');
+    const curEl = box.querySelector('[data-anthem-cur]');
+    const durEl = box.querySelector('[data-anthem-dur]');
+    const muteBtn = box.querySelector('[data-anthem-mute]');
+    if (!audio || !toggleBtn || !seek) return;
+
+    const syncProgress = () => {
+      const dur = audio.duration || 0;
+      const pct = dur > 0 ? Math.min(100, (audio.currentTime / dur) * 100) : 0;
+      seek.value = String(Math.round(pct * 10));
+      seek.style.setProperty('--pct', `${pct.toFixed(2)}%`);
+      curEl.textContent = fmt(audio.currentTime);
+      if (dur > 0) durEl.textContent = fmt(dur);
+    };
+
+    const syncPlayState = () => {
+      const playing = !audio.paused && !audio.ended;
+      toggleBtn.innerHTML = ico(playing ? 'pause' : 'play');
+      toggleBtn.setAttribute('aria-label', playing ? 'Pause national anthem' : 'Play national anthem');
+      box.classList.toggle('is-playing', playing);
+    };
+
+    audio.addEventListener('loadedmetadata', syncProgress);
+    audio.addEventListener('timeupdate', syncProgress);
+    audio.addEventListener('play', () => {
+      if (activeAudio && activeAudio !== audio) activeAudio.pause();
+      activeAudio = audio;
+      syncPlayState();
+    });
+    audio.addEventListener('pause', syncPlayState);
+    audio.addEventListener('ended', () => {
+      syncPlayState();
+      syncProgress();
+    });
+
+    toggleBtn.addEventListener('click', () => {
+      if (audio.paused) audio.play().catch(() => toast('Could not start audio playback'));
+      else audio.pause();
+    });
+
+    seek.addEventListener('input', () => {
+      const dur = audio.duration || 0;
+      if (dur > 0) {
+        audio.currentTime = (Number(seek.value) / 1000) * dur;
+        syncProgress();
+      }
+    });
+
+    muteBtn?.addEventListener('click', () => {
+      audio.muted = !audio.muted;
+      muteBtn.innerHTML = ico(audio.muted ? 'mute' : 'volume');
+      muteBtn.setAttribute('aria-label', audio.muted ? 'Unmute' : 'Mute');
+    });
+  });
 }
 
 const storage = {
@@ -435,6 +533,7 @@ function article(id) {
       </div>
     </header>
     ${renderArticleImage(a, 'mobile-article-media')}
+    ${renderAnthemBox(a, 'aside-box mobile-anthem-box')}
     <details class="mobile-contents">
       <summary>On this page & quick facts</summary>
       ${a.facts?.length ? renderFacts(a) : ''}
@@ -482,6 +581,7 @@ function article(id) {
       </article>
       <aside class="article-aside" aria-label="Article navigation">
         ${renderArticleImage(a, 'aside-box aside-media')}
+        ${renderAnthemBox(a, 'aside-box anthem-box')}
         ${a.facts?.length ? `<div class="aside-box"><div class="aside-label">At a glance</div>${renderFacts(a)}</div>` : ''}
         <div class="aside-box"><div class="aside-label">On this page</div>${toc(a)}</div>
         ${nationPlaces.length ? `<div class="aside-box"><div class="aside-label">Places</div><div class="aside-related">${nationPlaces.map((p) => titleLink(p.id)).join('')}</div></div>` : ''}
@@ -1653,6 +1753,10 @@ function notFound() {
 let firstRender = true;
 
 function route() {
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio = null;
+  }
   const raw = location.hash.replace(/^#\/?/, '') || 'home';
   const [type, id] = raw.split('/');
   closeNav();
@@ -1687,6 +1791,9 @@ function route() {
   if ($('#articleMapStage') && type === 'article') {
     const art = BY_ID.get(decodeURIComponent(id || ''));
     if (art?.mapView) initEmbeddedMap(art.mapView);
+  }
+  if (document.querySelector('[data-anthem-player]')) {
+    initAnthemPlayers();
   }
   if ($('#directoryFilter')) {
     updateDirectory();
