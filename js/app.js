@@ -35,6 +35,7 @@ const icons = {
   crosshair: '<circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/>',
   layers: '<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/>',
   globe: '<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>',
+  cloud: '<path d="M6.5 18h11a4 4 0 0 0 .7-7.9A5.5 5.5 0 0 0 7.4 8.5 3.5 3.5 0 0 0 6.5 18Z"/>',
   play: '<path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor" stroke="none"/>',
   pause: '<rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/>',
   volume: '<path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',
@@ -660,7 +661,6 @@ function worldMapPage() {
       </div>
       <div class="map-top-actions">
         <button class="map-tool-btn" id="mapOverlayToggle" type="button" aria-pressed="true" title="Show or hide names and borders">${ico('layers')}<span>Labels &amp; borders</span></button>
-        <button class="map-tool-btn" id="mapNightToggle" type="button" aria-pressed="false" title="Toggle nighttime city lights view">${ico('moon')}<span>Night view</span></button>
         <button class="map-tool-btn" id="mapGlobeToggle" type="button" aria-pressed="false" title="Switch between flat map and 3D globe">${ico('globe')}<span>Globe view</span></button>
         <button class="map-tool-btn" id="mapResetBtn" type="button" title="Reset view">${ico('fit')}<span>Reset view</span></button>
       </div>
@@ -695,7 +695,6 @@ function initWorldMap() {
   const popupEl = $('#mapPopup');
   const zoomLabel = $('#mapZoomLabel');
   const overlayBtn = $('#mapOverlayToggle');
-  const nightBtn = $('#mapNightToggle');
   const globeBtn = $('#mapGlobeToggle');
   if (!stage || !canvas || !img) return;
 
@@ -712,8 +711,9 @@ function initWorldMap() {
   let ty = 0;
   let tileCount = 0;
   let showOverlays = true;
-  let nightMode = false;
   let globeMode = false;
+  let cloudAnimId = 0;
+  let cloudStartTime = performance.now();
   let globeRotY = 0;
   let globeRotX = 0.22;
   let globeZoom = 1;
@@ -740,16 +740,103 @@ function initWorldMap() {
       uniform sampler2D uNightTex;
       uniform sampler2D uHeightTex;
       uniform float uHasHeight;
-      uniform float uNight;
+      uniform float uHasNight;
+      uniform float uClouds;
+      uniform float uTime;
+      uniform float uZoom;
+      uniform vec3 uSunWorld;
       uniform vec2 uRes;
       uniform float uRadius;
       uniform float uRotY;
       uniform float uRotX;
       const float PI = 3.141592653589793;
+      const float CLOUD_R = 1.028;
       float hash21(vec2 p) {
         p = fract(p * vec2(123.34, 456.21));
         p += dot(p, p + 45.32);
         return fract(p.x * p.y);
+      }
+      float hash31(vec3 p) {
+        p = fract(p * vec3(443.897, 441.423, 437.195));
+        p += dot(p, p.yzx + 19.19);
+        return fract((p.x + p.y) * p.z);
+      }
+      float noise3(vec3 p) {
+        vec3 i = floor(p);
+        vec3 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        float n000 = hash31(i);
+        float n100 = hash31(i + vec3(1.0, 0.0, 0.0));
+        float n010 = hash31(i + vec3(0.0, 1.0, 0.0));
+        float n110 = hash31(i + vec3(1.0, 1.0, 0.0));
+        float n001 = hash31(i + vec3(0.0, 0.0, 1.0));
+        float n101 = hash31(i + vec3(1.0, 0.0, 1.0));
+        float n011 = hash31(i + vec3(0.0, 1.0, 1.0));
+        float n111 = hash31(i + vec3(1.0, 1.0, 1.0));
+        float nx00 = mix(n000, n100, f.x);
+        float nx10 = mix(n010, n110, f.x);
+        float nx01 = mix(n001, n101, f.x);
+        float nx11 = mix(n011, n111, f.x);
+        return mix(mix(nx00, nx10, f.y), mix(nx01, nx11, f.y), f.z);
+      }
+      float cloudFbm(vec3 p) {
+        float v = 0.0;
+        float a = 0.50;
+        for (int i = 0; i < 5; i++) {
+          v += a * noise3(p);
+          p = p * 2.12 + vec3(13.1, 7.7, 5.3);
+          a *= 0.50;
+        }
+        return v;
+      }
+      float sampleCloud(vec3 dirWorld, float drift) {
+        // Gentle differential jet-stream / trade-wind drift by latitude
+        float latBand = dirWorld.y;
+        float localDrift = drift * (1.0 + 0.35 * cos(latBand * 3.14159));
+        float cd = cos(localDrift), sd = sin(localDrift);
+        vec3 base = vec3(dirWorld.x * cd - dirWorld.z * sd, dirWorld.y, dirWorld.x * sd + dirWorld.z * cd);
+
+        // Anisotropic stretch along longitude for sweeping weather fronts
+        vec3 cp = vec3(base.x * 1.15, base.y * 1.85, base.z * 1.15);
+
+        // Two-stage domain warp for realistic swirling cyclones and wispy filaments
+        vec3 q = vec3(
+          cloudFbm(cp * 1.85 + vec3(1.7, 9.2, 3.4)),
+          cloudFbm(cp * 1.85 + vec3(8.3, 2.8, 5.1)),
+          cloudFbm(cp * 1.85 + vec3(4.1, 6.5, 2.2))
+        );
+        vec3 r = vec3(
+          cloudFbm(cp * 2.5 + 1.45 * q + vec3(5.2, 1.3, 7.8)),
+          cloudFbm(cp * 2.5 + 1.45 * q + vec3(2.9, 6.1, 4.3)),
+          cloudFbm(cp * 2.5 + 1.45 * q + vec3(7.4, 3.9, 1.6))
+        );
+
+        float mainField = cloudFbm(cp * 3.1 + 1.15 * r);
+        float wispField = cloudFbm(cp * 6.4 + 0.75 * q);
+
+        // Realistic latitude weather belts (equatorial ITCZ + mid-latitude storm tracks)
+        float absY = abs(latBand);
+        float stormBelt = 0.88 + 0.16 * exp(-pow((absY - 0.62) / 0.24, 2.0))
+                               + 0.10 * exp(-pow(absY / 0.18, 2.0))
+                               - 0.12 * exp(-pow((absY - 0.34) / 0.14, 2.0));
+        float field = mainField * stormBelt;
+
+        float denseFront = smoothstep(0.46, 0.71, field);
+        float fineWisps = smoothstep(0.51, 0.78, wispField) * smoothstep(0.34, 0.54, field) * 0.52;
+        return clamp(denseFront + fineWisps, 0.0, 1.0);
+      }
+      float mountainElev(float h) {
+        return smoothstep(0.30, 0.96, h);
+      }
+      vec3 viewToWorld(vec3 v, float cx, float sx, float cy, float sy) {
+        float x1 = v.x;
+        float y1 = v.y * cx + v.z * sx;
+        float z1 = -v.y * sx + v.z * cx;
+        return vec3(x1 * cy - z1 * sy, y1, x1 * sy + z1 * cy);
+      }
+      vec3 worldToView(vec3 w, float cx, float sx, float cy, float sy) {
+        vec3 n1 = vec3(w.x * cy + w.z * sy, w.y, -w.x * sy + w.z * cy);
+        return vec3(n1.x, n1.y * cx - n1.z * sx, n1.y * sx + n1.z * cx);
       }
       vec3 starLayer(vec2 coord, float scale, float threshold) {
         vec2 gv = fract(coord / scale) - 0.5;
@@ -768,78 +855,140 @@ function initWorldMap() {
         vec2 p = vec2((px.x - c.x) / uRadius, (c.y - px.y) / uRadius);
         float r2 = dot(p, p);
         vec3 space = vec3(0.032, 0.068, 0.112);
-        if (r2 > 1.0) {
-          float dist = sqrt(r2) - 1.0;
-          float glow = exp(-dist * 15.0) * 0.44;
-          vec3 stars = starLayer(px, 28.0, 0.90) * 0.85 + starLayer(px + 13.7, 52.0, 0.92) * 1.1;
-          stars *= smoothstep(0.02, 0.18, dist);
-          gl_FragColor = vec4(space + stars + vec3(0.28, 0.56, 0.85) * glow, 1.0);
-          return;
-        }
-        float z2 = sqrt(max(0.0, 1.0 - r2));
+
         float cx = cos(uRotX), sx = sin(uRotX);
         float cy = cos(uRotY), sy = sin(uRotY);
-        float x1 = p.x;
-        float y1 = p.y * cx + z2 * sx;
-        float z1 = -p.y * sx + z2 * cx;
-        float x0 = x1 * cy - z1 * sy;
-        float y0 = y1;
-        float z0 = x1 * sy + z1 * cy;
-        float lon = atan(x0, z0);
-        float lat = asin(clamp(y0, -1.0, 1.0));
-        vec2 uv = vec2(lon / (2.0 * PI) + 0.5, 0.5 - lat / PI);
-        vec3 col = uNight > 0.5 ? texture2D(uNightTex, uv).rgb : texture2D(uTex, uv).rgb;
-        float pole = smoothstep(0.92, 0.998, abs(y0));
-        if (pole > 0.001) {
-          float spread = pole * 0.25;
-          vec3 avg = col;
-          if (uNight > 0.5) {
-            avg += texture2D(uNightTex, vec2(fract(uv.x + spread), uv.y)).rgb;
-            avg += texture2D(uNightTex, vec2(fract(uv.x - spread), uv.y)).rgb;
-            avg += texture2D(uNightTex, vec2(fract(uv.x + spread * 2.0), uv.y)).rgb;
-            avg += texture2D(uNightTex, vec2(fract(uv.x - spread * 2.0), uv.y)).rgb;
-            avg += texture2D(uNightTex, vec2(fract(uv.x + 0.5), uv.y)).rgb;
-          } else {
-            avg += texture2D(uTex, vec2(fract(uv.x + spread), uv.y)).rgb;
-            avg += texture2D(uTex, vec2(fract(uv.x - spread), uv.y)).rgb;
-            avg += texture2D(uTex, vec2(fract(uv.x + spread * 2.0), uv.y)).rgb;
-            avg += texture2D(uTex, vec2(fract(uv.x - spread * 2.0), uv.y)).rgb;
-            avg += texture2D(uTex, vec2(fract(uv.x + 0.5), uv.y)).rgb;
+        float nightMix = uHasNight * (1.0 - smoothstep(1.35, 2.2, uZoom));
+        vec3 realSunView = normalize(worldToView(uSunWorld, cx, sx, cy, sy));
+        vec3 flatSunView = normalize(vec3(-0.46, 0.36, 0.81));
+        vec3 lightDir = normalize(mix(flatSunView, realSunView, nightMix));
+        float cloudZoomFade = 1.0 - smoothstep(1.35, 2.45, uZoom);
+        float drift = uTime * 0.012;
+
+        vec3 baseCol;
+        if (r2 > 1.0) {
+          float dist = sqrt(r2) - 1.0;
+          float haloSun = clamp(dot(normalize(vec3(p, 0.15)), lightDir) * 0.55 + 0.45, 0.06, 1.0);
+          float glow = exp(-dist * 13.5) * (0.12 + 0.42 * haloSun);
+          vec3 haloCol = mix(vec3(0.09, 0.22, 0.46), vec3(0.38, 0.70, 1.0), haloSun);
+          vec3 stars = starLayer(px, 28.0, 0.90) * 0.85 + starLayer(px + 13.7, 52.0, 0.92) * 1.1;
+          stars *= smoothstep(0.02, 0.18, dist);
+          baseCol = space + stars + haloCol * glow;
+        } else {
+          float z2 = sqrt(max(0.0, 1.0 - r2));
+          vec3 nSphere = vec3(p.x, p.y, z2);
+          vec3 pWorld = viewToWorld(nSphere, cx, sx, cy, sy);
+          float x0 = pWorld.x, y0 = pWorld.y, z0 = pWorld.z;
+          float lon = atan(x0, z0);
+          float lat = asin(clamp(y0, -1.0, 1.0));
+          vec2 uv = vec2(lon / (2.0 * PI) + 0.5, 0.5 - lat / PI);
+          vec3 dayCol = texture2D(uTex, uv).rgb;
+          vec3 nightCol = uHasNight > 0.5 ? texture2D(uNightTex, uv).rgb : dayCol;
+          float pole = smoothstep(0.92, 0.998, abs(y0));
+          if (pole > 0.001) {
+            float spread = pole * 0.25;
+            vec3 avgDay = dayCol;
+            avgDay += texture2D(uTex, vec2(fract(uv.x + spread), uv.y)).rgb;
+            avgDay += texture2D(uTex, vec2(fract(uv.x - spread), uv.y)).rgb;
+            avgDay += texture2D(uTex, vec2(fract(uv.x + spread * 2.0), uv.y)).rgb;
+            avgDay += texture2D(uTex, vec2(fract(uv.x - spread * 2.0), uv.y)).rgb;
+            avgDay += texture2D(uTex, vec2(fract(uv.x + 0.5), uv.y)).rgb;
+            avgDay /= 6.0;
+            dayCol = mix(dayCol, avgDay, pole);
+            float cap = smoothstep(0.982, 0.999, abs(y0));
+            dayCol = mix(dayCol, y0 < 0.0 ? vec3(0.90, 0.93, 0.95) : avgDay, cap);
+            if (uHasNight > 0.5) {
+              vec3 avgNight = nightCol;
+              avgNight += texture2D(uNightTex, vec2(fract(uv.x + spread), uv.y)).rgb;
+              avgNight += texture2D(uNightTex, vec2(fract(uv.x - spread), uv.y)).rgb;
+              avgNight += texture2D(uNightTex, vec2(fract(uv.x + spread * 2.0), uv.y)).rgb;
+              avgNight += texture2D(uNightTex, vec2(fract(uv.x - spread * 2.0), uv.y)).rgb;
+              avgNight += texture2D(uNightTex, vec2(fract(uv.x + 0.5), uv.y)).rgb;
+              avgNight /= 6.0;
+              nightCol = mix(nightCol, avgNight, pole);
+              nightCol = mix(nightCol, y0 < 0.0 ? vec3(0.24, 0.30, 0.38) : avgNight, cap);
+            }
           }
-          avg /= 6.0;
-          col = mix(col, avg, pole);
-          float cap = smoothstep(0.982, 0.999, abs(y0));
-          vec3 capCol = y0 < 0.0 ? (uNight > 0.5 ? vec3(0.24, 0.30, 0.38) : vec3(0.90, 0.93, 0.95)) : avg;
-          col = mix(col, capCol, cap);
+
+          vec3 nView = nSphere;
+          float isWater = 0.0;
+          if (uHasHeight > 0.5) {
+            float du = 0.0012;
+            float dv = 0.0018;
+            float hC = texture2D(uHeightTex, uv).r;
+            isWater = 1.0 - smoothstep(0.04, 0.14, hC);
+            float hR = mountainElev(texture2D(uHeightTex, vec2(fract(uv.x + du), uv.y)).r);
+            float hL = mountainElev(texture2D(uHeightTex, vec2(fract(uv.x - du), uv.y)).r);
+            float hD = mountainElev(texture2D(uHeightTex, vec2(uv.x, clamp(uv.y + dv, 0.001, 0.999))).r);
+            float hU = mountainElev(texture2D(uHeightTex, vec2(uv.x, clamp(uv.y - dv, 0.001, 0.999))).r);
+            float polarAtten = 1.0 - smoothstep(0.88, 0.98, abs(y0));
+            float bumpStrength = 4.2 * polarAtten;
+            float dLon = (hR - hL) * bumpStrength;
+            float dLat = (hU - hD) * bumpStrength;
+
+            vec3 t0 = vec3(cos(lon), 0.0, -sin(lon));
+            vec3 b0 = vec3(-sin(lat) * sin(lon), cos(lat), -sin(lat) * cos(lon));
+            vec3 nWorld = normalize(pWorld - t0 * dLon - b0 * dLat);
+            nView = normalize(worldToView(nWorld, cx, sx, cy, sy));
+          }
+
+          float sunDot = dot(nSphere, lightDir);
+          float diff = clamp(dot(nView, lightDir), 0.0, 1.0);
+          vec3 halfVec = normalize(lightDir + vec3(0.0, 0.0, 1.0));
+          float oceanSpec = pow(max(dot(nSphere, halfVec), 0.0), 36.0) * isWater * smoothstep(-0.04, 0.35, sunDot);
+
+          vec3 zoomedDay = dayCol * (0.62 + 0.42 * diff) + vec3(0.95, 0.98, 1.0) * oceanSpec * 0.34;
+          float dayFactor = smoothstep(-0.14, 0.18, sunDot);
+          float twilight = exp(-pow((sunDot - 0.01) / 0.105, 2.0));
+          vec3 terminatorDay = dayCol * (0.44 + 0.64 * diff) + vec3(0.95, 0.97, 1.0) * oceanSpec * 0.38;
+          vec3 litNight = nightCol * (1.16 + 0.12 * smoothstep(-0.5, 0.05, sunDot));
+          vec3 realCycle = mix(litNight, terminatorDay, dayFactor);
+          realCycle += vec3(1.0, 0.45, 0.15) * twilight * 0.28 * (1.0 - 0.3 * isWater);
+          baseCol = mix(zoomedDay, realCycle, nightMix);
+
+          if (uClouds > 0.5 && cloudZoomFade > 0.005) {
+            float bTerm = dot(nSphere, lightDir);
+            float tHit = -bTerm + sqrt(max(0.0, bTerm * bTerm + (CLOUD_R * CLOUD_R - 1.0)));
+            vec3 shadowPosView = nSphere + lightDir * tHit;
+            vec3 shadowDirWorld = normalize(viewToWorld(shadowPosView, cx, sx, cy, sy));
+            float sh = sampleCloud(shadowDirWorld, drift);
+            float shadowDay = mix(1.0, dayFactor, nightMix);
+            baseCol *= (1.0 - sh * 0.24 * cloudZoomFade * shadowDay);
+          }
+
+          float sunLimb = clamp(sunDot * 0.55 + 0.45, 0.05, 1.0);
+          float fresnel = pow(1.0 - z2, 2.9);
+          vec3 atmoCol = mix(vec3(0.08, 0.18, 0.38), vec3(0.38, 0.68, 1.0), sunLimb);
+          baseCol += atmoCol * fresnel * (0.12 + 0.34 * sunLimb);
         }
 
-        vec3 nView = vec3(p.x, p.y, z2);
-        vec3 lightDir = normalize(vec3(-0.32, 0.34, 0.88));
+        if (uClouds > 0.5 && cloudZoomFade > 0.005 && r2 <= CLOUD_R * CLOUD_R) {
+          float zCloud = sqrt(max(0.0, CLOUD_R * CLOUD_R - r2));
+          vec3 nCloud = vec3(p.x, p.y, zCloud) / CLOUD_R;
+          vec3 cloudWorld = viewToWorld(nCloud, cx, sx, cy, sy);
+          float cDensity = sampleCloud(cloudWorld, drift);
+          if (cDensity > 0.005) {
+            // Directional self-shadowing on cloud tops for billowy 3D thickness
+            vec3 sunW = normalize(viewToWorld(lightDir, cx, sx, cy, sy));
+            float cLitSample = sampleCloud(normalize(cloudWorld + sunW * 0.022), drift);
+            float cloudSlope = clamp((cDensity - cLitSample) * 1.85, -0.35, 0.45);
+            float selfLit = clamp(0.84 + cloudSlope * 0.42, 0.55, 1.08);
 
-        if (uHasHeight > 0.5) {
-          float du = 0.0012;
-          float dv = 0.0018;
-          float hR = texture2D(uHeightTex, vec2(fract(uv.x + du), uv.y)).r;
-          float hL = texture2D(uHeightTex, vec2(fract(uv.x - du), uv.y)).r;
-          float hD = texture2D(uHeightTex, vec2(uv.x, clamp(uv.y + dv, 0.001, 0.999))).r;
-          float hU = texture2D(uHeightTex, vec2(uv.x, clamp(uv.y - dv, 0.001, 0.999))).r;
-          float polarAtten = 1.0 - smoothstep(0.88, 0.98, abs(y0));
-          float bumpStrength = 3.0 * polarAtten;
-          float dLon = (hR - hL) * bumpStrength;
-          float dLat = (hU - hD) * bumpStrength;
-
-          vec3 t0 = vec3(cos(lon), 0.0, -sin(lon));
-          vec3 b0 = vec3(-sin(lat) * sin(lon), cos(lat), -sin(lat) * cos(lon));
-          vec3 nWorld = normalize(vec3(x0, y0, z0) - t0 * dLon - b0 * dLat);
-          vec3 n1 = vec3(nWorld.x * cy + nWorld.z * sy, nWorld.y, -nWorld.x * sy + nWorld.z * cy);
-          nView = normalize(vec3(n1.x, n1.y * cx - n1.z * sx, n1.y * sx + n1.z * cx));
+            float limbBoost = 1.0 + 0.34 * smoothstep(0.62, 1.0, length(p) / CLOUD_R);
+            float edgeFade = smoothstep(CLOUD_R, CLOUD_R - 0.014, sqrt(r2));
+            float cloudAlpha = clamp(cDensity * 0.62 * limbBoost, 0.0, 0.86) * cloudZoomFade * edgeFade;
+            float cSun = dot(nCloud, lightDir);
+            float cDay = smoothstep(-0.14, 0.18, cSun);
+            float cTwil = exp(-pow((cSun - 0.01) / 0.105, 2.0));
+            vec3 cLit = mix(vec3(0.76, 0.82, 0.90), vec3(0.99, 0.99, 1.0), selfLit) * (0.52 + 0.52 * clamp(cSun, 0.0, 1.0));
+            vec3 cNight = mix(vec3(0.14, 0.20, 0.30), vec3(0.28, 0.36, 0.48), selfLit);
+            vec3 cReal = mix(cNight, cLit, cDay) + vec3(1.0, 0.46, 0.18) * cTwil * 0.38;
+            vec3 cCol = mix(cLit, cReal, nightMix);
+            baseCol = mix(baseCol, cCol, cloudAlpha);
+          }
         }
 
-        float diff = clamp(dot(nView, lightDir), 0.0, 1.0);
-        float shade = uNight > 0.5 ? (0.86 + 0.22 * diff) : (0.66 + 0.38 * diff);
-        float rim = pow(1.0 - z2, 3.2) * (uNight > 0.5 ? 0.22 : 0.28);
-        col = col * shade + vec3(0.32, 0.62, 0.92) * rim;
-        gl_FragColor = vec4(col, 1.0);
+        gl_FragColor = vec4(baseCol, 1.0);
       }`;
 
     const compile = (type, src) => {
@@ -898,7 +1047,11 @@ function initWorldMap() {
       uRotY: gl.getUniformLocation(prog, 'uRotY'),
       uRotX: gl.getUniformLocation(prog, 'uRotX'),
       uHasHeight: gl.getUniformLocation(prog, 'uHasHeight'),
-      uNight: gl.getUniformLocation(prog, 'uNight'),
+      uHasNight: gl.getUniformLocation(prog, 'uHasNight'),
+      uClouds: gl.getUniformLocation(prog, 'uClouds'),
+      uTime: gl.getUniformLocation(prog, 'uTime'),
+      uZoom: gl.getUniformLocation(prog, 'uZoom'),
+      uSunWorld: gl.getUniformLocation(prog, 'uSunWorld'),
       hasHeight: 0,
       hasNight: 0,
     };
@@ -924,9 +1077,9 @@ function initWorldMap() {
         gl.bindTexture(gl.TEXTURE_2D, nTex);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, nImg);
         glState.hasNight = 1;
-        if (globeMode && nightMode) render();
+        if (globeMode) render();
       };
-      nImg.src = wm.nightImage;
+      nImg.src = wm.nightImage + (wm.nightImage.includes('?') ? '&' : '?') + 'v=3';
     }
 
     return glState;
@@ -957,6 +1110,19 @@ function initWorldMap() {
     return { x: m.cx + x2 * m.R, y: m.cy - y2 * m.R, z: z2 };
   }
 
+  function realSunWorldDir() {
+    const now = Date.now();
+    const cycleMs = 5 * 60 * 1000;
+    const phase = (now % cycleMs) / cycleMs;
+    const sunLon = (0.5 - phase) * Math.PI * 2;
+    const d = new Date(now);
+    const startOfYear = Date.UTC(d.getUTCFullYear(), 0, 0);
+    const dayOfYear = (now - startOfYear) / 86400000;
+    const sunLat = (-23.44 * Math.PI / 180) * Math.cos((2 * Math.PI * (dayOfYear + 10)) / 365);
+    const cl = Math.cos(sunLat);
+    return [cl * Math.sin(sunLon), Math.sin(sunLat), cl * Math.cos(sunLon)];
+  }
+
   function renderGlobe() {
     const st = initGlobeGL();
     if (!st) return;
@@ -968,6 +1134,7 @@ function initWorldMap() {
       globeCanvas.width = pw;
       globeCanvas.height = ph;
     }
+    const [sx, sy, sz] = realSunWorldDir();
     const { gl } = st;
     gl.viewport(0, 0, pw, ph);
     gl.uniform2f(st.uRes, pw, ph);
@@ -975,13 +1142,35 @@ function initWorldMap() {
     gl.uniform1f(st.uRotY, globeRotY);
     gl.uniform1f(st.uRotX, globeRotX);
     gl.uniform1f(st.uHasHeight, st.hasHeight);
-    gl.uniform1f(st.uNight, nightMode && st.hasNight ? 1 : 0);
+    gl.uniform1f(st.uHasNight, st.hasNight);
+    gl.uniform1f(st.uClouds, 1);
+    gl.uniform1f(st.uTime, (performance.now() - cloudStartTime) * 0.001);
+    gl.uniform1f(st.uZoom, globeZoom);
+    gl.uniform3f(st.uSunWorld, sx, sy, sz);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+
+  function syncCloudLoop() {
+    const shouldRun = globeMode && document.body.contains(stage);
+    if (shouldRun && !cloudAnimId) {
+      const tick = () => {
+        if (!globeMode || !document.body.contains(stage)) {
+          cloudAnimId = 0;
+          return;
+        }
+        renderGlobe();
+        cloudAnimId = requestAnimationFrame(tick);
+      };
+      cloudAnimId = requestAnimationFrame(tick);
+    } else if (!shouldRun && cloudAnimId) {
+      cancelAnimationFrame(cloudAnimId);
+      cloudAnimId = 0;
+    }
   }
 
   function ensureTiles(needed) {
     tileCount = needed;
-    const src = (nightMode && wm.nightImage) ? wm.nightImage : (wm.image || 'images/world-map.jpg');
+    const src = wm.image || 'images/world-map.jpg';
     if (canvas.dataset.src !== src) {
       canvas.dataset.src = src;
       canvas.style.backgroundImage = `url("${src.replace(/"/g, '\\"')}")`;
@@ -1101,6 +1290,8 @@ function initWorldMap() {
     if (!iw || !ih) return;
     const items = [];
     const effZoom = globeMode ? globeZoom : zoom;
+    const labelScale = clamp(0.72 + (effZoom - 1) * 0.28, 0.72, 1.05);
+    markersEl.style.setProperty('--map-label-scale', labelScale.toFixed(3));
 
     if (globeMode) {
       const gm = globeMetrics();
@@ -1388,12 +1579,6 @@ function initWorldMap() {
     if (!showOverlays) hidePopup();
     render();
   });
-  nightBtn?.addEventListener('click', () => {
-    nightMode = !nightMode;
-    nightBtn.setAttribute('aria-pressed', String(nightMode));
-    stage.classList.toggle('is-night', nightMode);
-    render();
-  });
   globeBtn?.addEventListener('click', () => {
     globeMode = !globeMode;
     globeBtn.setAttribute('aria-pressed', String(globeMode));
@@ -1413,6 +1598,7 @@ function initWorldMap() {
       }
     }
     render();
+    syncCloudLoop();
   });
 }
 
@@ -1527,6 +1713,8 @@ function initEmbeddedMap(view) {
     const vw = stage.clientWidth;
     const s = baseScale * zoom;
     const worldW = iw * s;
+    const labelScale = clamp(0.72 + (zoom - 1) * 0.28, 0.72, 1.05);
+    markersEl.style.setProperty('--map-label-scale', labelScale.toFixed(3));
     const items = [];
     for (const m of markers) {
       if (m.minZoom && zoom < m.minZoom) continue;

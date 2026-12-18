@@ -1410,6 +1410,10 @@ h3 {
   transition:border-color .15s,background .15s
 }
 
+.map-tool-btn[hidden] {
+  display:none
+}
+
 .map-tool-btn svg {
   width:15px;
   height:15px
@@ -1585,13 +1589,13 @@ h3 {
 }
 
 .map-region-nation {
-  font-size:15px;
-  letter-spacing:3px
+  font-size:calc(13.5px * var(--map-label-scale, 1));
+  letter-spacing:calc(2.3px * var(--map-label-scale, 1))
 }
 
 .map-region-state {
-  font-size:12px;
-  letter-spacing:2.2px;
+  font-size:calc(11.5px * var(--map-label-scale, 1));
+  letter-spacing:calc(1.9px * var(--map-label-scale, 1));
   color:#f3ede0ee
 }
 
